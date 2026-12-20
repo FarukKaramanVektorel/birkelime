@@ -1,3 +1,38 @@
 ﻿# Optional blacklist for the word game.
 # One word per line. Lines starting with # are ignored.
 # Add profanity/slurs/abbreviations you want to exclude from gameplay here.
+
+# Küfür / argo / hakaret (oyunda kabul edilmez). Sunucu açılışta bu listeyi de uygular,
+# words_tr.txt yeniden üretilmese bile bu kelimeler geçersiz sayılır.
+dalyarak
+dalyaraklık
+ibne
+ibnelik
+kahpe
+kahpece
+kahpecik
+kahpelenme
+kahpelenmek
+kahpeleşme
+kahpeleşmek
+kahpelik
+kaltak
+kaltakçı
+kaltaklık
+orospu
+orospuluk
+pezevenk
+pezevenklik
+piç
+piçleşme
+piçleşmek
+piçlik
+puşt
+puştluk
+sik
+siklememe
+siklememek
+taşak
+taşaklı
+yarak
+yavşak

@@ -14,8 +14,40 @@ export const EVENTS = {
   GAME_OVER: "game:over",
 };
 
+import { Platform } from "react-native";
+
+// Android emulator reaches the host machine via 10.0.2.2 (localhost is the emulator itself).
+// On a real device set EXPO_PUBLIC_SERVER_URL to the computer's LAN address, and use https
+// for release builds (Android blocks plain http there by default).
 export const SERVER_URL =
-  process.env.EXPO_PUBLIC_SERVER_URL || "http://localhost:3000";
+  process.env.EXPO_PUBLIC_SERVER_URL ||
+  (Platform.OS === "android" ? "http://10.0.2.2:3000" : "http://localhost:3000");
+
+const ERROR_TEXTS = {
+  NAME_REQUIRED: "Oyuncu adı gerekli",
+  NAME_TAKEN: "Bu isim odada zaten kullanılıyor",
+  ROOM_NOT_FOUND: "Oda bulunamadı",
+  ROOM_FULL: "Oda dolu",
+  GAME_ALREADY_STARTED: "Oyun başlamış, yeni oyuncu katılamaz",
+  GAME_ALREADY_ENDED: "Oyun bitti",
+  NOT_IN_ROOM: "Bir odada değilsin",
+  NOT_OWNER: "Bunu yalnızca oda sahibi yapabilir",
+  INVALID_STATE: "Bu işlem şu anda yapılamaz",
+  ROUND_ALREADY_RUNNING: "Tur zaten devam ediyor",
+  NOT_ENOUGH_PLAYERS: "Yeterli oyuncu yok",
+  PLAYERS_NOT_READY: "Herkes hazır değil",
+  NO_ROUNDS_LEFT: "Oynanacak tur kalmadı",
+  OTHER_PLAYERS_PRESENT: "Odada başka oyuncu varken botla başlatılamaz",
+  SESSION_EXPIRED: "Oturum süresi doldu",
+  SERVER_ERROR: "Sunucu hatası",
+  YANIT_YOK: "Sunucudan yanıt gelmedi",
+  BAĞLANTI_YOK: "Sunucuya bağlı değilsin",
+  BAĞLANTI_ZAMAN_AŞIMI: "Sunucuya bağlanılamadı",
+};
+
+export function errorText(code, fallback) {
+  return ERROR_TEXTS[code] || fallback || code || "Bilinmeyen hata";
+}
 
 export function reasonText(reason) {
   const map = {

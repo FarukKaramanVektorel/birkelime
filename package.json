@@ -4,8 +4,9 @@
   "type": "module",
   "scripts": {
     "build:wordlist": "node scripts/build-wordlist.mjs",
-    "test": "node --test server/tests/normalize.test.mjs server/tests/dictionary.test.mjs server/tests/pool.test.mjs server/tests/rules.test.mjs",
-    "start": "node server/src/index.mjs"
+    "test": "node --test server/tests/normalize.test.mjs server/tests/dictionary.test.mjs server/tests/pool.test.mjs server/tests/rules.test.mjs server/tests/rooms.test.mjs server/tests/consistency.test.mjs",
+    "start": "node server/src/index.mjs",
+    "tunnel": "cloudflared tunnel --no-autoupdate --url http://localhost:3000"
   },
   "dependencies": {
     "cors": "^2.8.6",

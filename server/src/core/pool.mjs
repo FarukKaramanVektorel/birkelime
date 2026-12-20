@@ -69,7 +69,12 @@ export function generatePool({
   rng = defaultRng(),
   minVowels = 2,
   minConsonants = 3,
+  vowelCount = null, // exact split: e.g. 2 vowels + 6 consonants (size is then ignored)
+  consonantCount = null,
 } = {}) {
+  if (vowelCount != null && consonantCount != null) {
+    return generateSplitPool({ vowelCount, consonantCount, jokerCount, rng });
+  }
   const target = Math.max(0, Math.min(size, ALL_LETTERS.length));
   const chosen = new Set();
 
@@ -121,8 +126,28 @@ function canForm(word, poolLetters, jokerCount) {
 }
 
 /**
- * Generate a pool that can form at least `minSolvable` dictionary words of min length.
- * Tries several times; falls back to the last generated pool.
+ * Exactly `vowelCount` distinct vowels + `consonantCount` distinct consonants, each class
+ * picked by Turkish letter frequency (so common letters like a/e, r/n/l/k show up more).
+ */
+function generateSplitPool({ vowelCount, consonantCount, jokerCount, rng }) {
+  const chosen = new Set();
+  for (let i = 0; i < vowelCount; i++) {
+    const c = pickUniqueWeighted(chosen, VOWELS, rng);
+    if (!c) break;
+    chosen.add(c);
+  }
+  for (let i = 0; i < consonantCount; i++) {
+    const c = pickUniqueWeighted(chosen, CONSONANTS, rng);
+    if (!c) break;
+    chosen.add(c);
+  }
+  return { letters: shuffle([...chosen], rng), jokerCount };
+}
+
+/**
+ * Generate a pool that can form at least `minSolvable` dictionary words of min length and,
+ * optionally, at least `minLongWords` words of `longWordLength`+ letters (jokers counted).
+ * Tries several times; falls back to the best pool seen.
  */
 export function generateSolvablePool({
   size = 8,
@@ -130,21 +155,33 @@ export function generateSolvablePool({
   dictionary,
   minWordLength = 3,
   minSolvable = 5,
+  minLongWords = 0,
+  longWordLength = 5,
   maxAttempts = 200,
+  vowelCount = null,
+  consonantCount = null,
   rng = defaultRng(),
 } = {}) {
-  let last = null;
+  let best = null;
+  let bestScore = -1;
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    last = generatePool({ size, jokerCount, rng });
-    if (!dictionary) return last;
+    const pool = generatePool({ size, jokerCount, rng, vowelCount, consonantCount });
+    if (!dictionary) return pool;
     let count = 0;
+    let longCount = 0;
     for (const w of dictionary) {
       if (w.length < minWordLength) continue;
-      if (canForm(w, last.letters, jokerCount)) {
+      if (canForm(w, pool.letters, jokerCount)) {
         count++;
-        if (count >= minSolvable) return last;
+        if (w.length >= longWordLength) longCount++;
+        if (count >= minSolvable && longCount >= minLongWords) return pool;
       }
     }
+    const score = Math.min(count / minSolvable, minLongWords ? longCount / minLongWords : 1);
+    if (score > bestScore) {
+      best = pool;
+      bestScore = score;
+    }
   }
-  return last || generatePool({ size, jokerCount, rng });
+  return best || generatePool({ size, jokerCount, rng, vowelCount, consonantCount });
 }

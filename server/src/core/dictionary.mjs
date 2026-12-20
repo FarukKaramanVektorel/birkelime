@@ -19,6 +19,24 @@ export function loadDictionaryFromFile(fs, filePath) {
   return loadDictionaryFromText(text);
 }
 
+/** Parse a blacklist (one word per line, `#` comments) into a Set of normalized words. */
+export function loadBlacklistFromText(text) {
+  const set = new Set();
+  for (const line of String(text || "").split(/\r?\n/)) {
+    const t = line.trim();
+    if (!t || t.startsWith("#")) continue;
+    set.add(normalizeTr(t));
+  }
+  return set;
+}
+
+/** Remove blacklisted words from the dictionary in place; returns how many were removed. */
+export function applyBlacklist(dictionary, blacklist) {
+  let removed = 0;
+  for (const w of blacklist) if (dictionary.delete(w)) removed++;
+  return removed;
+}
+
 /**
  * Check whether `word` can be formed from `poolLetters` (array of single chars, normalized).
  * Each pool letter may be used at most once. Optional `jokerCount` allows that many

@@ -22,13 +22,13 @@ npm run web        # Tarayıcıda RN sürümü (hızlı test)
 
 ## Sunucu adresi
 
-Varsayılan: `http://localhost:3000`.
-
 Farklı bir sunucu (örneğin LAN IP veya farklı port):
 
 ```bash
 EXPO_PUBLIC_SERVER_URL=http://192.168.1.10:3000 npm start
 ```
+
+Varsayılan sunucu adresi iOS/web için `http://localhost:3000`, Android emülatörü için `http://10.0.2.2:3000`. Gerçek cihazda bilgisayarın yerel ağ adresini verin. Yayın (release) Android sürümü düz `http://` bağlantısına izin vermez; yayında sunucuyu `https://` arkasına alın.
 
 Gerçek cihazda `localhost` cihazı işaret eder; bilgisayarınızın LAN IP’sini kullanın. Sunucu `0.0.0.0` üzerinde dinlemelidir (varsayılan HTTP sunucusu tüm arayüzlere açıktır).
 

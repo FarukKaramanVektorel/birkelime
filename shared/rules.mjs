@@ -12,8 +12,14 @@ export const DEFAULT_RULES = {
   maxPlayers: 4,
   rounds: 3,
   roundSeconds: ROUND_SECONDS_LIMITS.default,
-  poolSize: 8,
-  jokerCount: 0, // MVP default: no joker; set to 1 to enable
+  poolSize: 8, // = poolVowels + poolConsonants
+  poolVowels: 2, // exactly 2 distinct vowels ...
+  poolConsonants: 6, // ... and 6 distinct consonants per round
+  jokerCount: 1, // the joker stands for any letter (vowel or consonant) once per word
+  // A round pool must allow at least this many words (joker counted), so rounds stay playable.
+  minSolvableWords: 80,
+  minLongWords: 15, // words with longWordLength+ letters
+  longWordLength: 5,
   minWordLength: 3,
   maxWordLength: 12,
   // Scoring: points by word length

@@ -2,6 +2,18 @@
 import { DEFAULT_RULES, clampRoundSeconds } from "../../shared/rules.mjs";
 import { validateSubmission, REJECT_REASONS, canFormFromPool } from "./core/dictionary.mjs";
 import { generateSolvablePool } from "./core/pool.mjs";
+import { randomBytes } from "node:crypto";
+
+// Input limits (memory/broadcast abuse guard).
+const MAX_RAW_WORD_CHARS = 32; // anything longer is rejected without being stored
+const MAX_RECORDED_REJECTS_PER_ROUND = 30; // rejected attempts kept per player per round
+
+// Lifecycle timings.
+const LOBBY_RECONNECT_GRACE_MS = 30_000; // a dropped lobby player keeps the seat this long
+const NEXT_ROUND_AUTO_MS = 30_000; // ROUND_END -> next round starts automatically
+const SWEEP_INTERVAL_MS = 60_000;
+const GAME_END_TTL_MS = 10 * 60_000; // finished rooms are dropped after this
+const IDLE_ROOM_TTL_MS = 60 * 60_000; // rooms with no activity are dropped after this
 
 // Bot players are only added when the owner is alone in the lobby, so the game is
 // playable solo: 1 human + 3 bots = 4 players (the room maximum).
@@ -38,12 +50,53 @@ function publicPlayer(p) {
 }
 
 export class RoomManager {
-  constructor({ io, dictionary, rules = DEFAULT_RULES }) {
+  /**
+   * @param {object} opts
+   * @param {number|null} [opts.forceRoundSeconds] - testing override: every room uses this
+   *   round length, ignoring the client's 20–40 s choice.
+   */
+  constructor({ io, dictionary, rules = DEFAULT_RULES, forceRoundSeconds = null }) {
+    this.forceRoundSeconds = forceRoundSeconds;
     this.io = io;
     this.dictionary = dictionary;
     this.rules = { ...DEFAULT_RULES, ...rules };
     this.rooms = new Map(); // code -> room
     this.socketIndex = new Map(); // socketId -> {code, playerId}
+    this.sweepTimer = setInterval(() => this.sweep(), SWEEP_INTERVAL_MS);
+    this.sweepTimer.unref?.();
+  }
+
+  /** Drop finished and long-idle rooms so memory does not grow forever. */
+  sweep(now = Date.now()) {
+    for (const room of [...this.rooms.values()]) {
+      const finishedExpired = room.status === ROOM_STATUS.GAME_END && now - (room.endedAt || now) >= GAME_END_TTL_MS;
+      const idleExpired = now - (room.lastActivityAt || now) >= IDLE_ROOM_TTL_MS;
+      if (finishedExpired || idleExpired) this._destroyRoom(room);
+    }
+  }
+
+  dispose() {
+    clearInterval(this.sweepTimer);
+    for (const room of [...this.rooms.values()]) this._destroyRoom(room);
+  }
+
+  _destroyRoom(room) {
+    this._clearRoundTimer(room);
+    this._clearNextRoundTimer(room);
+    if (room.abandonTimer) clearTimeout(room.abandonTimer);
+    room.abandonTimer = null;
+    for (const p of room.players.values()) {
+      if (p.removeTimer) clearTimeout(p.removeTimer);
+      if (p.socketId) {
+        this.socketIndex.delete(p.socketId);
+        this.io.sockets?.sockets?.get(p.socketId)?.leave(room.code);
+      }
+    }
+    this.rooms.delete(room.code);
+  }
+
+  _touch(room) {
+    room.lastActivityAt = Date.now();
   }
 
   _emitRoomState(code) {
@@ -62,11 +115,14 @@ export class RoomManager {
         rounds: room.rules.rounds,
         roundSeconds: room.rules.roundSeconds,
         poolSize: room.rules.poolSize,
+        poolVowels: room.rules.poolVowels,
+        poolConsonants: room.rules.poolConsonants,
         jokerCount: room.rules.jokerCount,
         minWordLength: room.rules.minWordLength,
       },
       roundIndex: room.roundIndex,
       totalRounds: room.rules.rounds,
+      nextRoundAtUtc: room.nextRoundAt ? new Date(room.nextRoundAt).toISOString() : null,
       ownerId: room.ownerId,
       players: [...room.players.values()].map((p) => ({
         ...publicPlayer(p),
@@ -100,7 +156,7 @@ export class RoomManager {
     if (!playerName) return { ok: false, error: "NAME_REQUIRED" };
 
     // Leave previous room if any.
-    this.leaveRoom(socket, { silent: true });
+    this.leaveRoom(socket, { explicit: true });
 
     let code;
     do {
@@ -116,13 +172,22 @@ export class RoomManager {
       socketId: socket.id,
       totalScore: 0,
       isBot: false,
+      token: this._newToken(),
+      removeTimer: null,
     };
 
     const room = {
+      lastActivityAt: Date.now(),
+      endedAt: null,
+      nextRoundAt: null,
+      nextRoundTimer: null,
       code,
       ownerId: playerId,
       status: ROOM_STATUS.LOBBY,
-      rules: { ...this.rules, roundSeconds: clampRoundSeconds(roundSeconds, this.rules.roundSeconds) },
+      rules: {
+        ...this.rules,
+        roundSeconds: this.forceRoundSeconds ?? clampRoundSeconds(roundSeconds, clampRoundSeconds(this.rules.roundSeconds)),
+      },
       players: new Map([[playerId, player]]),
       round: null,
       roundIndex: 0,
@@ -135,39 +200,29 @@ export class RoomManager {
     this.socketIndex.set(socket.id, { code, playerId });
     socket.join(code);
     this._emitRoomState(code);
-    return { ok: true, room: this._serializeRoom(room), playerId };
+    return { ok: true, room: this._serializeRoom(room), playerId, token: player.token };
   }
 
-  joinRoom(socket, { code, name }) {
+  joinRoom(socket, { code, name, token } = {}) {
     const roomCode = String(code || "").trim().toUpperCase();
     const room = this.rooms.get(roomCode);
     if (!room) return { ok: false, error: "ROOM_NOT_FOUND" };
-    // Mid-round join not supported in MVP; reconnect of an existing disconnected player is handled below.
+
+    // Reconnect: only with the secret token handed out on create/join. A name alone is
+    // never enough, otherwise anyone knowing the code could take over a dropped seat.
+    if (token) {
+      const existing = [...room.players.values()].find((p) => !p.isBot && p.token === String(token));
+      if (!existing) return { ok: false, error: "SESSION_EXPIRED" };
+      return this._reattach(socket, room, existing);
+    }
 
     const playerName = this._cleanName(name);
     if (!playerName) return { ok: false, error: "NAME_REQUIRED" };
 
-    // Reconnect: same name in room that is disconnected (bots never reconnect).
-    const existing = [...room.players.values()].find(
-      (p) => !p.isBot && p.name.toLocaleLowerCase("tr") === playerName.toLocaleLowerCase("tr")
+    const sameName = [...room.players.values()].some(
+      (p) => p.name.toLocaleLowerCase("tr") === playerName.toLocaleLowerCase("tr")
     );
-    if (existing) {
-      if (existing.connected) {
-        return { ok: false, error: "NAME_TAKEN" };
-      }
-      // Reconnect existing player
-      this.leaveRoom(socket, { silent: true });
-      existing.connected = true;
-      existing.socketId = socket.id;
-      this.socketIndex.set(socket.id, { code: roomCode, playerId: existing.id });
-      socket.join(roomCode);
-      this._emitRoomState(roomCode);
-      // If a round is active, also send current round to the reconnecting socket.
-      if (room.status === ROOM_STATUS.IN_ROUND && room.round) {
-        socket.emit(EVENTS.ROUND_START, this._roundPayload(room));
-      }
-      return { ok: true, room: this._serializeRoom(room), playerId: existing.id, reconnected: true };
-    }
+    if (sameName) return { ok: false, error: "NAME_TAKEN" };
 
     if (room.status !== ROOM_STATUS.LOBBY) {
       return { ok: false, error: "GAME_ALREADY_STARTED" };
@@ -176,7 +231,7 @@ export class RoomManager {
       return { ok: false, error: "ROOM_FULL" };
     }
 
-    this.leaveRoom(socket, { silent: true });
+    this.leaveRoom(socket, { explicit: true });
     const playerId = this._newPlayerId();
     const player = {
       id: playerId,
@@ -186,12 +241,80 @@ export class RoomManager {
       socketId: socket.id,
       totalScore: 0,
       isBot: false,
+      token: this._newToken(),
+      removeTimer: null,
     };
     room.players.set(playerId, player);
     this.socketIndex.set(socket.id, { code: roomCode, playerId });
     socket.join(roomCode);
+    this._touch(room);
     this._emitRoomState(roomCode);
-    return { ok: true, room: this._serializeRoom(room), playerId };
+    return { ok: true, room: this._serializeRoom(room), playerId, token: player.token };
+  }
+
+  /**
+   * Bind a (new) socket to an existing player seat. If the seat is still held by
+   * another socket (e.g. a stale tab), that socket is detached first.
+   * The ack carries everything the client needs to restore the current screen,
+   * so no separate round:start is emitted (it would race with the ack).
+   */
+  _reattach(socket, room, player) {
+    if (player.socketId === socket.id) {
+      // Same socket asking again: just resend the snapshot.
+      return this._joinSnapshot(room, player, true);
+    }
+    // Detach this socket from any other room first.
+    const prevRef = this.socketIndex.get(socket.id);
+    if (prevRef && !(prevRef.code === room.code && prevRef.playerId === player.id)) {
+      this.leaveRoom(socket, { silent: false, explicit: true });
+      if (this.rooms.get(room.code) !== room || room.players.get(player.id) !== player) {
+        return { ok: false, error: "SESSION_EXPIRED" };
+      }
+    }
+    if (room.abandonTimer) {
+      clearTimeout(room.abandonTimer);
+      room.abandonTimer = null;
+    }
+    if (player.socketId) {
+      this.socketIndex.delete(player.socketId);
+      this.io.sockets?.sockets?.get(player.socketId)?.leave(room.code);
+    }
+    if (player.removeTimer) {
+      clearTimeout(player.removeTimer);
+      player.removeTimer = null;
+    }
+    player.connected = true;
+    player.socketId = socket.id;
+    this.socketIndex.set(socket.id, { code: room.code, playerId: player.id });
+    socket.join(room.code);
+    if (!room.ownerId || !room.players.get(room.ownerId)?.connected) {
+      room.ownerId = player.id;
+      if (room.status === ROOM_STATUS.LOBBY) player.ready = true;
+    }
+    this._touch(room);
+    this._emitRoomState(room.code);
+    return this._joinSnapshot(room, player, true);
+  }
+
+  _joinSnapshot(room, player, reconnected) {
+    const snapshot = {
+      ok: true,
+      room: this._serializeRoom(room),
+      playerId: player.id,
+      token: player.token,
+      reconnected,
+      round: null,
+      myWords: [],
+      myScore: 0,
+      lastRound: room.history[room.history.length - 1] || null,
+      gameOver: room.status === ROOM_STATUS.GAME_END ? this._buildGameOver(room) : null,
+    };
+    if (room.status === ROOM_STATUS.IN_ROUND && room.round) {
+      snapshot.round = this._roundPayload(room);
+      snapshot.myWords = (room.round.wordsByPlayer.get(player.id) || []).map((w) => ({ ...w }));
+      snapshot.myScore = this._playerRoundScore(room, player.id);
+    }
+    return snapshot;
   }
 
   setReady(socket, { ready }) {
@@ -202,11 +325,18 @@ export class RoomManager {
       return { ok: false, error: "INVALID_STATE" };
     }
     player.ready = !!ready;
+    this._touch(room);
     this._emitRoomState(room.code);
     return { ok: true };
   }
 
-  leaveRoom(socket, { silent = false } = {}) {
+  /**
+   * Detach a socket from its room.
+   * - explicit (room:leave / joining another room): the seat is given up right away in the lobby.
+   * - not explicit (network drop): the seat is kept so the client can come back with its token;
+   *   in the lobby it is released after LOBBY_RECONNECT_GRACE_MS.
+   */
+  leaveRoom(socket, { silent = false, explicit = true } = {}) {
     const ref = this.socketIndex.get(socket.id);
     if (!ref) return { ok: false, error: "NOT_IN_ROOM" };
     const room = this.rooms.get(ref.code);
@@ -216,36 +346,44 @@ export class RoomManager {
     if (!room) return { ok: true };
 
     const player = room.players.get(ref.playerId);
-    if (!player) return { ok: true };
+    if (!player || player.socketId !== socket.id) return { ok: true }; // seat already taken over
+
+    this._touch(room);
+    player.connected = false;
+    player.socketId = null;
 
     if (room.status === ROOM_STATUS.LOBBY) {
-      // In lobby, remove player completely.
-      room.players.delete(ref.playerId);
-      if (room.ownerId === ref.playerId) {
-        const next = [...room.players.values()].find((p) => !p.isBot);
-        room.ownerId = next ? next.id : null;
-        if (next) next.ready = true;
-      }
-      if (room.players.size === 0) {
-        this._clearRoundTimer(room);
-        this.rooms.delete(room.code);
+      if (explicit) {
+        this._removeLobbyPlayer(room, player.id, { silent });
         return { ok: true };
       }
-    } else {
-      // During/after game, mark disconnected (allow reconnect by name).
-      player.connected = false;
-      player.socketId = null;
-      // Bots never keep a room alive; clean up when no connected human remains.
-      const anyConnectedHuman = [...room.players.values()].some((p) => p.connected && !p.isBot);
-      if (!anyConnectedHuman) {
-        this._clearRoundTimer(room);
-        this.rooms.delete(room.code);
+      if (player.removeTimer) clearTimeout(player.removeTimer);
+      player.removeTimer = setTimeout(() => {
+        player.removeTimer = null;
+        const live = this.rooms.get(room.code);
+        if (live !== room || player.connected) return;
+        if (room.status === ROOM_STATUS.LOBBY) this._removeLobbyPlayer(room, player.id);
+      }, LOBBY_RECONNECT_GRACE_MS);
+      player.removeTimer.unref?.();
+    }
+
+    this._transferOwnerIfNeeded(room);
+
+    // Bots never keep a room alive. With no connected human left, an explicit leave ends
+    // the room now; a network drop gets a grace period to reconnect.
+    const anyConnectedHuman = [...room.players.values()].some((p) => p.connected && !p.isBot);
+    if (!anyConnectedHuman) {
+      if (explicit) {
+        this._destroyRoom(room);
         return { ok: true };
       }
-      // If owner disconnected, transfer ownership to a connected human.
-      if (room.ownerId === ref.playerId) {
-        const next = [...room.players.values()].find((p) => p.connected && !p.isBot);
-        if (next) room.ownerId = next.id;
+      if (!room.abandonTimer) {
+        room.abandonTimer = setTimeout(() => {
+          room.abandonTimer = null;
+          if (this.rooms.get(room.code) !== room) return;
+          if (![...room.players.values()].some((p) => p.connected && !p.isBot)) this._destroyRoom(room);
+        }, LOBBY_RECONNECT_GRACE_MS);
+        room.abandonTimer.unref?.();
       }
     }
 
@@ -253,17 +391,36 @@ export class RoomManager {
     return { ok: true };
   }
 
-  handleDisconnect(socket) {
-    // Treat as leave (marks disconnected during game).
-    const ref = this.socketIndex.get(socket.id);
-    if (!ref) return;
-    const room = this.rooms.get(ref.code);
-    if (!room) {
-      this.socketIndex.delete(socket.id);
+  _removeLobbyPlayer(room, playerId, { silent = false } = {}) {
+    const player = room.players.get(playerId);
+    if (player?.removeTimer) clearTimeout(player.removeTimer);
+    room.players.delete(playerId);
+    const humans = [...room.players.values()].filter((p) => !p.isBot);
+    if (humans.length === 0) {
+      this._destroyRoom(room);
       return;
     }
-    // For lobby: full remove. For game: mark disconnected.
-    this.leaveRoom(socket, { silent: false });
+    if (room.ownerId === playerId) {
+      const next = humans.find((p) => p.connected) || humans[0];
+      room.ownerId = next.id;
+      next.ready = true;
+    }
+    if (!silent) this._emitRoomState(room.code);
+  }
+
+  /** Hand ownership to a connected human when the owner is gone. */
+  _transferOwnerIfNeeded(room) {
+    const owner = room.players.get(room.ownerId);
+    if (owner && owner.connected) return;
+    const next = [...room.players.values()].find((p) => p.connected && !p.isBot);
+    if (!next) return;
+    room.ownerId = next.id;
+    if (room.status === ROOM_STATUS.LOBBY) next.ready = true;
+  }
+
+  handleDisconnect(socket) {
+    // A network drop keeps the seat for reconnecting with the token.
+    this.leaveRoom(socket, { silent: false, explicit: false });
   }
 
   startGame(socket) {
@@ -275,7 +432,11 @@ export class RoomManager {
     if (room.status === ROOM_STATUS.GAME_END) return { ok: false, error: "GAME_ALREADY_ENDED" };
 
     const connectedPlayers = [...room.players.values()].filter((p) => p.connected);
-    if (connectedPlayers.length < room.rules.minPlayers) return { ok: false, error: "NOT_ENOUGH_PLAYERS" };
+    // The player minimum applies to starting a game; once it runs, the remaining players
+    // may finish it even if someone dropped out.
+    if (room.status === ROOM_STATUS.LOBBY && connectedPlayers.length < room.rules.minPlayers) {
+      return { ok: false, error: "NOT_ENOUGH_PLAYERS" };
+    }
     const allReady = connectedPlayers.every((p) => p.ready);
     if (!allReady) return { ok: false, error: "PLAYERS_NOT_READY" };
 
@@ -324,14 +485,21 @@ export class RoomManager {
 
   _startRound(room) {
     this._clearRoundTimer(room);
+    this._clearNextRoundTimer(room);
+    this._touch(room);
     room.roundIndex += 1;
     const roundId = `${room.code}-R${room.roundIndex}-${Date.now()}`;
     const { letters, jokerCount } = generateSolvablePool({
       size: room.rules.poolSize,
+      vowelCount: room.rules.poolVowels,
+      consonantCount: room.rules.poolConsonants,
       jokerCount: room.rules.jokerCount,
       dictionary: this.dictionary,
       minWordLength: room.rules.minWordLength,
-      minSolvable: 5,
+      minSolvable: room.rules.minSolvableWords,
+      minLongWords: room.rules.minLongWords,
+      longWordLength: room.rules.longWordLength,
+      maxAttempts: 40,
     });
     const startedAt = Date.now();
     const endsAt = startedAt + room.rules.roundSeconds * 1000;
@@ -443,9 +611,22 @@ export class RoomManager {
     // Simple per-socket rate limit (spam guard)
     const now = Date.now();
     if (player._lastSubmitAt && now - player._lastSubmitAt < 250) {
-      return this._wordResult(socket, { ok: false, reason: "RATE_LIMIT", word: String(word || ""), points: 0, totalScore: this._playerRoundScore(room, player.id), roundId });
+      return this._wordResult(socket, { ok: false, reason: "RATE_LIMIT", word: String(word || "").slice(0, MAX_RAW_WORD_CHARS), points: 0, totalScore: this._playerRoundScore(room, player.id), roundId });
     }
     player._lastSubmitAt = now;
+    this._touch(room);
+
+    // Reject oversized/non-string input before it is normalized, stored or broadcast.
+    if (typeof word !== "string" || word.length > MAX_RAW_WORD_CHARS) {
+      return this._wordResult(socket, {
+        ok: false,
+        reason: typeof word === "string" ? REJECT_REASONS.TOO_LONG : REJECT_REASONS.INVALID_CHARS,
+        word: "",
+        points: 0,
+        totalScore: this._playerRoundScore(room, player.id),
+        roundId: room.round?.roundId ?? null,
+      });
+    }
 
     const payload = this._applySubmission(room, player, roundId, word);
     return this._wordResult(socket, payload);
@@ -490,9 +671,17 @@ export class RoomManager {
       list.push({ word: result.normalized, points: result.points, accepted: true, reason: null });
       room.round.wordsByPlayer.set(player.id, list);
     } else if (!roundClosed) {
-      // record rejected attempt (optional, but useful for UI)
+      // Record rejected attempts for the round summary, capped so spam cannot grow it.
       const list = room.round.wordsByPlayer.get(player.id) || [];
-      list.push({ word: result.normalized || rawWord, points: 0, accepted: false, reason: result.reason });
+      const rejected = list.reduce((n, w) => n + (w.accepted ? 0 : 1), 0);
+      if (rejected < MAX_RECORDED_REJECTS_PER_ROUND) {
+        list.push({
+          word: (result.normalized || rawWord).slice(0, MAX_RAW_WORD_CHARS),
+          points: 0,
+          accepted: false,
+          reason: result.reason,
+        });
+      }
       room.round.wordsByPlayer.set(player.id, list);
     }
 
@@ -535,21 +724,44 @@ export class RoomManager {
       p.totalScore += roundScore;
       p.ready = !!p.isBot; // bots are always ready for the next round; humans must confirm
     }
-    // Owner stays "ready" convenience? no, keep explicit.
-
-    const roundSummary = this._buildRoundSummary(room);
-    room.history.push(roundSummary);
 
     const isLast = room.roundIndex >= room.rules.rounds;
+    const roundSummary = { ...this._buildRoundSummary(room), isLast };
+    room.history.push(roundSummary);
+
     room.status = isLast ? ROOM_STATUS.GAME_END : ROOM_STATUS.ROUND_END;
+    if (isLast) {
+      room.endedAt = Date.now(); // swept after GAME_END_TTL_MS
+    } else {
+      // Nobody can stall the game by never pressing "ready": the next round starts by itself.
+      room.nextRoundAt = Date.now() + NEXT_ROUND_AUTO_MS;
+      room.nextRoundTimer = setTimeout(() => this._autoNextRound(room), NEXT_ROUND_AUTO_MS);
+      room.nextRoundTimer.unref?.();
+    }
 
     this.io.to(room.code).emit(EVENTS.ROUND_END, roundSummary);
     this._emitRoomState(room.code);
 
     if (isLast) {
       this.io.to(room.code).emit(EVENTS.GAME_OVER, this._buildGameOver(room));
-      // keep room for a bit? For MVP leave it; owner can create new room.
     }
+  }
+
+  _autoNextRound(room) {
+    room.nextRoundTimer = null;
+    room.nextRoundAt = null;
+    if (this.rooms.get(room.code) !== room) return;
+    if (room.status !== ROOM_STATUS.ROUND_END) return;
+    if (room.roundIndex >= room.rules.rounds) return;
+    const anyConnectedHuman = [...room.players.values()].some((p) => p.connected && !p.isBot);
+    if (!anyConnectedHuman) return;
+    this._startRound(room);
+  }
+
+  _clearNextRoundTimer(room) {
+    if (room.nextRoundTimer) clearTimeout(room.nextRoundTimer);
+    room.nextRoundTimer = null;
+    room.nextRoundAt = null;
   }
 
   _buildRoundSummary(room) {
@@ -590,11 +802,18 @@ export class RoomManager {
         totalScore: p.totalScore,
       }))
       .sort((a, b) => b.totalScore - a.totalScore);
+    // Competition ranking: equal scores share a rank (1, 1, 3, ...).
+    standings.forEach((s, i) => {
+      s.rank = i > 0 && s.totalScore === standings[i - 1].totalScore ? standings[i - 1].rank : i + 1;
+    });
+    const winners = standings.filter((s) => s.rank === 1);
     return {
       code: room.code,
       totalRounds: room.rules.rounds,
       standings,
-      winner: standings[0] || null,
+      winners,
+      isTie: winners.length > 1,
+      winner: winners.length === 1 ? winners[0] : null,
       history: room.history,
     };
   }
@@ -613,6 +832,10 @@ export class RoomManager {
   _cleanName(name) {
     const n = String(name || "").trim().replace(/\s+/g, " ").slice(0, 24);
     return n;
+  }
+
+  _newToken() {
+    return randomBytes(18).toString("base64url");
   }
 
   _newPlayerId(prefix = "p") {

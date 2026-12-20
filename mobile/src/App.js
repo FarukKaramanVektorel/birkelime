@@ -11,7 +11,7 @@ import {
   View,
 } from "react-native";
 import { io } from "socket.io-client";
-import { EVENTS, SERVER_URL, reasonText } from "./protocol";
+import { EVENTS, SERVER_URL, errorText, reasonText } from "./protocol";
 
 const COLORS = {
   bg: "#0f172a",
@@ -75,6 +75,20 @@ function syncUsedTiles(text, prevUsed, letters) {
   return prevUsed.filter((idx) => !drop.has(idx));
 }
 
+const VOWEL_LETTERS = [..."aeıioöuü"];
+const CONSONANT_LETTERS = [..."bcçdfgğhjklmnprsştvyz"];
+
+// Indexes of `word` the joker has to cover: every copy of a letter beyond the pool's count.
+function jokerPositions(word, poolCounts) {
+  const seen = {};
+  const out = [];
+  [...word].forEach((c, i) => {
+    seen[c] = (seen[c] || 0) + 1;
+    if (seen[c] > (poolCounts[c] || 0)) out.push(i);
+  });
+  return out;
+}
+
 export default function App() {
   const socketRef = useRef(null);
   const [myId, setMyId] = useState(null);
@@ -92,19 +106,37 @@ export default function App() {
   const [left, setLeft] = useState(0);
   const [busy, setBusy] = useState(false);
   const [roundSeconds, setRoundSeconds] = useState(30);
+  const [now, setNow] = useState(Date.now());
+  const [jokerOpen, setJokerOpen] = useState(false);
+  // { code, token, name }: lets the app take its seat back after a network drop.
+  const sessionRef = useRef(null);
+  const applyJoinRef = useRef(null);
 
   const ensureSocket = useCallback(() => {
     if (socketRef.current) return socketRef.current;
     const s = io(SERVER_URL, { transports: ["websocket", "polling"], reconnection: true });
     socketRef.current = s;
-    s.on("connect", () => setConnected(true));
+    s.on("connect", () => {
+      setConnected(true);
+      const session = sessionRef.current;
+      if (!session?.token) return;
+      s.emit(EVENTS.ROOM_JOIN, { code: session.code, token: session.token }, (res) => {
+        if (res?.ok) applyJoinRef.current?.(res, session.name);
+        else if (res?.error === "SESSION_EXPIRED" || res?.error === "ROOM_NOT_FOUND") {
+          sessionRef.current = null;
+          setRoom(null); setRound(null); setRoundEnd(null); setGameOver(null); setMyId(null);
+          setView("login");
+          Alert.alert("Bağlantı", "Oda artık yok veya oturum süresi doldu.");
+        }
+      });
+    });
     s.on("disconnect", () => setConnected(false));
 
     s.on(EVENTS.ROOM_STATE, (r) => {
       setRoom(r);
       if (r.status === "LOBBY") setView((v) => (v === "login" ? v : "waiting"));
-      else if (r.status === "ROUND_END") setView("roundEnd");
-      else if (r.status === "GAME_END") setView("gameOver");
+      // ROUND_END / GAME_END screens are driven by round:end / game:over (or the join ack),
+      // which carry the data those screens need.
     });
     s.on(EVENTS.ROUND_START, (payload) => {
       setRound(payload);
@@ -113,6 +145,7 @@ export default function App() {
       setMyWords([]);
       setWord("");
       setUsedTiles([]);
+      setJokerOpen(false);
       setView("playing");
     });
     s.on(EVENTS.ROUND_END, (summary) => {
@@ -158,6 +191,39 @@ export default function App() {
     return () => clearInterval(id);
   }, [view, round]);
 
+  // Apply a room:create / room:join ack; a reconnect ack also restores the current screen.
+  const applyJoin = (res, playerName) => {
+    setMyId(res.playerId);
+    setRoom(res.room);
+    sessionRef.current = { code: res.room.code, token: res.token, name: playerName };
+    const status = res.room.status;
+    if (status === "IN_ROUND" && res.round) {
+      setRound(res.round);
+      setRoundEnd(null);
+      setGameOver(null);
+      setMyWords((res.myWords || []).slice().reverse());
+      setWord("");
+      setUsedTiles([]);
+      setJokerOpen(false);
+      setView("playing");
+    } else if (status === "GAME_END" && res.gameOver) {
+      setGameOver(res.gameOver);
+      setView("gameOver");
+    } else if (status === "ROUND_END" && res.lastRound) {
+      setRoundEnd(res.lastRound);
+      setView("roundEnd");
+    } else {
+      setView("waiting");
+    }
+  };
+  applyJoinRef.current = applyJoin;
+
+  useEffect(() => {
+    if (view !== "roundEnd" || !room?.nextRoundAtUtc) return undefined;
+    const id = setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(id);
+  }, [view, room?.nextRoundAtUtc]);
+
   const run = async (fn) => {
     if (busy) return;
     setBusy(true);
@@ -172,38 +238,36 @@ export default function App() {
     run(async () => {
       if (!name.trim()) return Alert.alert("Hata", "Oyuncu adı gerekli");
       const res = await emitAck(EVENTS.ROOM_CREATE, { name: name.trim(), roundSeconds });
-      if (!res.ok) return Alert.alert("Hata", res.error || "Oda oluşturulamadı");
-      setMyId(res.playerId);
-      setRoom(res.room);
-      setView("waiting");
+      if (!res.ok) return Alert.alert("Hata", errorText(res.error, "Oda oluşturulamadı"));
+      setRoundEnd(null);
+      setGameOver(null);
+      applyJoin(res, name.trim());
     });
 
   const doJoin = () =>
     run(async () => {
       if (!name.trim() || !code.trim()) return Alert.alert("Hata", "Ad ve oda kodu gerekli");
       const res = await emitAck(EVENTS.ROOM_JOIN, { code: code.trim().toUpperCase(), name: name.trim() });
-      if (!res.ok) return Alert.alert("Hata", res.error || "Odaya katılamadı");
-      setMyId(res.playerId);
-      setRoom(res.room);
-      setView("waiting");
+      if (!res.ok) return Alert.alert("Hata", errorText(res.error, "Odaya katılamadı"));
+      applyJoin(res, name.trim());
     });
 
   const doReady = (ready) =>
     run(async () => {
       const res = await emitAck(EVENTS.ROOM_READY, { ready });
-      if (!res.ok) Alert.alert("Hata", res.error || "Durum güncellenemedi");
+      if (!res.ok) Alert.alert("Hata", errorText(res.error, "Durum güncellenemedi"));
     });
 
   const doStart = () =>
     run(async () => {
       const res = await emitAck(EVENTS.GAME_START, {});
-      if (!res.ok) Alert.alert("Hata", res.error || "Başlatılamadı");
+      if (!res.ok) Alert.alert("Hata", errorText(res.error, "Başlatılamadı"));
     });
 
   const doStartBots = () =>
     run(async () => {
       const res = await emitAck(EVENTS.GAME_START_BOTS, { botCount: 3 });
-      if (!res.ok) Alert.alert("Hata", res.error || "Botlu oyun başlatılamadı");
+      if (!res.ok) Alert.alert("Hata", errorText(res.error, "Botlu oyun başlatılamadı"));
     });
 
   const doSubmit = () =>
@@ -212,6 +276,7 @@ export default function App() {
       if (!w || !round) return;
       setWord("");
       setUsedTiles([]);
+      setJokerOpen(false);
       const res = await emitAck(EVENTS.WORD_SUBMIT, { roundId: round.roundId, word: w });
       setMyWords((prev) => [{ word: res.word || w, accepted: !!res.ok, reason: res.reason, points: res.points || 0 }, ...prev]);
       if (!res.ok && res.reason) Alert.alert("Geçersiz", reasonText(res.reason));
@@ -219,6 +284,7 @@ export default function App() {
 
   const doLeave = () => {
     emitAck(EVENTS.ROOM_LEAVE, {});
+    sessionRef.current = null;
     setRoom(null);
     setRound(null);
     setRoundEnd(null);
@@ -255,9 +321,30 @@ export default function App() {
     setUsedTiles([...usedTiles, i]);
   };
 
+  const jokerCount = round?.jokerCount || 0;
+  const jokerPos = round ? jokerPositions(word, poolCounts) : [];
+  const jokerLastIsJoker = jokerPos.length > 0 && jokerPos[jokerPos.length - 1] === [...word].length - 1;
+  const jokerLetter = jokerPos.length ? [...word][jokerPos[0]] : "";
+  const tooManyMissing = jokerPos.length > jokerCount;
+
+  const pressJoker = () => {
+    if (jokerLastIsJoker) {
+      // Second press on the joker removes the letter it stands for.
+      setWord([...word].slice(0, -1).join(""));
+      return;
+    }
+    if (jokerPos.length >= jokerCount) return Alert.alert("Joker", "Joker bu kelimede kullanıldı.");
+    setJokerOpen((o) => !o);
+  };
+
+  const pickJokerLetter = (l) => {
+    setWord(word + l);
+    setJokerOpen(false);
+  };
+
   return (
     <View style={styles.root}>
-      <StatusBar style="light" />
+      <StatusBar barStyle="light-content" backgroundColor={COLORS.bg} />
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         <Text style={styles.title}>Bir Kelime Bir İşlem</Text>
         <Text style={styles.subtitle}>{connected ? "Sunucu bağlı" : "Sunucuya bağlanılıyor…"} · Web ile aynı odada oyna</Text>
@@ -295,6 +382,9 @@ export default function App() {
               <Text style={styles.h2}>Bekleme Odası</Text>
               <Text style={styles.code}>{room.code}</Text>
               <Text style={styles.muted}>En az {room.rules.minPlayers} kişi hazır olunca sahip başlatır. Kimse yoksa sahip 3 botla tek başına oynayabilir.</Text>
+              <Text style={[styles.muted, { marginTop: 6 }]}>
+                {room.rules.rounds} tur · {room.rules.roundSeconds} sn · {room.rules.poolVowels != null ? `${room.rules.poolVowels} sesli + ${room.rules.poolConsonants} sessiz harf` : `${room.rules.poolSize} harf`}{room.rules.jokerCount ? " + ★ joker" : ""}
+              </Text>
             </Card>
             <Card>
               <Text style={styles.h3}>Oyuncular ({room.players.length}/{room.rules.maxPlayers})</Text>
@@ -357,22 +447,57 @@ export default function App() {
                     </TouchableOpacity>
                   );
                 })}
-                {round.jokerCount > 0 && (
-                  <View style={[styles.letter, { borderColor: COLORS.purple }]}>
+                {jokerCount > 0 && (
+                  <TouchableOpacity
+                    onPress={pressJoker}
+                    style={[
+                      styles.letter,
+                      { borderColor: COLORS.purple },
+                      jokerPos.length >= jokerCount && !jokerLastIsJoker && { opacity: 0.35 },
+                      jokerLastIsJoker && { backgroundColor: "#2e2550" },
+                    ]}
+                  >
                     <Text style={[styles.letterText, { color: COLORS.purple }]}>★</Text>
-                  </View>
+                    {!!jokerLetter && <Text style={styles.jokerSub}>{upperTr(jokerLetter)}</Text>}
+                  </TouchableOpacity>
                 )}
               </View>
-              <Text style={[styles.muted, { marginBottom: 8 }]}>Harflere tıkla; son eklediğin harfe tekrar tıklarsan kelimeden silinir.</Text>
+              {jokerOpen && (
+                <View style={styles.jokerPicker}>
+                  <Text style={styles.muted}>Joker hangi harf olsun?</Text>
+                  {[["Sesli", VOWEL_LETTERS], ["Sessiz", CONSONANT_LETTERS]].map(([label, letters]) => (
+                    <View key={label} style={styles.jpRow}>
+                      <Text style={styles.jpLabel}>{label}</Text>
+                      {letters.map((l) => {
+                        // Letters still free in the pool come from their own tile, not the joker.
+                        const free = [...word].filter((c) => c === l).length < (poolCounts[l] || 0);
+                        return (
+                          <TouchableOpacity key={l} disabled={free} onPress={() => pickJokerLetter(l)} style={[styles.jp, free && { opacity: 0.3 }]}>
+                            <Text style={styles.jpText}>{upperTr(l)}</Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </View>
+                  ))}
+                </View>
+              )}
+              <Text style={[styles.muted, { marginBottom: 8 }]}>
+                Harflere tıkla; son eklediğin harfe tekrar tıklarsan kelimeden silinir.
+                {jokerCount > 0 ? " ★ joker, kelime başına bir kez istediğin sesli ya da sessiz harfin yerine geçer." : ""}
+              </Text>
+              {tooManyMissing && (
+                <Text style={{ color: COLORS.bad, marginBottom: 6 }}>
+                  {jokerCount ? "Havuzda olmayan birden fazla harf var; joker yalnızca birini karşılar." : "Havuzda olmayan harf var."}
+                </Text>
+              )}
               <TextInput
-                style={styles.input}
+                style={[styles.input, tooManyMissing && { borderColor: "#ef4444" }]}
                 value={upperTr(word)}
                 onChangeText={(text) => {
                   const lower = lowerTr(text);
                   setWord(lower);
                   setUsedTiles((prev) => syncUsedTiles(lower, prev, round.letters));
                 }}
-                autoCapitalize="characters"
                 placeholder="Kelimeni yaz"
                 placeholderTextColor={COLORS.muted}
                 maxLength={12}
@@ -422,6 +547,11 @@ export default function App() {
             </Card>
             <Card>
               <Text style={styles.h3}>Hazırlık</Text>
+              {!roundEnd.isLast && room?.nextRoundAtUtc && (
+                <Text style={[styles.muted, { marginBottom: 8 }]}>
+                  Herkes hazır olmasa da sonraki tur {Math.max(0, Math.ceil((Date.parse(room.nextRoundAtUtc) - now) / 1000))} sn içinde otomatik başlar.
+                </Text>
+              )}
               {room?.players.map((p) => (
                 <View key={p.id} style={styles.playerRow}>
                   <Text style={{ flex: 1, color: COLORS.text }}>
@@ -442,14 +572,20 @@ export default function App() {
         {view === "gameOver" && gameOver && (
           <Card>
             <Text style={styles.h2}>Oyun Bitti</Text>
-            <Text style={styles.muted}>{gameOver.totalRounds} tur sonunda genel sıralama</Text>
-            {gameOver.standings.map((p, i) => (
+            <Text style={styles.muted}>
+              {gameOver.isTie ? `Berabere! ${gameOver.winners.map((w) => w.name).join(", ")} birinciliği paylaştı. ` : ""}
+              {gameOver.totalRounds} tur sonunda genel sıralama
+            </Text>
+            {gameOver.standings.map((p, idx) => {
+              const i = (p.rank ?? idx + 1) - 1; // equal scores share a rank
+              return (
               <View key={p.playerId} style={[styles.podiumRow, i === 0 && styles.podiumFirst]}>
                 <Text style={{ width: 40, fontSize: 20, fontWeight: "800", color: i === 0 ? COLORS.gold : COLORS.muted }}>{i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`}</Text>
                 <Text style={{ flex: 1, fontWeight: "700", color: COLORS.text }}>{p.name}{p.playerId === myId ? " (sen)" : ""}</Text>
                 <Text style={{ color: i === 0 ? COLORS.gold : COLORS.text, fontWeight: "800", fontSize: 18 }}>{p.totalScore}</Text>
               </View>
-            ))}
+              );
+            })}
             <View style={{ flexDirection: "row", gap: 8, marginTop: 14 }}>
               <Button title="Tekrar Oyna" onPress={doCreate} disabled={busy} />
               <Button title="Çık" tone="ghost" onPress={doLeave} />
@@ -491,4 +627,10 @@ const styles = StyleSheet.create({
   standMeta: { flexDirection: "row", justifyContent: "space-between", marginTop: 3 },
   podiumRow: { flexDirection: "row", alignItems: "center", backgroundColor: "rgba(148,163,184,0.12)", borderRadius: 10, padding: 12, marginBottom: 7 },
   podiumFirst: { borderColor: COLORS.gold, borderWidth: 1 },
+  jokerSub: { position: "absolute", right: 4, bottom: 1, fontSize: 11, fontWeight: "800", color: COLORS.purple },
+  jokerPicker: { borderWidth: 1, borderColor: COLORS.purple, backgroundColor: "rgba(167,139,250,0.08)", borderRadius: 10, padding: 10, marginBottom: 12 },
+  jpRow: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 6, marginTop: 8 },
+  jpLabel: { width: 52, color: COLORS.muted, fontSize: 12 },
+  jp: { minWidth: 34, height: 34, borderRadius: 8, backgroundColor: COLORS.line, alignItems: "center", justifyContent: "center", paddingHorizontal: 6 },
+  jpText: { color: COLORS.text, fontWeight: "800", fontSize: 15 },
 });

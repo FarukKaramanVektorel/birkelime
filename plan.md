@@ -87,21 +87,21 @@ Ham kelime listesini projeye almadan önce tek seferlik bir betikle (script) şu
 ## 4. Aşamalı Geliştirme Yol Haritası
 
 ### Faz 1: Çekirdek Oyun Mantığı (1–2 Gün)
-* [ ] Türkçe kelime listesini indir, temizle ve `words_tr.json` / `words_tr.txt` olarak kaydet.
-* [ ] `normalizeTr(word)` fonksiyonunu yaz.
-* [ ] Harf havuzu üreticisini yaz (en az belirli sayıda geçerli kelime çıkan sesli/sessiz dengeli havuz).
-* [ ] Kelime doğrulama (sözlükte var mı? + harf frekansı uygun mu? + daha önce gönderildi mi?) ve puanlama modülünü birim testlerle doğrula.
+* [x] Türkçe kelime listesini indir, temizle ve `words_tr.json` / `words_tr.txt` olarak kaydet.
+* [x] `normalizeTr(word)` fonksiyonunu yaz.
+* [x] Harf havuzu üreticisini yaz (en az belirli sayıda geçerli kelime çıkan sesli/sessiz dengeli havuz).
+* [x] Kelime doğrulama (sözlükte var mı? + harf frekansı uygun mu? + daha önce gönderildi mi?) ve puanlama modülünü birim testlerle doğrula.
 
 ### Faz 2: Online Oda Sunucusu (2–3 Gün)
-* [ ] WebSocket / Socket.IO sunucusunu ayağa kaldır.
-* [ ] 2–4 kişilik oda oluşturma, katılma ve kopma (disconnect) yönetimini ekle.
-* [ ] Sunucu otoriteli tur sayacı ve tur sonu skor hesaplamasını bağla.
+* [x] WebSocket / Socket.IO sunucusunu ayağa kaldır.
+* [x] 2–4 kişilik oda oluşturma, katılma ve kopma (disconnect) yönetimini ekle.
+* [x] Sunucu otoriteli tur sayacı ve tur sonu skor hesaplamasını bağla.
 
 ### Faz 3: Web Arayüzü (2–3 Gün)
-* [ ] Lobi ve bekleme odası ekranlarını tasarla.
-* [ ] Oyun ekranı (klavye + fare/dokunma ile harf seçimi, Enter ile gönderme).
-* [ ] Tur sonu karşılaştırma tablosu ve podyum ekranı.
+* [x] Lobi ve bekleme odası ekranlarını tasarla.
+* [x] Oyun ekranı (klavye + fare/dokunma ile harf seçimi, Enter ile gönderme).
+* [x] Tur sonu karşılaştırma tablosu ve podyum ekranı.
 
 ### Faz 4: Mobil Geçiş Hazırlığı (Sonraki Adım)
-* [ ] Aynı WebSocket sözleşmesini kullanarak **Flutter** veya **React Native** istemcisini geliştir.
-* [ ] Web ve mobil oyuncuların aynı odada karşılıklı oynayabilmesi için oda kodunu ve protokolü sabit tut.
+* [x] Aynı WebSocket sözleşmesini kullanarak **Flutter** veya **React Native** istemcisini geliştir.
+* [x] Web ve mobil oyuncuların aynı odada karşılıklı oynayabilmesi için oda kodunu ve protokolü sabit tut.

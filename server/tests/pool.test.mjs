@@ -71,3 +71,51 @@ test("generateSolvablePool yields a pool with at least N formable words from rea
   }
   assert.ok(count >= 5, `only ${count} solvable words for pool ${letters.join(",")}`);
 });
+
+test("split pool has exactly 2 distinct vowels and 6 distinct consonants", () => {
+  for (let seed = 1; seed <= 50; seed++) {
+    const { letters, jokerCount } = generatePool({ vowelCount: 2, consonantCount: 6, jokerCount: 1, rng: seededRng(seed) });
+    assert.equal(letters.length, 8);
+    assert.equal(jokerCount, 1);
+    assert.equal(new Set(letters).size, 8, `duplicate in ${letters.join("")}`);
+    assert.equal(letters.filter((c) => VOWELS.has(c)).length, 2, letters.join(""));
+    assert.equal(letters.filter((c) => CONSONANTS.has(c)).length, 6, letters.join(""));
+  }
+});
+
+test("2+6 pool with a joker guarantees plenty of words, including long ones", () => {
+  const words = fs.readFileSync(path.join(ROOT, "data", "words_tr.txt"), "utf8").trim().split(/\r?\n/);
+  const dict = new Set(words);
+  for (const seed of [7, 99, 2024]) {
+    const { letters, jokerCount } = generateSolvablePool({
+      vowelCount: 2,
+      consonantCount: 6,
+      jokerCount: 1,
+      dictionary: dict,
+      minSolvable: 80,
+      minLongWords: 15,
+      longWordLength: 5,
+      maxAttempts: 40,
+      rng: seededRng(seed),
+    });
+    let total = 0;
+    let long = 0;
+    for (const w of dict) {
+      if (canFormFromPool(w, letters, jokerCount)) {
+        total++;
+        if (w.length >= 5) long++;
+      }
+    }
+    assert.ok(total >= 80, `pool ${letters.join("")}: ${total} words`);
+    assert.ok(long >= 15, `pool ${letters.join("")}: ${long} long words`);
+  }
+});
+
+test("the joker covers one missing letter or one repeated letter, not two", () => {
+  const pool = ["a", "e", "k", "l", "m", "n", "r", "t"];
+  assert.equal(canFormFromPool("kalem", pool, 1), true); // no joker needed
+  assert.equal(canFormFromPool("anne", pool, 1), true); // joker = second n
+  assert.equal(canFormFromPool("kitap", pool, 1), false); // i and p both missing
+  assert.equal(canFormFromPool("kalım", pool, 1), true); // joker = ı
+  assert.equal(canFormFromPool("kalım", pool, 0), false);
+});

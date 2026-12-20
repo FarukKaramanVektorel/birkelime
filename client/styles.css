@@ -194,3 +194,13 @@ tr.me .stand-name { color: #fff; }
   .letter { width: 44px; height: 44px; font-size: 20px; }
   .timer { font-size: 36px; }
 }
+
+/* Joker */
+.letter.joker { position: relative; }
+.letter.joker small { position: absolute; right: 4px; bottom: 2px; font-size: 12px; color: var(--accent-2); }
+.joker-picker { background: rgba(167,139,250,.08); border: 1px solid var(--accent-2); border-radius: 10px; padding: 10px; margin: -6px 0 12px; }
+.jp-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.jp-label { width: 52px; font-size: 12px; color: var(--muted); }
+.jp { min-width: 34px; height: 34px; padding: 0 6px; font-weight: 800; text-transform: uppercase; }
+.jp:disabled { opacity: .3; cursor: not-allowed; }
+#word.over { border-color: #ef4444; }

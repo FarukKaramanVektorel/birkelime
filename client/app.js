@@ -1,17 +1,7 @@
-const EVENTS = {
-  ROOM_CREATE: "room:create",
-  ROOM_JOIN: "room:join",
-  ROOM_LEAVE: "room:leave",
-  ROOM_READY: "room:ready",
-  ROOM_STATE: "room:state",
-  GAME_START: "game:start",
-  GAME_START_BOTS: "game:start-bots",
-  ROUND_START: "round:start",
-  WORD_SUBMIT: "word:submit",
-  WORD_RESULT: "word:result",
-  ROUND_END: "round:end",
-  GAME_OVER: "game:over",
-};
+// Single source of truth for event names, served by the game server at /shared.
+import { EVENTS } from "/shared/protocol.mjs";
+
+const { io } = window; // global from /socket.io/socket.io.js
 
 const app = document.getElementById("app");
 const toastEl = document.getElementById("toast");
@@ -30,7 +20,76 @@ const state = {
   lastRoomCode: "",
   lastPlayerName: "",
   lastRoundSeconds: 30,
+  session: loadSession(), // { code, token, name } for reconnecting after a drop or reload
 };
+
+const SESSION_KEY = "birkelime.session";
+
+function loadSession() {
+  try { return JSON.parse(sessionStorage.getItem("birkelime.session") || "null"); } catch { return null; }
+}
+
+function saveSession(session) {
+  state.session = session;
+  try {
+    if (session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    else sessionStorage.removeItem(SESSION_KEY);
+  } catch { /* storage unavailable: reconnect still works while the page stays open */ }
+}
+
+function clearRoomState() {
+  saveSession(null);
+  state.room = null; state.myId = null; state.me = null;
+  state.round = null; state.roundEnd = null; state.gameOver = null; state.myWords = [];
+}
+
+/**
+ * Apply a room:create / room:join ack. A reconnect ack also carries the current round,
+ * my words so far, the last round summary and the game-over payload, so the right
+ * screen can be restored without waiting for further events.
+ */
+function applyJoinResult(res, name) {
+  state.myId = res.playerId;
+  state.room = res.room;
+  state.me = res.room.players.find((p) => p.id === res.playerId) || null;
+  saveSession({ code: res.room.code, token: res.token, name: name || state.me?.name || "" });
+  const status = res.room.status;
+  if (status === "IN_ROUND" && res.round) {
+    state.round = res.round;
+    state.roundEnd = null; state.gameOver = null;
+    state.myWords = (res.myWords || []).slice().reverse().map((w, i) => ({ ...w, nonce: `r${i}` }));
+    state.view = "playing";
+    renderPlaying();
+    const scoreEl = document.getElementById("my-score");
+    if (scoreEl) scoreEl.textContent = res.myScore || 0;
+    startCountdown();
+  } else if (status === "GAME_END" && res.gameOver) {
+    state.gameOver = res.gameOver;
+    state.view = "gameOver";
+    renderGameOver();
+  } else if (status === "ROUND_END" && res.lastRound) {
+    state.roundEnd = res.lastRound;
+    state.view = "roundEnd";
+    renderRoundEnd();
+  } else {
+    state.view = "waiting";
+    renderWaiting();
+  }
+}
+
+async function rejoin() {
+  const session = state.session;
+  if (!session?.token) return;
+  const res = await emitAck(EVENTS.ROOM_JOIN, { code: session.code, token: session.token });
+  if (res.ok) {
+    applyJoinResult(res, session.name);
+    toast("Odaya yeniden bağlanıldı", "success");
+  } else if (res.error === "SESSION_EXPIRED" || res.error === "ROOM_NOT_FOUND") {
+    clearRoomState();
+    renderLogin();
+    toast("Oda artık yok veya oturum süresi doldu", "error");
+  }
+}
 
 function h(html) {
   // Keep all root elements (a <template> would only expose the first one).
@@ -45,6 +104,32 @@ function esc(s) {
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
+}
+
+const ERROR_TEXTS = {
+  NAME_REQUIRED: "Oyuncu adı gerekli",
+  NAME_TAKEN: "Bu isim odada zaten kullanılıyor",
+  ROOM_NOT_FOUND: "Oda bulunamadı",
+  ROOM_FULL: "Oda dolu",
+  GAME_ALREADY_STARTED: "Oyun başlamış, yeni oyuncu katılamaz",
+  GAME_ALREADY_ENDED: "Oyun bitti",
+  NOT_IN_ROOM: "Bir odada değilsin",
+  NOT_OWNER: "Bunu yalnızca oda sahibi yapabilir",
+  INVALID_STATE: "Bu işlem şu anda yapılamaz",
+  ROUND_ALREADY_RUNNING: "Tur zaten devam ediyor",
+  NOT_ENOUGH_PLAYERS: "Yeterli oyuncu yok",
+  PLAYERS_NOT_READY: "Herkes hazır değil",
+  NO_ROUNDS_LEFT: "Oynanacak tur kalmadı",
+  OTHER_PLAYERS_PRESENT: "Odada başka oyuncu varken botla başlatılamaz",
+  SESSION_EXPIRED: "Oturum süresi doldu",
+  SERVER_ERROR: "Sunucu hatası",
+  YANIT_YOK: "Sunucudan yanıt gelmedi",
+  BAĞLANTI_YOK: "Sunucuya bağlı değilsin",
+  BAĞLANTI_ZAMAN_AŞIMI: "Sunucuya bağlanılamadı",
+};
+
+function errorText(code, fallback) {
+  return ERROR_TEXTS[code] || fallback || code || "Bilinmeyen hata";
 }
 
 function toast(msg, kind = "") {
@@ -74,7 +159,11 @@ function connectSocket() {
   const socket = io({ transports: ["websocket", "polling"] });
   state.socket = socket;
 
-  socket.on("connect", () => toast("Sunucuya bağlandı", "success"));
+  socket.on("connect", () => {
+    // After a network drop or page reload, take the same seat back with the token.
+    if (state.session?.token) rejoin();
+    else toast("Sunucuya bağlandı", "success");
+  });
   socket.on("disconnect", () => toast("Bağlantı koptu, yeniden deneniyor…", "error"));
 
   socket.on(EVENTS.ROOM_STATE, (room) => {
@@ -186,11 +275,8 @@ function renderLogin() {
     state.lastRoundSeconds = roundSeconds;
     connectSocket();
     const res = await emitAck(EVENTS.ROOM_CREATE, { name, roundSeconds });
-    if (!res.ok) return toast(res.error || "Oda oluşturulamadı", "error");
-    state.myId = res.playerId;
-    state.room = res.room;
-    state.view = "waiting";
-    renderWaiting();
+    if (!res.ok) return toast(errorText(res.error, "Oda oluşturulamadı"), "error");
+    applyJoinResult(res, name);
   };
 
   document.getElementById("join").onclick = async () => {
@@ -201,11 +287,8 @@ function renderLogin() {
     state.lastRoomCode = code;
     connectSocket();
     const res = await emitAck(EVENTS.ROOM_JOIN, { code, name });
-    if (!res.ok) return toast(res.error || "Odaya katılamadı", "error");
-    state.myId = res.playerId;
-    state.room = res.room;
-    state.view = "waiting";
-    renderWaiting();
+    if (!res.ok) return toast(errorText(res.error, "Odaya katılamadı"), "error");
+    applyJoinResult(res, name);
   };
 
   nameEl.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("create").click(); });
@@ -253,23 +336,23 @@ function bindWaitingControls() {
   document.querySelectorAll("[data-ready]").forEach((btn) => {
     btn.onclick = async () => {
       const res = await emitAck(EVENTS.ROOM_READY, { ready: btn.dataset.ready === "true" });
-      if (!res.ok) toast(res.error || "Durum güncellenemedi", "error");
+      if (!res.ok) toast(errorText(res.error, "Durum güncellenemedi"), "error");
     };
   });
   const start = document.getElementById("start");
   if (start) start.onclick = async () => {
     const res = await emitAck(EVENTS.GAME_START, {});
-    if (!res.ok) toast(res.error || "Başlatılamadı", "error");
+    if (!res.ok) toast(errorText(res.error, "Başlatılamadı"), "error");
   };
   const startBots = document.getElementById("start-bots");
   if (startBots) startBots.onclick = async () => {
     const res = await emitAck(EVENTS.GAME_START_BOTS, { botCount: 3 });
-    if (!res.ok) toast(res.error || "Botlu oyun başlatılamadı", "error");
+    if (!res.ok) toast(errorText(res.error, "Botlu oyun başlatılamadı"), "error");
   };
   const leave = document.getElementById("leave");
   if (leave) leave.onclick = async () => {
     await emitAck(EVENTS.ROOM_LEAVE, {});
-    state.room = null; state.myId = null; state.me = null;
+    clearRoomState();
     renderLogin();
   };
 }
@@ -294,7 +377,7 @@ function renderWaiting() {
     </div>
     <div class="card">
       <h3>Kurallar</h3>
-      <p class="muted">${room.rules.rounds} tur · ${room.rules.roundSeconds} saniye · ${room.rules.poolSize} harf · en az ${room.rules.minWordLength} harfli kelimeler · aynı turda tekrar puan getirmez.</p>
+      <p class="muted">${room.rules.rounds} tur · ${room.rules.roundSeconds} saniye · ${room.rules.poolVowels != null ? `${room.rules.poolVowels} sesli + ${room.rules.poolConsonants} sessiz harf` : `${room.rules.poolSize} harf`}${room.rules.jokerCount ? " + ★ joker" : ""} · en az ${room.rules.minWordLength} harfli kelimeler · aynı turda tekrar puan getirmez.</p>
     </div>
   `));
   document.getElementById("copy").onclick = async () => {
@@ -302,6 +385,24 @@ function renderWaiting() {
     catch { toast("Kopyalanamadı: " + room.code); }
   };
   bindWaitingControls();
+}
+
+const VOWEL_LETTERS = [..."aeıioöuü"];
+const CONSONANT_LETTERS = [..."bcçdfgğhjklmnprsştvyz"];
+
+/**
+ * Which letters of `word` must come from the joker: every copy of a letter beyond what the
+ * pool holds. Returns the indexes (in the word) that the joker covers.
+ */
+function jokerPositions(word, poolCounts) {
+  const seen = new Map();
+  const out = [];
+  [...word].forEach((c, i) => {
+    const n = (seen.get(c) || 0) + 1;
+    seen.set(c, n);
+    if (n > (poolCounts.get(c) || 0)) out.push(i);
+  });
+  return out;
 }
 
 function renderPlaying() {
@@ -326,9 +427,16 @@ function renderPlaying() {
       <h3>Ortak Harf Havuzu</h3>
       <div class="letters" id="letters">
         ${round.letters.map((l, i) => `<div class="letter" data-letter="${esc(l)}" data-i="${i}">${esc(l)}</div>`).join("")}
-        ${round.jokerCount > 0 ? `<div class="letter joker" data-letter="">★</div>` : ""}
+        ${round.jokerCount > 0 ? `<div class="letter joker" id="joker" title="Joker: istediğin harf yerine geçer">★</div>` : ""}
       </div>
-      <p class="muted">Harflere tıkla veya klavyeden yaz. Son eklediğin harfe tekrar tıklarsan kelimeden silinir. Enter ile gönder.</p>
+      ${round.jokerCount > 0 ? `
+      <div id="joker-picker" class="joker-picker" hidden>
+        <div class="muted">Joker hangi harf olsun?</div>
+        <div class="jp-row"><span class="jp-label">Sesli</span>${VOWEL_LETTERS.map((l) => `<button class="jp" data-jl="${l}">${l}</button>`).join("")}</div>
+        <div class="jp-row"><span class="jp-label">Sessiz</span>${CONSONANT_LETTERS.map((l) => `<button class="jp" data-jl="${l}">${l}</button>`).join("")}</div>
+      </div>` : ""}
+      <p class="muted">Harflere tıkla veya klavyeden yaz. Son eklediğin harfe tekrar tıklarsan kelimeden silinir. ${round.jokerCount > 0 ? "★ joker, kelime başına bir kez istediğin sesli ya da sessiz harfin yerine geçer (havuzda olmayan bir harfi yazarsan otomatik joker sayılır). " : ""}Enter ile gönder.</p>
+      <p id="word-hint" class="bad-text" hidden></p>
       <div class="submit-row">
         <input id="word" type="text" autocomplete="off" placeholder="Kelimeni yaz" maxlength="12" />
         <button class="primary" id="send">Gönder</button>
@@ -350,6 +458,37 @@ function renderPlaying() {
   let usedStack = []; // clicked tiles in click order; the last element is the last written letter
 
   const countInInput = (letter) => [...input.value].filter((c) => c === letter).length;
+  const jokerEl = document.getElementById("joker");
+  const pickerEl = document.getElementById("joker-picker");
+  const hintEl = document.getElementById("word-hint");
+  const jokerCount = round.jokerCount || 0;
+
+  const syncJoker = () => {
+    const pos = jokerPositions(input.value, poolCounts);
+    const over = pos.length > jokerCount;
+    input.classList.toggle("over", over);
+    if (hintEl) {
+      hintEl.hidden = !over;
+      if (over) hintEl.textContent = jokerCount
+        ? "Havuzda olmayan birden fazla harf var; joker yalnızca birini karşılar."
+        : "Havuzda olmayan harf var.";
+    }
+    if (!jokerEl) return;
+    const usedLetter = pos.length ? [...input.value][pos[0]] : "";
+    const lastIsJoker = pos.length > 0 && pos[pos.length - 1] === [...input.value].length - 1;
+    jokerEl.innerHTML = usedLetter ? `★<small>${esc(usedLetter)}</small>` : "★";
+    jokerEl.classList.toggle("used", pos.length >= jokerCount && !lastIsJoker);
+    jokerEl.classList.toggle("last", lastIsJoker);
+    jokerEl.title = lastIsJoker ? "Silmek için tekrar tıkla" : "Joker: istediğin harf yerine geçer";
+    if (pickerEl) {
+      // Letters still free in the pool should be taken from their own tile, not the joker.
+      pickerEl.querySelectorAll("[data-jl]").forEach((b) => {
+        const l = b.dataset.jl;
+        b.disabled = countInInput(l) < (poolCounts.get(l) || 0);
+      });
+      if (pos.length >= jokerCount) pickerEl.hidden = true;
+    }
+  };
 
   // Reconcile clicked tiles with the text box. If the user deletes characters (Backspace,
   // clear, etc.) the most recently used tiles are released first. The most recently added
@@ -383,12 +522,12 @@ function renderPlaying() {
       if (isLast) el.title = "Silmek için tekrar tıkla";
       else el.removeAttribute("title");
     }
+    syncJoker();
   };
 
   letterEls.forEach((el) => {
     el.onclick = () => {
       const letter = el.dataset.letter;
-      if (!letter) return; // joker placeholder: no auto insertion
       const used = usedStack.includes(el);
       if (used) {
         // Clicking the most recently added letter again removes it from the word.
@@ -409,13 +548,43 @@ function renderPlaying() {
       input.focus();
     };
   });
-  input.addEventListener("input", syncLetterTiles);
+  input.addEventListener("input", () => {
+    // Keep the text in Turkish lowercase so it matches the pool (I→ı, İ→i).
+    const lower = input.value.toLocaleLowerCase("tr");
+    if (lower !== input.value) input.value = lower;
+    syncLetterTiles();
+  });
   syncLetterTiles();
+
+  if (jokerEl) {
+    jokerEl.onclick = () => {
+      const pos = jokerPositions(input.value, poolCounts);
+      const lastIsJoker = pos.length > 0 && pos[pos.length - 1] === [...input.value].length - 1;
+      if (lastIsJoker) {
+        // Second click on the joker removes the letter it stands for.
+        input.value = [...input.value].slice(0, -1).join("");
+        syncLetterTiles();
+        input.focus();
+        return;
+      }
+      if (pos.length >= jokerCount) return toast("Joker bu kelimede kullanıldı", "error");
+      pickerEl.hidden = !pickerEl.hidden;
+    };
+    pickerEl.querySelectorAll("[data-jl]").forEach((b) => {
+      b.onclick = () => {
+        input.value += b.dataset.jl;
+        pickerEl.hidden = true;
+        syncLetterTiles();
+        input.focus();
+      };
+    });
+  }
 
   const submit = async () => {
     const word = input.value.trim();
     if (!word) return;
     input.value = "";
+    if (pickerEl) pickerEl.hidden = true;
     syncLetterTiles();
     input.focus();
     const res = await emitAck(EVENTS.WORD_SUBMIT, { roundId: round.roundId, word });
@@ -513,6 +682,7 @@ function renderRoundEnd() {
       <p class="subtitle">Harfler: <strong class="w" style="color:var(--accent)">${esc(s.letters.join(" "))}</strong></p>
       ${standingsTable(s.players, state.myId)}
       <div id="players" style="margin-top:16px">${room ? playersHtml(room, { showReadyControls: true, showActionControls: false }) : ""}</div>
+      ${!s.isLast && room?.nextRoundAtUtc ? `<p class="muted" style="margin-top:12px">Herkes hazır olmasa da sonraki tur <strong id="next-in">${Math.max(0, Math.ceil((Date.parse(room.nextRoundAtUtc) - Date.now()) / 1000))}</strong> sn içinde otomatik başlar.</p>` : ""}
       ${!s.isLast ? `
         <div class="row" style="margin-top:12px">
           ${isOwner ? `<button class="primary" id="next" ${canStart ? "" : "disabled"}>Sonraki Tur</button>` : ""}
@@ -523,24 +693,40 @@ function renderRoundEnd() {
     ${detail}
   `));
   bindWaitingControls();
+  startNextRoundCountdown();
   const next = document.getElementById("next");
   if (next) next.onclick = async () => {
     const res = await emitAck(EVENTS.GAME_START, {});
-    if (!res.ok) toast(res.error || "Başlatılamadı", "error");
+    if (!res.ok) toast(errorText(res.error, "Başlatılamadı"), "error");
   };
+}
+
+function startNextRoundCountdown() {
+  stopCountdown();
+  const at = Date.parse(state.room?.nextRoundAtUtc || "");
+  if (!Number.isFinite(at)) return;
+  state.countdownTimer = setInterval(() => {
+    const el = document.getElementById("next-in");
+    if (!el) return stopCountdown();
+    el.textContent = Math.max(0, Math.ceil((at - Date.now()) / 1000));
+  }, 500);
 }
 
 function renderGameOver() {
   if (!state.gameOver) return;
   const g = state.gameOver;
   stopCountdown();
-  const rows = g.standings.map((p, i) => `
-    <div class="podium-row ${i === 0 ? "first" : ""}">
-      <span class="podium-rank">${i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "#" + (i + 1)}</span>
+  const medal = (rank) => (rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : "#" + rank);
+  const rows = g.standings.map((p, i) => {
+    const rank = p.rank ?? i + 1; // equal scores share a rank
+    return `
+    <div class="podium-row ${rank === 1 ? "first" : ""}">
+      <span class="podium-rank">${medal(rank)}</span>
       <span class="player-name">${esc(p.name)} ${p.playerId === state.myId ? '<span class="badge">SEN</span>' : ""}</span>
       <span class="podium-score">${p.totalScore}</span>
     </div>
-  `).join("");
+  `;
+  }).join("");
 
   const history = g.history.map((r) => `
     <tr><td>${r.roundIndex}</td><td class="w">${esc(r.letters.join(" "))}</td><td class="num">${Math.max(...r.players.map((p) => p.roundScore))}</td></tr>
@@ -550,7 +736,7 @@ function renderGameOver() {
   app.appendChild(h(`
     <div class="card">
       <h1>Oyun Bitti</h1>
-      <p class="subtitle">${g.totalRounds} tur sonunda genel sıralama</p>
+      <p class="subtitle">${g.isTie ? `Berabere! ${g.winners.map((w) => esc(w.name)).join(", ")} birinciliği paylaştı. ` : ""}${g.totalRounds} tur sonunda genel sıralama</p>
       <div class="podium">${rows}</div>
       <div class="row" style="margin-top:18px">
         <button class="primary" id="again">Tekrar Oyna (Yeni Oda)</button>
@@ -565,17 +751,17 @@ function renderGameOver() {
   document.getElementById("again").onclick = async () => {
     const name = state.lastPlayerName || state.me?.name || "Oyuncu";
     const res = await emitAck(EVENTS.ROOM_CREATE, { name, roundSeconds: state.lastRoundSeconds });
-    if (!res.ok) return toast(res.error || "Oda oluşturulamadı", "error");
-    state.myId = res.playerId;
-    state.room = res.room;
+    if (!res.ok) return toast(errorText(res.error, "Oda oluşturulamadı"), "error");
     state.roundEnd = null; state.gameOver = null;
-    renderWaiting();
+    applyJoinResult(res, name);
   };
-  document.getElementById("leave").onclick = () => {
-    state.room = null; state.myId = null; state.me = null;
+  document.getElementById("leave").onclick = async () => {
+    await emitAck(EVENTS.ROOM_LEAVE, {});
+    clearRoomState();
     renderLogin();
   };
 }
 
-// boot
+// boot: a reloaded tab reconnects to its room (the connect handler calls rejoin()).
 renderLogin();
+if (state.session?.token) connectSocket();
