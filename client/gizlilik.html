@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gizlilik — Lafzen</title>
+  <link rel="icon" href="/favicon.png" />
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    body { margin: 0; background: #0f172a; color: #e2e8f0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { color: #38bdf8; margin-bottom: 4px; }
+    h2 { font-size: 1.1rem; margin-top: 28px; }
+    a { color: #38bdf8; }
+    .muted { color: #94a3b8; font-size: .9rem; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Gizlilik</h1>
+    <p class="muted">Son güncelleme: 20 Aralık 2026</p>
+
+    <p>Lafzen bir kelime oyunudur. Hesap açmanı istemez, e-posta ya da telefon numarası sormaz, reklam ve takip aracı kullanmaz. Oyunun çalışması için gereken az sayıda bilgiyi aşağıda açıklıyoruz.</p>
+
+    <h2>Cihazında tutulanlar</h2>
+    <ul>
+      <li><strong>Rastgele cihaz kimliği:</strong> Oyunu ilk açtığında rastgele bir kimlik üretilir. Günün bulmacasını ve meydan okumaları bir kez oynaman ve sıralamada kendini görmen için kullanılır. Adınla, telefonunla ya da başka bir hesapla bağlantısı yoktur.</li>
+      <li><strong>Yazdığın ad, istatistiklerin ve yarım kalan bulmacan:</strong> Yalnızca cihazında saklanır (tarayıcıda localStorage, uygulamada cihaz depolaması).</li>
+    </ul>
+    <p>Tarayıcı verilerini ya da uygulamayı silersen bu bilgiler de silinir.</p>
+
+    <h2>Sunucuya gönderilenler</h2>
+    <ul>
+      <li><strong>Günün bulmacası ve meydan okumalar:</strong> cihaz kimliğin, sıralamada görünecek adın (isteğe bağlıdır; boş bırakırsan "Anonim" görünür), bulduğun kelimeler ve puanın. Sıralamada yalnızca adın, kelime sayın ve puanın görünür.</li>
+      <li><strong>Çok oyunculu odalar:</strong> adın ve oyun sırasında yazdığın kelimeler, odadaki diğer oyunculara gösterilir. Oda bilgileri yalnızca sunucunun belleğinde tutulur ve oyun bitince kaybolur.</li>
+      <li><strong>IP adresi:</strong> Kötüye kullanımı (çok sık istek gönderme) engellemek için kısa süreliğine, yalnızca bellekte kullanılır; oyun sunucusu tarafından kaydedilmez. Sunucunun barındırıldığı altyapı (ör. barındırma ya da CDN sağlayıcısı) kendi erişim kayıtlarını tutabilir.</li>
+    </ul>
+
+    <h2>Ne kadar süre saklanır?</h2>
+    <ul>
+      <li>Günün bulmacası sonuçları ve sıralamalar: <strong>30 gün</strong> sonra silinir.</li>
+      <li>Meydan okumalar ve sonuçları: oluşturulduktan <strong>14 gün</strong> sonra silinir.</li>
+    </ul>
+
+    <h2>Dış bağlantılar</h2>
+    <p>Bir kelimenin üzerine dokunup "anlamına bak" dediğinde Google'da arama açılır. Bu, Google'ın kendi gizlilik politikasına tabidir. Uygulama kendiliğinden hiçbir dış hizmete veri göndermez.</p>
+
+    <h2>Çocuklar</h2>
+    <p>Lafzen her yaşa uygundur ve kimlik bilgisi toplamaz. Sıralamada görünen adlar uygunsuz kelimelere karşı süzülür.</p>
+
+    <h2>Verilerini silme</h2>
+    <p>Sunucudaki sonuçlarının silinmesini istersen bize yaz: <strong>[İLETİŞİM ADRESİ — doldurulacak]</strong>. Cihaz kimliğini bilmemiz gerekebilir.</p>
+
+    <h2>Değişiklikler</h2>
+    <p>Bu metin değişirse güncel hali bu sayfada yayımlanır.</p>
+
+    <p class="muted"><a href="/">← Oyuna dön</a></p>
+  </main>
+</body>
+</html>

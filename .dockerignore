@@ -1,0 +1,8 @@
+node_modules
+mobile
+var
+data/raw
+scripts
+server/tests
+.git
+*.log

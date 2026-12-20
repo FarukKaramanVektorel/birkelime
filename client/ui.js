@@ -35,6 +35,8 @@ export const ERROR_TEXTS = {
   RATE_LIMIT: "Çok hızlı istek gönderildi, biraz bekle",
   BAD_DEVICE: "Cihaz kimliği geçersiz",
   ALREADY_QUEUED: "Zaten rakip aranıyor",
+  CHALLENGE_NOT_FOUND: "Meydan okuma bulunamadı ya da süresi doldu",
+  CHALLENGE_FULL: "Bu meydan okuma doldu",
   NOT_QUEUED: "Rakip aramıyorsun",
   YANIT_YOK: "Sunucudan yanıt gelmedi",
   BAĞLANTI_YOK: "Sunucuya bağlı değilsin",
@@ -58,6 +60,11 @@ export function reasonText(reason) {
     RATE_LIMIT: "Çok hızlı gönderim",
   };
   return map[reason] || reason || "Geçersiz";
+}
+
+/** Short vibration on phones that support it (accepted word). */
+export function buzz(ms = 12) {
+  try { navigator.vibrate?.(ms); } catch { /* not supported */ }
 }
 
 export function toast(msg, kind = "") {

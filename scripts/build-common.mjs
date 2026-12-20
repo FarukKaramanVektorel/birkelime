@@ -120,6 +120,8 @@ function explain(word, stems) {
     if (info.narrowYor && !suf.startsWith("yor")) continue;
     if ((info.soft || info.dropped) && !VOW.has(suf[0])) continue;
     if (!SUF_START.test(suf)) continue;
+    // passive -(I)l- and verbal noun -(I)ş- attach to verb stems only (yap-ılan, gel-iş); rom-ulan is not Turkish
+    if (!info.verb && /^[ıiuü][lş]/u.test(suf)) continue;
     const stemEndsVowel = VOW.has(st.at(-1));
     if (!stemEndsVowel && /^[yn]/u.test(suf)) continue;
     if (!stemEndsVowel && suf[0] === "s" && !AFTER_CONSONANT_S.test(suf)) continue;
