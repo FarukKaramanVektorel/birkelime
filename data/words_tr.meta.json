@@ -1,0 +1,24 @@
+{
+  "source": {
+    "name": "anilyesilkaya/turkce-sozluk (sozluk.online terms export)",
+    "upstream": "https://github.com/anilyesilkaya/turkce-sozluk",
+    "upstreamDataOrigin": "https://github.com/ogun/guncel-turkce-sozluk (TDK)",
+    "rawFile": "data/raw/terms.json (downloaded from https://sozluk.online/assets/terms.json)",
+    "note": "Respect upstream license/terms. This derived list is filtered for the word game."
+  },
+  "generatedAt": "2026-12-20T06:58:15.062Z",
+  "rules": {
+    "minLen": 3,
+    "maxLen": 12,
+    "alphabet": "abcçdefgğhıijklmnoöprsştuüvyz"
+  },
+  "stats": {
+    "total": 98148,
+    "kept": 57005,
+    "rejectedMultiWord": 34059,
+    "rejectedChars": 0,
+    "rejectedLength": 6729,
+    "rejectedBlacklist": 0,
+    "rejectedDuplicate": 355
+  }
+}

@@ -1,0 +1,3 @@
+﻿# Optional blacklist for the word game.
+# One word per line. Lines starting with # are ignored.
+# Add profanity/slurs/abbreviations you want to exclude from gameplay here.

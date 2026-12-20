@@ -1,0 +1,5 @@
+﻿node_modules/
+.DS_Store
+*.log
+# Raw source is large (10MB) and can be re-downloaded; keep the cleaned output.
+data/raw/terms.json
