@@ -31,7 +31,7 @@ export function shareText(result) {
     .join("");
   const longest = result.words.reduce((m, w) => Math.max(m, w.word.length), 0);
   return [
-    `Bir Kelime · Günün Bulmacası #${result.number}`,
+    `Lafzen · Günün Bulmacası #${result.number}`,
     `🏆 ${result.score} puan · ${result.words.length} kelime${result.rank ? ` · ${result.rank}./${result.players}` : ""}`,
     squares || "—",
     longest ? `En uzun kelimem: ${longest} harf` : "",

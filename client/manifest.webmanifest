@@ -1,6 +1,6 @@
 {
-  "name": "Bir Kelime — Türkçe kelime oyunu",
-  "short_name": "Bir Kelime",
+  "name": "Lafzen — Türkçe kelime oyunu",
+  "short_name": "Lafzen",
   "description": "8 harf, 1 joker, sayılı saniye. Günün bulmacası ve online kelime yarışı.",
   "lang": "tr",
   "start_url": "/",

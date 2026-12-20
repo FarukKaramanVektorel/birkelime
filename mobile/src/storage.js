@@ -2,6 +2,7 @@
 // daily streak and records, multiplayer results, an anonymous device id and the last used name.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
+// Same keys as the web client; they keep the project's old name so players' streaks survive the rename.
 const KEY = "birkelime.stats.v1";
 const DEVICE_KEY = "birkelime.device";
 const NAME_KEY = "birkelime.name";

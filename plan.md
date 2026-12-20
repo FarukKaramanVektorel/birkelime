@@ -1,6 +1,6 @@
 # Online Çok Oyunculu Kelime Oyunu — Geliştirme Planı (Web MVP → Mobil)
 
-Bu doküman, "Bir Kelime Bir İşlem" yarışmasının **yalnızca kelime** turuna odaklanan, oyuncuların verilen harf havuzundan süre içinde **birden fazla kelime** üretip toplam puan topladığı, **2–4 kişilik online** oyunun web tabanlı MVP (Minimum Viable Product) planını ve ileride mobile geçiş stratejisini içerir.
+Bu doküman, harflerden kelime türetilen klasik TV yarışması kelime turlarından esinlenen, oyuncuların verilen harf havuzundan süre içinde **birden fazla kelime** üretip toplam puan topladığı, **2–4 kişilik online** oyunun web tabanlı MVP (Minimum Viable Product) planını ve ileride mobile geçiş stratejisini içerir.
 
 ---
 

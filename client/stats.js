@@ -1,4 +1,5 @@
 // Player progress kept on this device: daily streak, records, multiplayer results.
+// Storage keys keep the project's old name on purpose: renaming them would wipe players' streaks.
 const KEY = "birkelime.stats.v1";
 const DEVICE_KEY = "birkelime.device";
 const NAME_KEY = "birkelime.name";

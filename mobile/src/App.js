@@ -304,7 +304,7 @@ export default function App() {
       <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
         {view === "home" ? (
           <View style={{ alignItems: "center", marginBottom: 14, marginTop: 8 }}>
-            <Text style={styles.logo}>Bir Kelime</Text>
+            <Text style={styles.logo}>Lafzen</Text>
             <Text style={[ui.muted, { fontSize: 14, textAlign: "center" }]}>8 harf, 1 joker, sayılı saniye. Kaç Türkçe kelime bulabilirsin?</Text>
           </View>
         ) : (

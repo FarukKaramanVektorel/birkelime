@@ -1,7 +1,7 @@
 // Service worker: makes the game installable and keeps the app shell available on a flaky connection.
 // Network first, so a new deploy is picked up on the next load; the cache is only a fallback.
 // Live data (/api, /socket.io) is never cached.
-const CACHE = "birkelime-v1";
+const CACHE = "lafzen-v1";
 const SHELL = ["/", "/styles.css", "/app.js", "/ui.js", "/board.js", "/stats.js", "/daily.js",
   "/shared/protocol.mjs", "/shared/rules.mjs", "/manifest.webmanifest", "/icons/icon-192.png", "/favicon.png"];
 

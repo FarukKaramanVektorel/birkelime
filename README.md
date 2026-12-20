@@ -1,4 +1,4 @@
-# Bir Kelime — Türkçe Kelime Oyunu
+# Lafzen — Türkçe Kelime Oyunu
 
 8 harf (2 sesli + 6 sessiz) + 1 joker, sayılı saniye. Üç yol:
 

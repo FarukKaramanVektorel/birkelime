@@ -44,6 +44,7 @@ const daily = new DailyService({
   commonness: lexicon.commonness,
   lemmaOf: lexicon.lemmaOf,
   nameFilter,
+  // Default kept from the old project name: changing it would change the puzzles players already know.
   salt: process.env.DAILY_SALT || "birkelime",
   storePath: process.env.DAILY_STORE || path.join(ROOT, "var", "daily.json"),
 });

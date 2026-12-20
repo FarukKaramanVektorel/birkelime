@@ -207,7 +207,7 @@ function renderLogin() {
   app.innerHTML = "";
   app.appendChild(h(`
     <header class="hero">
-      <h1 class="logo">Bir Kelime</h1>
+      <h1 class="logo">Lafzen</h1>
       <p class="subtitle">8 harf, 1 joker, sayılı saniye. Kaç Türkçe kelime bulabilirsin?</p>
     </header>
     <div id="daily-slot"></div>
