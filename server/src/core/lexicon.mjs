@@ -41,7 +41,7 @@ export function buildLexicon({ lemmasText, commonText = "", blacklistText = "" }
   }
   const removed = applyBlacklist(dictionary, blacklist);
   for (const w of blacklist) commonness.delete(w);
-  return { dictionary, commonness, lemmaOf, stats: { words: dictionary.size, forms, common: commonness.size, blacklisted: removed } };
+  return { dictionary, commonness, lemmaOf, blacklist, stats: { words: dictionary.size, forms, common: commonness.size, blacklisted: removed } };
 }
 
 export function loadLexicon(fs, root) {

@@ -242,10 +242,9 @@ test("remaining players can continue after an opponent drops mid-game", () => {
   const { a, b, room } = setupTwoPlayerRound();
   mock.timers.tick(20_000); // round end
   rm.handleDisconnect(b);
-  rm.setReady(a, { ready: true });
-  const res = rm.startGame(a);
-  assert.equal(res.ok, true);
+  rm.setReady(a, { ready: true }); // the only connected player is ready -> next round starts
   assert.equal(room.status, ROOM_STATUS.IN_ROUND);
+  assert.equal(room.roundIndex, 2);
 });
 
 test("game over shares first place on equal scores", () => {
@@ -317,4 +316,70 @@ test("bots only play common words within their level", () => {
   } finally {
     rmc.dispose();
   }
+});
+
+test("quick match: a lone player gets bots after the wait, then a countdown", () => {
+  const a = makeSocket(io);
+  const res = rm.quickJoin(a, { name: "Ali" });
+  assert.equal(res.ok, true);
+  assert.equal(res.queued, true);
+  mock.timers.tick(8_000);
+  const matched = a.emitted.find((e) => e.event === EVENTS.QUICK_MATCHED);
+  assert.ok(matched, "matched event sent");
+  const room = rm.rooms.get(matched.payload.room.code);
+  assert.equal(room.quick, true);
+  assert.equal(room.players.size, 4);
+  assert.equal([...room.players.values()].filter((p) => p.isBot).length, 3);
+  assert.equal(room.status, ROOM_STATUS.LOBBY);
+  assert.ok(matched.payload.room.startsAtUtc);
+  assert.ok(matched.payload.token);
+  mock.timers.tick(3_000);
+  assert.equal(room.status, ROOM_STATUS.IN_ROUND);
+});
+
+test("quick match: four people are seated together at once", () => {
+  const sockets = [1, 2, 3, 4].map(() => makeSocket(io));
+  const acks = sockets.map((s, i) => rm.quickJoin(s, { name: i === 3 ? "Ali" : `Oyuncu${i}` }));
+  assert.equal(acks[0].queued, true);
+  assert.ok(acks[3].room, "the 4th player gets the room in the ack");
+  const room = rm.rooms.get(acks[3].room.code);
+  assert.equal([...room.players.values()].filter((p) => !p.isBot).length, 4);
+  for (const s of sockets.slice(0, 3)) assert.ok(s.emitted.some((e) => e.event === EVENTS.QUICK_MATCHED));
+  assert.equal(rm.quickQueue.length, 0);
+});
+
+test("quick match: two people with the same name both get a seat", () => {
+  const a = makeSocket(io);
+  const b = makeSocket(io);
+  rm.quickJoin(a, { name: "Ali" });
+  rm.quickJoin(b, { name: "Ali" });
+  mock.timers.tick(8_000);
+  const code = a.emitted.find((e) => e.event === EVENTS.QUICK_MATCHED).payload.room.code;
+  const names = [...rm.rooms.get(code).players.values()].filter((p) => !p.isBot).map((p) => p.name).sort();
+  assert.deepEqual(names, ["Ali", "Ali 2"]);
+});
+
+test("quick match: leaving or disconnecting removes you from the queue", () => {
+  const a = makeSocket(io);
+  const b = makeSocket(io);
+  rm.quickJoin(a, { name: "Ali" });
+  rm.quickJoin(b, { name: "Ayşe" });
+  assert.equal(rm.quickLeave(a).ok, true);
+  rm.handleDisconnect(b);
+  assert.equal(rm.quickQueue.length, 0);
+  mock.timers.tick(10_000);
+  assert.equal(rm.rooms.size, 0);
+  assert.equal(rm.quickJoin(a, { name: "Ali" }).ok, true);
+  assert.equal(rm.quickJoin(a, { name: "Ali" }).error, "ALREADY_QUEUED");
+});
+
+test("next round starts as soon as everyone connected is ready", () => {
+  const { a, b, room } = setupTwoPlayerRound();
+  mock.timers.tick(20_000);
+  assert.equal(room.status, ROOM_STATUS.ROUND_END);
+  rm.setReady(a, { ready: true });
+  assert.equal(room.status, ROOM_STATUS.ROUND_END);
+  rm.setReady(b, { ready: true });
+  assert.equal(room.status, ROOM_STATUS.IN_ROUND);
+  assert.equal(room.roundIndex, 2);
 });

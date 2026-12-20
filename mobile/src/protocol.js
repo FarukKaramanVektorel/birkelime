@@ -12,6 +12,9 @@ export const EVENTS = {
   WORD_RESULT: "word:result",
   ROUND_END: "round:end",
   GAME_OVER: "game:over",
+  QUICK_JOIN: "quick:join",
+  QUICK_LEAVE: "quick:leave",
+  QUICK_MATCHED: "quick:matched",
 };
 
 import { Platform } from "react-native";
@@ -40,6 +43,10 @@ const ERROR_TEXTS = {
   OTHER_PLAYERS_PRESENT: "Odada başka oyuncu varken botla başlatılamaz",
   SESSION_EXPIRED: "Oturum süresi doldu",
   SERVER_ERROR: "Sunucu hatası",
+  RATE_LIMIT: "Çok hızlı istek gönderildi, biraz bekle",
+  BAD_DEVICE: "Cihaz kimliği geçersiz",
+  ALREADY_QUEUED: "Zaten rakip aranıyor",
+  NOT_QUEUED: "Rakip aramıyorsun",
   YANIT_YOK: "Sunucudan yanıt gelmedi",
   BAĞLANTI_YOK: "Sunucuya bağlı değilsin",
   BAĞLANTI_ZAMAN_AŞIMI: "Sunucuya bağlanılamadı",

@@ -10,6 +10,8 @@ import { EVENTS } from "../../shared/protocol.mjs";
 import { DEFAULT_RULES } from "../../shared/rules.mjs";
 import { RoomManager } from "./rooms.mjs";
 import { loadLexicon } from "./core/lexicon.mjs";
+import { makeNameFilter } from "./core/names.mjs";
+import { DailyService } from "./daily.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..", "..");
@@ -33,6 +35,32 @@ function loadWords() {
 
 const lexicon = loadWords();
 const { dictionary } = lexicon;
+const nameFilter = makeNameFilter(lexicon.blacklist);
+
+// Daily puzzle state lives in var/ (gitignored). DAILY_SALT makes the letters unguessable
+// from the source code; set it in production.
+const daily = new DailyService({
+  dictionary,
+  commonness: lexicon.commonness,
+  lemmaOf: lexicon.lemmaOf,
+  nameFilter,
+  salt: process.env.DAILY_SALT || "birkelime",
+  storePath: process.env.DAILY_STORE || path.join(ROOT, "var", "daily.json"),
+});
+
+/** Tiny fixed-window rate limiter per client IP. */
+function rateLimit({ windowMs, max }) {
+  const hits = new Map();
+  setInterval(() => hits.clear(), windowMs).unref();
+  return (req, res, next) => {
+    // Behind the Cloudflare tunnel every request comes from localhost; use the visitor IP.
+    const key = req.get("cf-connecting-ip") || req.ip || "?";
+    const n = (hits.get(key) || 0) + 1;
+    hits.set(key, n);
+    if (n > max) return res.status(429).json({ ok: false, error: "RATE_LIMIT" });
+    next();
+  };
+}
 
 // CORS_ORIGIN: comma-separated list of allowed web origins (default: any).
 // Native mobile clients are not subject to CORS.
@@ -42,10 +70,27 @@ const CORS_ORIGIN = process.env.CORS_ORIGIN
 
 const app = express();
 app.use(cors({ origin: CORS_ORIGIN }));
-app.use(express.json());
+app.use(express.json({ limit: "32kb" }));
 
 app.get("/health", (_req, res) => {
   res.json({ ok: true, words: dictionary.size, now: new Date().toISOString() });
+});
+
+// ---- Daily puzzle API ----
+const dailyLimiter = rateLimit({ windowMs: 10_000, max: 60 });
+app.get("/api/daily", dailyLimiter, (req, res) => {
+  const puzzle = daily.puzzle();
+  const result = req.query.device ? daily.myResult(String(req.query.device)) : null;
+  res.json({ ok: true, puzzle, result });
+});
+app.post("/api/daily/check", dailyLimiter, (req, res) => {
+  res.json(daily.check(req.body?.word, req.body?.used));
+});
+app.post("/api/daily/submit", dailyLimiter, (req, res) => {
+  res.json(daily.submit({ deviceId: req.body?.deviceId, name: req.body?.name, words: req.body?.words }));
+});
+app.get("/api/daily/leaderboard", dailyLimiter, (req, res) => {
+  res.json({ ok: true, ...daily.leaderboard(undefined, req.query.device ? String(req.query.device) : null) });
 });
 
 // Serve client if built/present (Faz 3 will populate this).
@@ -73,7 +118,7 @@ const io = new Server(server, {
 const forcedRoundSeconds = Number(process.env.ROUND_SECONDS);
 const forceRoundSeconds = Number.isFinite(forcedRoundSeconds) && forcedRoundSeconds > 0 ? forcedRoundSeconds : null;
 if (forceRoundSeconds) console.log(`[server] ROUND_SECONDS=${forceRoundSeconds} forced for all rooms`);
-const rooms = new RoomManager({ io, dictionary, commonness: lexicon.commonness, lemmaOf: lexicon.lemmaOf, rules: DEFAULT_RULES, forceRoundSeconds });
+const rooms = new RoomManager({ io, dictionary, commonness: lexicon.commonness, lemmaOf: lexicon.lemmaOf, nameFilter, rules: DEFAULT_RULES, forceRoundSeconds });
 
 function ack(cb, payload) {
   if (typeof cb === "function") cb(payload);
@@ -132,6 +177,24 @@ io.on("connection", (socket) => {
     }
   });
 
+  socket.on(EVENTS.QUICK_JOIN, (payload = {}, cb) => {
+    try {
+      ack(cb, rooms.quickJoin(socket, payload));
+    } catch (err) {
+      console.error("[quick:join] error", err);
+      ack(cb, { ok: false, error: "SERVER_ERROR" });
+    }
+  });
+
+  socket.on(EVENTS.QUICK_LEAVE, (_payload = {}, cb) => {
+    try {
+      ack(cb, rooms.quickLeave(socket));
+    } catch (err) {
+      console.error("[quick:leave] error", err);
+      ack(cb, { ok: false, error: "SERVER_ERROR" });
+    }
+  });
+
   socket.on(EVENTS.WORD_SUBMIT, (payload = {}, cb) => {
     try {
       const result = rooms.submitWord(socket, payload);
@@ -162,6 +225,14 @@ io.on("connection", (socket) => {
     }
   });
 });
+
+// Persist daily results on shutdown.
+for (const sig of ["SIGINT", "SIGTERM"]) {
+  process.on(sig, () => {
+    try { daily.flush(); } catch (err) { console.error("[daily] flush failed", err); }
+    process.exit(0);
+  });
+}
 
 server.listen(PORT, () => {
   console.log(`[server] listening on http://localhost:${PORT}`);

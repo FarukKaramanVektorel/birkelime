@@ -113,11 +113,10 @@ assert(!notReady.ok && notReady.error === "PLAYERS_NOT_READY", "next round block
 
 // --- 4. Continue through rounds 2 and 3 ---
 for (let roundIndex = 2; roundIndex <= ROUNDS; roundIndex++) {
+  // Bots are always ready, so the human readying up starts the next round at once.
+  const rsP = once(a, "round:start", 5000);
   const ready = await ack(a, "room:ready", { ready: true });
   assert(ready.ok, `human ready for round ${roundIndex}`);
-  const rsP = once(a, "round:start", 5000);
-  const startRes = await ack(a, "game:start", {});
-  assert(startRes.ok, `round ${roundIndex} started with bots`);
   const rs = await rsP;
   assert(rs.roundIndex === roundIndex, `round index is ${roundIndex}`);
   assert(new Set(rs.letters).size === rs.letters.length, `round ${roundIndex} pool unique (${rs.letters.join("")})`);

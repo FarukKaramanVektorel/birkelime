@@ -13,6 +13,10 @@
   WORD_RESULT: "word:result", // server -> client
   ROUND_END: "round:end", // server -> room
   GAME_OVER: "game:over", // server -> room
+
+  QUICK_JOIN: "quick:join", // client -> server: find me a game (matchmaking)
+  QUICK_LEAVE: "quick:leave", // client -> server: stop searching
+  QUICK_MATCHED: "quick:matched", // server -> client: you were placed in a room (join snapshot)
 };
 
 export const ROOM_STATUS = {

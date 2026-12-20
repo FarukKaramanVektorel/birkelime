@@ -22,7 +22,7 @@ test("mobile EVENTS copy matches shared/protocol.mjs", () => {
 });
 
 test("both clients translate every reject reason", () => {
-  for (const file of ["client/app.js", "mobile/src/protocol.js"]) {
+  for (const file of ["client/ui.js", "mobile/src/protocol.js"]) {
     const src = read(file);
     for (const reason of [...Object.values(REJECT_REASONS), "RATE_LIMIT"]) {
       assert.match(src, new RegExp(`\\b${reason}:`), `${file} lacks ${reason}`);
@@ -31,10 +31,10 @@ test("both clients translate every reject reason", () => {
 });
 
 test("both clients translate every server error code", () => {
-  const serverSrc = read("server/src/rooms.mjs") + read("server/src/index.mjs");
+  const serverSrc = read("server/src/rooms.mjs") + read("server/src/index.mjs") + read("server/src/daily.mjs");
   const codes = new Set([...serverSrc.matchAll(/error: "([A-Z_]+)"/g)].map((m) => m[1]));
   assert.ok(codes.size > 5);
-  for (const file of ["client/app.js", "mobile/src/protocol.js"]) {
+  for (const file of ["client/ui.js", "mobile/src/protocol.js"]) {
     const texts = objectLiteral(read(file), "ERROR_TEXTS");
     for (const code of codes) assert.ok(texts[code], `${file} lacks ${code}`);
   }

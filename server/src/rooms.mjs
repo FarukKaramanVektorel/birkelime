@@ -17,15 +17,18 @@ const IDLE_ROOM_TTL_MS = 60 * 60_000; // rooms with no activity are dropped afte
 
 // Bot players are only added when the owner is alone in the lobby, so the game is
 // playable solo: 1 human + 3 bots = 4 players (the room maximum).
-const BOT_NAMES = ["Bot Ayşe", "Bot Mehmet", "Bot Zeynep", "Bot Can", "Bot Elif", "Bot Deniz"];
+const BOT_NAMES = ["Bot Ayşe", "Bot Mehmet", "Bot Zeynep", "Bot Can", "Bot Elif", "Bot Deniz", "Bot Ece", "Bot Emre", "Bot Selin", "Bot Burak", "Bot Defne", "Bot Kaan"];
 // Per-bot word targets per round (index = bot slot). Difficulty ramps across the three bots.
 // vocab: a bot only knows the N most common words that fit the pool; maxLen caps word length.
 // Bots therefore play everyday words like people do, not obscure dictionary entries.
 const BOT_PROFILES = [
   { minWords: 2, maxWords: 3, vocab: 25, maxLen: 5 },
-  { minWords: 3, maxWords: 5, vocab: 50, maxLen: 6 },
-  { minWords: 4, maxWords: 6, vocab: 100, maxLen: 7 },
+  { minWords: 2, maxWords: 4, vocab: 50, maxLen: 6 },
+  { minWords: 3, maxWords: 5, vocab: 80, maxLen: 6 },
 ];
+// Quick match: wait this long for other people, then fill the table with bots.
+const QUICK_WAIT_MS = 8_000;
+const QUICK_COUNTDOWN_MS = 3_000; // "get ready" pause before the first round
 const BOT_MIN_SUBMIT_GAP_MS = 320; // safely above the 250ms human rate limit
 
 function makeCode(len = 5) {
@@ -57,7 +60,7 @@ export class RoomManager {
    * @param {number|null} [opts.forceRoundSeconds] - testing override: every room uses this
    *   round length, ignoring the client's 20–40 s choice.
    */
-  constructor({ io, dictionary, commonness = new Map(), lemmaOf = new Map(), rules = DEFAULT_RULES, forceRoundSeconds = null }) {
+  constructor({ io, dictionary, commonness = new Map(), lemmaOf = new Map(), nameFilter = (n) => n, rules = DEFAULT_RULES, forceRoundSeconds = null }) {
     this.forceRoundSeconds = forceRoundSeconds;
     this.io = io;
     this.dictionary = dictionary;
@@ -65,10 +68,13 @@ export class RoomManager {
     // pick from common words. Without frequency data everything falls back to the dictionary.
     this.commonness = commonness;
     this.lemmaOf = lemmaOf; // inflected form -> dictionary lemma (for meaning links)
+    this.nameFilter = nameFilter; // replaces offensive player names
     this.commonWords = new Set([...commonness.keys()].filter((w) => dictionary.has(w)));
     this.rules = { ...DEFAULT_RULES, ...rules };
     this.rooms = new Map(); // code -> room
     this.socketIndex = new Map(); // socketId -> {code, playerId}
+    this.quickQueue = []; // [{ socket, name, at }]
+    this.quickTimer = null;
     this.sweepTimer = setInterval(() => this.sweep(), SWEEP_INTERVAL_MS);
     this.sweepTimer.unref?.();
   }
@@ -84,12 +90,15 @@ export class RoomManager {
 
   dispose() {
     clearInterval(this.sweepTimer);
+    clearTimeout(this.quickTimer);
+    this.quickQueue = [];
     for (const room of [...this.rooms.values()]) this._destroyRoom(room);
   }
 
   _destroyRoom(room) {
     this._clearRoundTimer(room);
     this._clearNextRoundTimer(room);
+    if (room.startTimer) clearTimeout(room.startTimer);
     if (room.abandonTimer) clearTimeout(room.abandonTimer);
     room.abandonTimer = null;
     for (const p of room.players.values()) {
@@ -130,6 +139,8 @@ export class RoomManager {
       roundIndex: room.roundIndex,
       totalRounds: room.rules.rounds,
       nextRoundAtUtc: room.nextRoundAt ? new Date(room.nextRoundAt).toISOString() : null,
+      startsAtUtc: room.startsAt ? new Date(room.startsAt).toISOString() : null,
+      quick: !!room.quick,
       ownerId: room.ownerId,
       players: [...room.players.values()].map((p) => ({
         ...publicPlayer(p),
@@ -334,6 +345,11 @@ export class RoomManager {
     player.ready = !!ready;
     this._touch(room);
     this._emitRoomState(room.code);
+    // Between rounds, once everyone still connected is ready there is nothing to wait for.
+    if (room.status === ROOM_STATUS.ROUND_END && room.roundIndex < room.rules.rounds) {
+      const connected = [...room.players.values()].filter((p) => p.connected);
+      if (connected.length && connected.every((p) => p.ready)) this._startRound(room);
+    }
     return { ok: true };
   }
 
@@ -426,6 +442,7 @@ export class RoomManager {
   }
 
   handleDisconnect(socket) {
+    this._removeFromQueue(socket.id);
     // A network drop keeps the seat for reconnecting with the token.
     this.leaveRoom(socket, { silent: false, explicit: false });
   }
@@ -469,8 +486,20 @@ export class RoomManager {
     const count = Math.max(0, Math.min(Number(botCount) || 3, 3, free));
     if (room.players.size + count < room.rules.minPlayers) return { ok: false, error: "ROOM_FULL" };
 
+    this._addBots(room, count);
+    player.ready = true;
+    this._emitRoomState(room.code);
+    this._startRound(room);
+    return { ok: true, botCount: count };
+  }
+
+  _addBots(room, count) {
     const taken = new Set([...room.players.values()].map((p) => p.name.toLocaleLowerCase("tr")));
     const names = BOT_NAMES.filter((n) => !taken.has(n.toLocaleLowerCase("tr")));
+    for (let i = names.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [names[i], names[j]] = [names[j], names[i]];
+    }
     for (let i = 0; i < count; i++) {
       const id = this._newPlayerId("b");
       room.players.set(id, {
@@ -484,10 +513,94 @@ export class RoomManager {
         botProfile: BOT_PROFILES[i % BOT_PROFILES.length],
       });
     }
-    player.ready = true;
+  }
+
+  // ------------------------------------------------------------ quick match
+
+  /**
+   * Put the socket in the matchmaking queue. As soon as 4 people are waiting they get a
+   * room together; otherwise, QUICK_WAIT_MS after the first one queued, everyone waiting
+   * is seated and the free seats are filled with bots. The game starts after a short
+   * countdown. Returns the join snapshot directly when this call completes a table.
+   */
+  quickJoin(socket, { name } = {}) {
+    const playerName = this._cleanName(name);
+    if (!playerName) return { ok: false, error: "NAME_REQUIRED" };
+    if (this.quickQueue.some((q) => q.socket.id === socket.id)) return { ok: false, error: "ALREADY_QUEUED" };
+    this.leaveRoom(socket, { explicit: true });
+    this.quickQueue.push({ socket, name: playerName, at: Date.now() });
+    const max = this.rules.maxPlayers;
+    if (this.quickQueue.length >= max) {
+      const group = this.quickQueue.splice(0, max);
+      this._rescheduleQuick();
+      const snapshots = this._seatQuickGroup(group);
+      return snapshots.get(socket.id) || { ok: true, queued: true };
+    }
+    this._rescheduleQuick();
+    return { ok: true, queued: true, waitMs: QUICK_WAIT_MS };
+  }
+
+  quickLeave(socket) {
+    return this._removeFromQueue(socket.id) ? { ok: true } : { ok: false, error: "NOT_QUEUED" };
+  }
+
+  _removeFromQueue(socketId) {
+    const before = this.quickQueue.length;
+    this.quickQueue = this.quickQueue.filter((q) => q.socket.id !== socketId);
+    if (this.quickQueue.length !== before) this._rescheduleQuick();
+    return this.quickQueue.length !== before;
+  }
+
+  _rescheduleQuick() {
+    clearTimeout(this.quickTimer);
+    this.quickTimer = null;
+    if (!this.quickQueue.length) return;
+    const wait = Math.max(0, this.quickQueue[0].at + QUICK_WAIT_MS - Date.now());
+    this.quickTimer = setTimeout(() => {
+      this.quickTimer = null;
+      const group = this.quickQueue.splice(0, this.rules.maxPlayers);
+      if (group.length) this._seatQuickGroup(group);
+      this._rescheduleQuick();
+    }, wait);
+    this.quickTimer.unref?.();
+  }
+
+  /** Create a room for the queued group, fill with bots, notify everyone, start soon. */
+  _seatQuickGroup(group) {
+    const [first, ...rest] = group;
+    const created = this.createRoom(first.socket, { name: first.name });
+    const room = this.rooms.get(created.room.code);
+    room.quick = true;
+    const results = new Map([[first.socket.id, created]]);
+    for (const q of rest) {
+      // Same names in one room are not allowed; add a number.
+      let name = q.name;
+      for (let n = 2; [...room.players.values()].some((p) => p.name.toLocaleLowerCase("tr") === name.toLocaleLowerCase("tr")); n++) {
+        name = `${q.name.slice(0, 21)} ${n}`;
+      }
+      results.set(q.socket.id, this.joinRoom(q.socket, { code: room.code, name }));
+    }
+    for (const p of room.players.values()) p.ready = true;
+    this._addBots(room, room.rules.maxPlayers - room.players.size);
+    room.startsAt = Date.now() + QUICK_COUNTDOWN_MS;
+    room.startTimer = setTimeout(() => {
+      room.startTimer = null;
+      room.startsAt = null;
+      if (this.rooms.get(room.code) === room && room.status === ROOM_STATUS.LOBBY) this._startRound(room);
+    }, QUICK_COUNTDOWN_MS);
+    room.startTimer.unref?.();
     this._emitRoomState(room.code);
-    this._startRound(room);
-    return { ok: true, botCount: count };
+
+    const snapshots = new Map();
+    for (const q of group) {
+      const res = results.get(q.socket.id);
+      if (!res?.ok) continue;
+      const player = room.players.get(res.playerId);
+      const snap = this._joinSnapshot(room, player, false);
+      snapshots.set(q.socket.id, snap);
+      q.socket.emit(EVENTS.QUICK_MATCHED, snap);
+    }
+    return snapshots;
   }
 
   _startRound(room) {
@@ -848,7 +961,7 @@ export class RoomManager {
 
   _cleanName(name) {
     const n = String(name || "").trim().replace(/\s+/g, " ").slice(0, 24);
-    return n;
+    return n ? this.nameFilter(n) : n;
   }
 
   _newToken() {

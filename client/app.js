@@ -1,10 +1,13 @@
 // Single source of truth for event names, served by the game server at /shared.
 import { EVENTS } from "/shared/protocol.mjs";
+import { h, esc, toast, errorText, reasonText, meaningLink } from "./ui.js";
+import { wordBoardHtml, mountWordBoard } from "./board.js";
+import { loadStats, recordMultiGame, savedName, saveName } from "./stats.js";
+import { mountDailyCard, openDaily } from "./daily.js";
 
 const { io } = window; // global from /socket.io/socket.io.js
 
 const app = document.getElementById("app");
-const toastEl = document.getElementById("toast");
 
 const state = {
   socket: null,
@@ -91,55 +94,6 @@ async function rejoin() {
   }
 }
 
-function h(html) {
-  // Keep all root elements (a <template> would only expose the first one).
-  const wrap = document.createElement("div");
-  wrap.innerHTML = html.trim();
-  return wrap;
-}
-
-function esc(s) {
-  return String(s ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-const ERROR_TEXTS = {
-  NAME_REQUIRED: "Oyuncu adı gerekli",
-  NAME_TAKEN: "Bu isim odada zaten kullanılıyor",
-  ROOM_NOT_FOUND: "Oda bulunamadı",
-  ROOM_FULL: "Oda dolu",
-  GAME_ALREADY_STARTED: "Oyun başlamış, yeni oyuncu katılamaz",
-  GAME_ALREADY_ENDED: "Oyun bitti",
-  NOT_IN_ROOM: "Bir odada değilsin",
-  NOT_OWNER: "Bunu yalnızca oda sahibi yapabilir",
-  INVALID_STATE: "Bu işlem şu anda yapılamaz",
-  ROUND_ALREADY_RUNNING: "Tur zaten devam ediyor",
-  NOT_ENOUGH_PLAYERS: "Yeterli oyuncu yok",
-  PLAYERS_NOT_READY: "Herkes hazır değil",
-  NO_ROUNDS_LEFT: "Oynanacak tur kalmadı",
-  OTHER_PLAYERS_PRESENT: "Odada başka oyuncu varken botla başlatılamaz",
-  SESSION_EXPIRED: "Oturum süresi doldu",
-  SERVER_ERROR: "Sunucu hatası",
-  YANIT_YOK: "Sunucudan yanıt gelmedi",
-  BAĞLANTI_YOK: "Sunucuya bağlı değilsin",
-  BAĞLANTI_ZAMAN_AŞIMI: "Sunucuya bağlanılamadı",
-};
-
-function errorText(code, fallback) {
-  return ERROR_TEXTS[code] || fallback || code || "Bilinmeyen hata";
-}
-
-function toast(msg, kind = "") {
-  toastEl.textContent = msg;
-  toastEl.className = `toast ${kind}`;
-  toastEl.hidden = false;
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => { toastEl.hidden = true; }, 2600);
-}
-
 function emitAck(event, payload = {}) {
   return new Promise((resolve) => {
     const send = () => state.socket.emit(event, payload, (res) => resolve(res || { ok: false, error: "YANIT_YOK" }));
@@ -199,6 +153,12 @@ function connectSocket() {
     renderGameOver();
   });
 
+  // Quick match found a table for us while we were searching.
+  socket.on(EVENTS.QUICK_MATCHED, (res) => {
+    if (state.view !== "searching" && state.room) return;
+    applyJoinResult(res, state.lastPlayerName);
+  });
+
   // word:result also arrives as an ack to word:submit; the ack path in submit()
   // is the single source of truth for the player's own word list.
 
@@ -224,54 +184,107 @@ function startCountdown() {
   state.countdownTimer = setInterval(tick, 250);
 }
 
+function statsCardHtml() {
+  const { daily, multi } = loadStats();
+  if (!daily.played && !multi.games) return "";
+  return `
+    <div class="card">
+      <h3>İstatistiklerin</h3>
+      <div class="stat-row">
+        <div><strong>${daily.played}</strong><span>günlük bulmaca</span></div>
+        <div><strong>${daily.best}</strong><span>en iyi günlük</span></div>
+        <div><strong>${multi.games}</strong><span>online oyun</span></div>
+        <div><strong>${multi.wins}</strong><span>galibiyet</span></div>
+      </div>
+      ${multi.bestWord ? `<p class="muted" style="margin:10px 0 0">En değerli kelimen: <strong class="w">${esc(multi.bestWord)}</strong> (+${multi.bestWordPoints})</p>` : ""}
+    </div>`;
+}
+
 function renderLogin() {
   stopCountdown();
   state.view = "login";
+  if (!state.lastPlayerName) state.lastPlayerName = savedName();
   app.innerHTML = "";
   app.appendChild(h(`
+    <header class="hero">
+      <h1 class="logo">Bir Kelime</h1>
+      <p class="subtitle">8 harf, 1 joker, sayılı saniye. Kaç Türkçe kelime bulabilirsin?</p>
+    </header>
+    <div id="daily-slot"></div>
     <div class="card">
-      <h1>Bir Kelime Bir İşlem</h1>
-      <p class="subtitle">Ortak harflerden süre içinde olabildiğince çok Türkçe kelime üret. 2–4 kişi, online.</p>
-      <div class="row">
-        <div>
-          <label for="name">Oyuncu adı</label>
-          <input id="name" type="text" maxlength="24" placeholder="Adını yaz" value="${esc(state.lastPlayerName)}" />
-        </div>
-        <div>
-          <label for="seconds">Tur süresi</label>
-          <select id="seconds">
-            ${[20, 25, 30, 35, 40].map((s) => `<option value="${s}" ${s === state.lastRoundSeconds ? "selected" : ""}>${s} saniye</option>`).join("")}
-          </select>
-        </div>
+      <h2>Online oyna</h2>
+      <label for="name">Adın</label>
+      <input id="name" type="text" maxlength="24" placeholder="Adını yaz" value="${esc(state.lastPlayerName)}" />
+      <div class="row" style="margin-top:12px;align-items:center">
+        <button class="primary big" id="quick">⚡ Hızlı Oyun</button>
+        <span class="muted">Sana rakip bulur; kimse yoksa botlarla hemen başlar.</span>
       </div>
-      <p class="muted" style="margin:8px 0 0">Tur süresi 20–40 saniye arasında seçilebilir.</p>
-      <div class="row" style="margin-top:14px">
-        <button class="primary" id="create">Oda Oluştur</button>
-      </div>
+      <details class="private-room" ${state.lastRoomCode ? "open" : ""}>
+        <summary>Arkadaşlarınla özel oda</summary>
+        <div class="row" style="margin-top:10px">
+          <div>
+            <label for="seconds">Tur süresi</label>
+            <select id="seconds">
+              ${[20, 25, 30, 35, 40].map((s) => `<option value="${s}" ${s === state.lastRoundSeconds ? "selected" : ""}>${s} saniye</option>`).join("")}
+            </select>
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="secondary" id="create">Oda Oluştur</button>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div>
+            <label for="code">Oda kodu</label>
+            <input id="code" type="text" maxlength="8" placeholder="Örn. A6EPN" value="${esc(state.lastRoomCode)}" style="text-transform:uppercase" />
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="secondary" id="join">Katıl</button>
+          </div>
+        </div>
+      </details>
     </div>
-    <div class="card">
-      <h2>Mevcut odaya katıl</h2>
-      <div class="row">
-        <div>
-          <label for="code">Oda kodu</label>
-          <input id="code" type="text" maxlength="8" placeholder="Örn. A6EPN" value="${esc(state.lastRoomCode)}" style="text-transform:uppercase" />
-        </div>
-        <div style="display:flex;align-items:flex-end">
-          <button class="secondary" id="join">Katıl</button>
-        </div>
-      </div>
+    ${statsCardHtml()}
+    <div class="card how">
+      <h3>Nasıl oynanır?</h3>
+      <ul class="rules">
+        <li>Herkes aynı harfleri görür: <strong>2 sesli + 6 sessiz</strong> harf ve istediğin harfin yerine geçen bir <strong>★ joker</strong>.</li>
+        <li>Süre bitmeden olabildiğince çok kelime yaz. Ekli haller de geçerli: <em>kalemi, geldi</em>.</li>
+        <li>Uzun kelime çok puan: 3→3, 4→5, 5→8, 6→13, 7+→21.</li>
+      </ul>
     </div>
   `));
+
+  mountDailyCard(document.getElementById("daily-slot"), { onOpen: () => openDaily({ goHome: renderLogin }) });
 
   const nameEl = document.getElementById("name");
   const codeEl = document.getElementById("code");
   const secondsEl = document.getElementById("seconds");
+  const takeName = () => {
+    const name = nameEl.value.trim();
+    if (!name) {
+      toast("Önce adını yaz", "error");
+      nameEl.focus();
+      return null;
+    }
+    state.lastPlayerName = name;
+    saveName(name);
+    return name;
+  };
+
+  document.getElementById("quick").onclick = async () => {
+    const name = takeName();
+    if (!name) return;
+    connectSocket();
+    const res = await emitAck(EVENTS.QUICK_JOIN, { name });
+    if (!res.ok) return toast(errorText(res.error, "Rakip aranamadı"), "error");
+    if (res.room) applyJoinResult(res, name);
+    else renderSearching();
+  };
 
   document.getElementById("create").onclick = async () => {
-    const name = nameEl.value.trim();
-    if (!name) return toast("Oyuncu adı gerekli", "error");
+    const name = takeName();
+    if (!name) return;
     const roundSeconds = Number(secondsEl.value) || 30;
-    state.lastPlayerName = name;
     state.lastRoundSeconds = roundSeconds;
     connectSocket();
     const res = await emitAck(EVENTS.ROOM_CREATE, { name, roundSeconds });
@@ -280,10 +293,10 @@ function renderLogin() {
   };
 
   document.getElementById("join").onclick = async () => {
-    const name = nameEl.value.trim();
+    const name = takeName();
+    if (!name) return;
     const code = codeEl.value.trim().toUpperCase();
-    if (!name || !code) return toast("Ad ve oda kodu gerekli", "error");
-    state.lastPlayerName = name;
+    if (!code) return toast("Oda kodunu yaz", "error");
     state.lastRoomCode = code;
     connectSocket();
     const res = await emitAck(EVENTS.ROOM_JOIN, { code, name });
@@ -291,8 +304,25 @@ function renderLogin() {
     applyJoinResult(res, name);
   };
 
-  nameEl.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("create").click(); });
   codeEl.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("join").click(); });
+}
+
+function renderSearching() {
+  stopCountdown();
+  state.view = "searching";
+  app.innerHTML = "";
+  app.appendChild(h(`
+    <div class="card searching">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2>Rakip aranıyor…</h2>
+      <p class="muted">Birkaç saniye içinde kimse gelmezse botlarla başlıyoruz.</p>
+      <button class="ghost" id="cancel">Vazgeç</button>
+    </div>
+  `));
+  document.getElementById("cancel").onclick = async () => {
+    await emitAck(EVENTS.QUICK_LEAVE, {});
+    renderLogin();
+  };
 }
 
 function playersHtml(room, { showReadyControls = false, showActionControls = true } = {}) {
@@ -361,6 +391,7 @@ function renderWaiting() {
   if (!state.room) return renderLogin();
   stopCountdown();
   const room = state.room;
+  if (room.quick) return renderQuickLobby(room);
   app.innerHTML = "";
   app.appendChild(h(`
     <div class="card">
@@ -387,22 +418,30 @@ function renderWaiting() {
   bindWaitingControls();
 }
 
-const VOWEL_LETTERS = [..."aeıioöuü"];
-const CONSONANT_LETTERS = [..."bcçdfgğhjklmnprsştvyz"];
-
-/**
- * Which letters of `word` must come from the joker: every copy of a letter beyond what the
- * pool holds. Returns the indexes (in the word) that the joker covers.
- */
-function jokerPositions(word, poolCounts) {
-  const seen = new Map();
-  const out = [];
-  [...word].forEach((c, i) => {
-    const n = (seen.get(c) || 0) + 1;
-    seen.set(c, n);
-    if (n > (poolCounts.get(c) || 0)) out.push(i);
-  });
-  return out;
+/** Quick match table: players are seated, the first round starts after a short countdown. */
+function renderQuickLobby(room) {
+  app.innerHTML = "";
+  app.appendChild(h(`
+    <div class="card searching">
+      <h2>Rakipler hazır!</h2>
+      <div class="big-countdown" id="start-in">3</div>
+      <p class="muted">${room.rules.rounds} tur · ${room.rules.roundSeconds} saniye · 2 sesli + 6 sessiz + ★ joker</p>
+    </div>
+    <div class="card">
+      <h3>Oyuncular</h3>
+      ${playersHtml(room, { showReadyControls: false })}
+    </div>
+  `));
+  const at = Date.parse(room.startsAtUtc || "");
+  if (!Number.isFinite(at)) return;
+  stopCountdown();
+  const tick = () => {
+    const el = document.getElementById("start-in");
+    if (!el) return stopCountdown();
+    el.textContent = Math.max(1, Math.ceil((at - Date.now()) / 1000));
+  };
+  tick();
+  state.countdownTimer = setInterval(tick, 200);
 }
 
 function renderPlaying() {
@@ -425,22 +464,7 @@ function renderPlaying() {
     </div>
     <div class="card">
       <h3>Ortak Harf Havuzu</h3>
-      <div class="letters" id="letters">
-        ${round.letters.map((l, i) => `<div class="letter" data-letter="${esc(l)}" data-i="${i}">${esc(l)}</div>`).join("")}
-        ${round.jokerCount > 0 ? `<div class="letter joker" id="joker" title="Joker: istediğin harf yerine geçer">★</div>` : ""}
-      </div>
-      ${round.jokerCount > 0 ? `
-      <div id="joker-picker" class="joker-picker" hidden>
-        <div class="muted">Joker hangi harf olsun?</div>
-        <div class="jp-row"><span class="jp-label">Sesli</span>${VOWEL_LETTERS.map((l) => `<button class="jp" data-jl="${l}">${l}</button>`).join("")}</div>
-        <div class="jp-row"><span class="jp-label">Sessiz</span>${CONSONANT_LETTERS.map((l) => `<button class="jp" data-jl="${l}">${l}</button>`).join("")}</div>
-      </div>` : ""}
-      <p class="muted">Harflere tıkla veya klavyeden yaz. Son eklediğin harfe tekrar tıklarsan kelimeden silinir. ${round.jokerCount > 0 ? "★ joker, kelime başına bir kez istediğin sesli ya da sessiz harfin yerine geçer (havuzda olmayan bir harfi yazarsan otomatik joker sayılır). " : ""}Enter ile gönder.</p>
-      <p id="word-hint" class="bad-text" hidden></p>
-      <div class="submit-row">
-        <input id="word" type="text" autocomplete="off" placeholder="Kelimeni yaz" maxlength="12" />
-        <button class="primary" id="send">Gönder</button>
-      </div>
+      ${wordBoardHtml(round)}
     </div>
     <div class="card">
       <div class="row" style="justify-content:space-between;align-items:center">
@@ -451,175 +475,26 @@ function renderPlaying() {
     </div>
   `));
 
-  const input = document.getElementById("word");
-  const letterEls = [...document.querySelectorAll("[data-letter]")];
-  const poolCounts = new Map();
-  for (const l of round.letters) poolCounts.set(l, (poolCounts.get(l) || 0) + 1);
-  let usedStack = []; // clicked tiles in click order; the last element is the last written letter
-
-  const countInInput = (letter) => [...input.value].filter((c) => c === letter).length;
-  const jokerEl = document.getElementById("joker");
-  const pickerEl = document.getElementById("joker-picker");
-  const hintEl = document.getElementById("word-hint");
-  const jokerCount = round.jokerCount || 0;
-
-  const syncJoker = () => {
-    const pos = jokerPositions(input.value, poolCounts);
-    const over = pos.length > jokerCount;
-    input.classList.toggle("over", over);
-    if (hintEl) {
-      hintEl.hidden = !over;
-      if (over) hintEl.textContent = jokerCount
-        ? "Havuzda olmayan birden fazla harf var; joker yalnızca birini karşılar."
-        : "Havuzda olmayan harf var.";
-    }
-    if (!jokerEl) return;
-    const usedLetter = pos.length ? [...input.value][pos[0]] : "";
-    const lastIsJoker = pos.length > 0 && pos[pos.length - 1] === [...input.value].length - 1;
-    jokerEl.innerHTML = usedLetter ? `★<small>${esc(usedLetter)}</small>` : "★";
-    jokerEl.classList.toggle("used", pos.length >= jokerCount && !lastIsJoker);
-    jokerEl.classList.toggle("last", lastIsJoker);
-    jokerEl.title = lastIsJoker ? "Silmek için tekrar tıkla" : "Joker: istediğin harf yerine geçer";
-    if (pickerEl) {
-      // Letters still free in the pool should be taken from their own tile, not the joker.
-      pickerEl.querySelectorAll("[data-jl]").forEach((b) => {
-        const l = b.dataset.jl;
-        b.disabled = countInInput(l) < (poolCounts.get(l) || 0);
+  mountWordBoard({
+    letters: round.letters,
+    jokerCount: round.jokerCount,
+    onSubmit: async (word) => {
+      const res = await emitAck(EVENTS.WORD_SUBMIT, { roundId: round.roundId, word });
+      const accepted = !!res.ok;
+      state.myWords.unshift({
+        word: res.word || word,
+        accepted,
+        reason: res.reason,
+        points: res.points || 0,
+        nonce: `${Date.now()}-${Math.random()}`,
       });
-      if (pos.length >= jokerCount) pickerEl.hidden = true;
-    }
-  };
-
-  // Reconcile clicked tiles with the text box. If the user deletes characters (Backspace,
-  // clear, etc.) the most recently used tiles are released first. The most recently added
-  // letter stays clickable so a second click removes it from the word.
-  const syncLetterTiles = () => {
-    const usedCounts = new Map();
-    for (const el of usedStack) {
-      const l = el.dataset.letter;
-      usedCounts.set(l, (usedCounts.get(l) || 0) + 1);
-    }
-    for (const [l, usedCount] of usedCounts) {
-      let remove = usedCount - countInInput(l);
-      for (let k = usedStack.length - 1; k >= 0 && remove > 0; k--) {
-        if (usedStack[k].dataset.letter === l) {
-          usedStack.splice(k, 1);
-          remove--;
-        }
-      }
-    }
-    const lastEl = usedStack[usedStack.length - 1] || null;
-    for (const el of letterEls) {
-      const l = el.dataset.letter;
-      if (!l) continue;
-      const used = usedStack.includes(el);
-      const available = poolCounts.get(l) || 0;
-      const quotaFull = !used && countInInput(l) >= available;
-      const isLast = used && el === lastEl && input.value.endsWith(l);
-      el.dataset.used = used ? "1" : "0";
-      el.classList.toggle("used", (used && !isLast) || quotaFull);
-      el.classList.toggle("last", isLast);
-      if (isLast) el.title = "Silmek için tekrar tıkla";
-      else el.removeAttribute("title");
-    }
-    syncJoker();
-  };
-
-  letterEls.forEach((el) => {
-    el.onclick = () => {
-      const letter = el.dataset.letter;
-      const used = usedStack.includes(el);
-      if (used) {
-        // Clicking the most recently added letter again removes it from the word.
-        const isLast = usedStack[usedStack.length - 1] === el && input.value.endsWith(letter);
-        if (isLast) {
-          input.value = input.value.slice(0, -1);
-          usedStack.pop();
-          syncLetterTiles();
-          input.focus();
-        }
-        return;
-      }
-      const available = poolCounts.get(letter) || 0;
-      if (countInInput(letter) >= available) return; // pool has no more of this letter
-      input.value += letter;
-      usedStack.push(el);
-      syncLetterTiles();
-      input.focus();
-    };
+      renderMyWordList();
+      const scoreEl = document.getElementById("my-score");
+      if (scoreEl && typeof res.totalScore === "number") scoreEl.textContent = res.totalScore;
+      if (!accepted && res.reason) toast(reasonText(res.reason), "error");
+    },
   });
-  input.addEventListener("input", () => {
-    // Keep the text in Turkish lowercase so it matches the pool (I→ı, İ→i).
-    const lower = input.value.toLocaleLowerCase("tr");
-    if (lower !== input.value) input.value = lower;
-    syncLetterTiles();
-  });
-  syncLetterTiles();
-
-  if (jokerEl) {
-    jokerEl.onclick = () => {
-      const pos = jokerPositions(input.value, poolCounts);
-      const lastIsJoker = pos.length > 0 && pos[pos.length - 1] === [...input.value].length - 1;
-      if (lastIsJoker) {
-        // Second click on the joker removes the letter it stands for.
-        input.value = [...input.value].slice(0, -1).join("");
-        syncLetterTiles();
-        input.focus();
-        return;
-      }
-      if (pos.length >= jokerCount) return toast("Joker bu kelimede kullanıldı", "error");
-      pickerEl.hidden = !pickerEl.hidden;
-    };
-    pickerEl.querySelectorAll("[data-jl]").forEach((b) => {
-      b.onclick = () => {
-        input.value += b.dataset.jl;
-        pickerEl.hidden = true;
-        syncLetterTiles();
-        input.focus();
-      };
-    });
-  }
-
-  const submit = async () => {
-    const word = input.value.trim();
-    if (!word) return;
-    input.value = "";
-    if (pickerEl) pickerEl.hidden = true;
-    syncLetterTiles();
-    input.focus();
-    const res = await emitAck(EVENTS.WORD_SUBMIT, { roundId: round.roundId, word });
-    const accepted = !!res.ok;
-    state.myWords.unshift({
-      word: res.word || word,
-      accepted,
-      reason: res.reason,
-      points: res.points || 0,
-      nonce: `${Date.now()}-${Math.random()}`,
-    });
-    renderMyWordList();
-    const scoreEl = document.getElementById("my-score");
-    if (scoreEl && typeof res.totalScore === "number") scoreEl.textContent = res.totalScore;
-    if (!accepted && res.reason) toast(reasonText(res.reason), "error");
-  };
-
-  document.getElementById("send").onclick = submit;
-  input.addEventListener("keydown", (e) => { if (e.key === "Enter") submit(); });
   renderMyWordList();
-}
-
-function reasonText(reason) {
-  const map = {
-    EMPTY: "Boş kelime",
-    TOO_SHORT: "Çok kısa (en az 3 harf)",
-    TOO_LONG: "Çok uzun",
-    INVALID_CHARS: "Geçersiz karakter",
-    NOT_IN_DICTIONARY: "Sözlükte yok",
-    BAD_LETTERS: "Harfler havuza uymuyor",
-    DUPLICATE: "Bu kelimeyi zaten gönderdin",
-    ROUND_CLOSED: "Tur kapandı",
-    RATE_LIMIT: "Çok hızlı gönderim",
-  };
-  return map[reason] || reason || "Geçersiz";
 }
 
 function renderMyWordList() {
@@ -634,12 +509,6 @@ function renderMyWordList() {
       <span class="pts ${w.accepted ? "ok-text" : "bad-text"}">${w.accepted ? "+" + w.points : "0"}</span>
     </div>
   `).join("");
-}
-
-// Meaning lookup for a played word (inflected forms link to their dictionary lemma).
-function meaningLink(w) {
-  const q = encodeURIComponent(`${w.lemma || w.word} anlamı TDK`);
-  return `<a class="w meaning" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener" title="Anlamına bak">${esc(w.word)}</a>`;
 }
 
 function standingsTable(players, highlightId) {
@@ -734,6 +603,15 @@ function renderGameOver() {
   `;
   }).join("");
 
+  // Count the finished game in the player's stats once.
+  const me = g.standings.find((p) => p.playerId === state.myId);
+  if (me) {
+    const myWords = g.history.flatMap((r) => (r.players.find((p) => p.playerId === state.myId)?.words || []).filter((w) => w.accepted));
+    const endedAt = g.history.at(-1)?.endedAtUtc || "";
+    recordMultiGame({ gameKey: `${g.code}-${endedAt}`, place: me.rank ?? g.standings.indexOf(me) + 1, words: myWords });
+  }
+  const wasQuick = !!state.room?.quick;
+
   const history = g.history.map((r) => `
     <tr><td>${r.roundIndex}</td><td class="w">${esc(r.letters.join(" "))}</td><td class="num">${Math.max(...r.players.map((p) => p.roundScore))}</td></tr>
   `).join("");
@@ -745,7 +623,7 @@ function renderGameOver() {
       <p class="subtitle">${g.isTie ? `Berabere! ${g.winners.map((w) => esc(w.name)).join(", ")} birinciliği paylaştı. ` : ""}${g.totalRounds} tur sonunda genel sıralama</p>
       <div class="podium">${rows}</div>
       <div class="row" style="margin-top:18px">
-        <button class="primary" id="again">Tekrar Oyna (Yeni Oda)</button>
+        <button class="primary" id="again">${wasQuick ? "⚡ Yeni Hızlı Oyun" : "Tekrar Oyna (Yeni Oda)"}</button>
         <button class="ghost" id="leave">Çık</button>
       </div>
     </div>
@@ -756,6 +634,16 @@ function renderGameOver() {
   `));
   document.getElementById("again").onclick = async () => {
     const name = state.lastPlayerName || state.me?.name || "Oyuncu";
+    if (wasQuick) {
+      const q = await emitAck(EVENTS.QUICK_JOIN, { name });
+      if (!q.ok) return toast(errorText(q.error, "Rakip aranamadı"), "error");
+      state.roundEnd = null; state.gameOver = null;
+      saveSession(null);
+      state.room = null;
+      if (q.room) applyJoinResult(q, name);
+      else renderSearching();
+      return;
+    }
     const res = await emitAck(EVENTS.ROOM_CREATE, { name, roundSeconds: state.lastRoundSeconds });
     if (!res.ok) return toast(errorText(res.error, "Oda oluşturulamadı"), "error");
     state.roundEnd = null; state.gameOver = null;

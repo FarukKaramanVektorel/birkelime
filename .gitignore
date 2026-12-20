@@ -5,3 +5,6 @@
 data/raw/terms.json
 # Frequency list source (re-downloaded by scripts/build-common.mjs)
 data/raw/tr_50k.txt
+
+# Runtime state (daily puzzle results)
+var/
