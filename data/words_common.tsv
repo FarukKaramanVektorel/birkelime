@@ -693,7 +693,7 @@ buradayım	31505	burada
 bilmiyor	31503	bilim
 cinayet	31458	=
 diyor	31422	demek
-gelmiş	31405	gelim
+gelmiş	31405	gelmek
 üstüne	31402	=
 mesaj	31358	=
 nefes	31345	=
@@ -760,7 +760,7 @@ parti	28975	=
 lan	28860	=
 sebebi	28825	sebep
 fena	28787	=
-söylemiştim	28718	söylem
+söylemiştim	28718	söylemek
 istiyorsan	28685	istemek
 yedi	28624	=
 tom	28608	tomak
@@ -869,7 +869,7 @@ olmasın	25252	olma
 onlarla	25150	onlar
 iyisi	25091	iyi
 davet	25086	=
-yapmış	25065	yapım
+yapmış	25065	yapmak
 ölmüş	25032	=
 yürü	24968	yürümek
 sahibi	24917	sahip
@@ -971,7 +971,7 @@ iyilik	22355	=
 suçlu	22338	=
 kadının	22335	kadın
 oldun	22335	oldu
-düşünmüştüm	22327	düşünüm
+düşünmüştüm	22327	düşün
 yapmayı	22325	yapma
 kalın	22295	=
 herşeyi	22199	her
@@ -1012,8 +1012,8 @@ sekiz	21308	=
 söyleyeceğim	21301	söylemek
 ettiğini	21298	etüt
 üçüncü	21294	=
-söylemiştin	21271	söylem
-almış	21200	alım
+söylemiştin	21271	söylemek
+almış	21200	almak
 hayatı	21189	hayat
 olmayı	21083	olma
 tarafa	21072	taraf
@@ -1187,7 +1187,7 @@ adamla	18309	adam
 sarhoş	18305	=
 insanın	18302	insan
 defol	18288	defolmak
-kalmış	18267	kalım
+kalmış	18267	kal
 mesele	18224	=
 istediğimi	18167	istetmek
 plan	18158	=
@@ -1204,7 +1204,7 @@ kalsın	18005	kal
 yiyecek	17988	=
 buralarda	17947	bura
 birinci	17938	=
-söylemişti	17937	söylem
+söylemişti	17937	söylemek
 götür	17924	götürmek
 önemi	17917	önem
 babanın	17884	baba
@@ -1339,7 +1339,7 @@ dünyaya	16067	dünya
 olduklarını	16065	oldu
 dene	16059	denemek
 sağlam	16059	=
-demiştim	16051	dem
+demiştim	16051	demek
 kadarıyla	16048	kadar
 yüce	16043	=
 oturup	16018	oturmak
@@ -1437,13 +1437,13 @@ etrafta	14937	etraf
 gemi	14917	=
 adil	14914	=
 resmen	14885	=
-çıkmış	14884	çıkım
+çıkmış	14884	çıkmak
 hizmet	14884	=
 çin	14881	çimek
 ölmek	14872	=
 yapayım	14860	yapay
 başa	14859	baş
-görmüş	14856	görüm
+görmüş	14856	görmek
 bilmiyoruz	14848	bilim
 dönmek	14847	=
 kardeşin	14820	kardeş
@@ -1715,7 +1715,7 @@ hatırladın	12264	hatırlatmak
 umut	12262	=
 suçu	12260	suç
 edilmiş	12257	edilmek
-söylemiş	12244	söylem
+söylemiş	12244	söylemek
 ilişki	12240	=
 biriydi	12232	biri
 okulda	12224	okul
@@ -1749,10 +1749,10 @@ filan	12017	=
 aşağıya	12010	aşağı
 şeydi	12003	şey
 söylediği	11994	söyletmek
-ettiler	11993	etüt
+ettiler	11993	etmek
 kırıklığına	11989	kırıklık
 numarası	11980	numara
-istemiştim	11969	istem
+istemiştim	11969	istemek
 bilirim	11968	bilir
 sistemi	11967	sistem
 yapacağını	11963	yapmak
@@ -1762,7 +1762,7 @@ nihayet	11940	=
 kazanmak	11935	=
 onca	11913	=
 vereyim	11899	vere
-demiştin	11887	dem
+demiştin	11887	demek
 mahkeme	11864	=
 konuşmam	11858	konuşma
 gözden	11854	gözde
@@ -1821,7 +1821,7 @@ peşinden	11472	peşin
 sevdiğini	11470	sevmek
 duygusal	11469	=
 karışık	11466	=
-vermiş	11466	verim
+vermiş	11466	vermek
 alma	11455	=
 vahşi	11451	=
 konuşmamız	11451	konuşma
@@ -2178,7 +2178,7 @@ veda	9572	=
 gözüküyor	9570	gözükmek
 şuradaki	9567	şurada
 arabası	9563	araba
-güzelmiş	9561	güzelim
+güzelmiş	9561	güzel
 ayakta	9547	=
 öldüren	9546	öldürmek
 adamsın	9540	adam
@@ -2220,7 +2220,7 @@ ediyordu	9393	edi
 okudum	9391	okutmak
 kartı	9388	kart
 rus	9388	=
-gelmişti	9384	gelim
+gelmişti	9384	gelmek
 annemle	9383	anne
 bildiğin	9374	bildik
 ayı	9368	=
@@ -2255,7 +2255,7 @@ afrika	9197	=
 gelmeden	9194	gelme
 prens	9194	=
 zamanım	9186	zaman
-görmüştüm	9182	görüm
+görmüştüm	9182	görmek
 tarafında	9176	taraf
 bölümü	9166	bölüm
 yardımcısı	9165	yardımcı
@@ -2516,7 +2516,7 @@ komiser	8242	=
 biriyim	8233	biri
 ateşli	8231	=
 istiyordu	8231	istemek
-girmiş	8228	girim
+girmiş	8228	girmek
 kalbini	8226	kalbi
 alacaksın	8223	alacak
 bendim	8222	bent
@@ -2588,7 +2588,7 @@ geçer	8015	=
 yaşasın	8011	=
 umrumda	8009	umur
 doktora	8009	=
-yokmuş	8009	yokum
+yokmuş	8009	yok
 başkası	8008	=
 yatakta	8007	yatak
 pazartesi	8007	=
@@ -2646,7 +2646,7 @@ yaşıyorsun	7808	yaşamak
 olayın	7806	olay
 sordu	7805	sormak
 yapamaz	7790	yapmak
-demiş	7784	dem
+demiş	7784	demek
 gitmiyorum	7781	gitmek
 tutuyor	7780	tutamak
 temin	7779	=
@@ -2710,7 +2710,7 @@ kuru	7635	=
 nükleer	7635	=
 konuşacağım	7629	konuş
 sandın	7626	san
-yaptılar	7626	yapıt
+yaptılar	7626	yapmak
 tebrik	7620	=
 olsan	7619	olmak
 konuşacak	7617	konuş
@@ -2738,10 +2738,10 @@ yetenekli	7559	=
 kazandım	7557	kazan
 olmamış	7557	=
 kibar	7551	=
-duymuştum	7548	duyum
+duymuştum	7548	duy
 trafik	7547	=
 yapmadı	7544	yapma
-dönmüş	7544	dönüm
+dönmüş	7544	dönmek
 olalım	7543	olmak
 duyduğum	7542	duy
 tanıştım	7535	tanış
@@ -2876,7 +2876,7 @@ anlamaya	7223	anlama
 patlama	7220	=
 buyrun	7216	buymak
 cadı	7213	=
-bırakmış	7210	bırakım
+bırakmış	7210	bırakmak
 beğendim	7208	beğenmek
 farkı	7207	fark
 saldırıya	7206	saldırı
@@ -3045,7 +3045,7 @@ verebilirim	6757	verebilmek
 başın	6755	baş
 meydan	6748	=
 dersi	6741	ders
-demişti	6741	dem
+demişti	6741	demek
 sensiz	6739	=
 aracı	6739	=
 adresi	6735	adres
@@ -3344,9 +3344,9 @@ sevmem	6116	sevme
 başlıyorum	6115	başlamak
 cevabı	6114	cevap
 miktarda	6111	miktar
-bitmiş	6109	bitim
+bitmiş	6109	bit
 parçaları	6105	parçalamak
-öldürmüş	6103	öldürüm
+öldürmüş	6103	öldürmek
 etrafı	6102	etraf
 ailemi	6101	aile
 uzman	6097	=
@@ -3542,7 +3542,7 @@ hatan	5710	hata
 görecek	5709	görece
 geçelim	5708	geçeli
 korusun	5706	koru
-almıştım	5705	alım
+almıştım	5705	almak
 tuttu	5704	tut
 direkt	5703	=
 ağlama	5700	=
@@ -3767,7 +3767,7 @@ düşüyor	5321	düş
 bitirmek	5321	=
 ellen	5320	ellenmek
 bağ	5318	=
-gelmiştim	5317	gelim
+gelmiştim	5317	gelmek
 noeller	5316	noel
 dar	5314	=
 yanındaki	5312	yanında
@@ -3789,7 +3789,7 @@ sarışın	5294	=
 ulaşmak	5293	=
 anlattım	5291	anlatmak
 işinde	5288	iş
-vermişti	5286	verim
+vermişti	5286	vermek
 martha	5284	mamak
 anladığım	5284	anlatmak
 yerleri	5284	yer
@@ -3822,7 +3822,7 @@ sabahın	5242	sabah
 bilgiyi	5241	bilgi
 ortalıkta	5237	=
 altındaki	5237	altın
-vermiştim	5236	verim
+vermiştim	5236	vermek
 terörist	5236	=
 buysa	5234	buymak
 konuşan	5231	konuş
@@ -3840,7 +3840,7 @@ yapılması	5207	yapılma
 tuzağa	5205	tuzak
 savaşçı	5204	=
 yetmez	5204	yetme
-geçirmiş	5203	geçirim
+geçirmiş	5203	geçirmek
 iyiymiş	5203	iyi
 geçtim	5202	geçit
 sesli	5200	=
@@ -3887,7 +3887,7 @@ almadım	5146	alma
 delirdin	5144	delirtmek
 ödemek	5144	=
 doldu	5144	dolmak
-yazmış	5143	yazım
+yazmış	5143	yaz
 kapıları	5142	kapılmak
 kaçırdım	5141	kaçırtmak
 merkezine	5138	merkezi
@@ -3899,7 +3899,7 @@ kalbimi	5135	kalbi
 sinirli	5135	=
 amma	5135	=
 memuru	5131	memur
-duymuş	5129	duyum
+duymuş	5129	duy
 satmak	5122	=
 uyanık	5122	=
 hepinizin	5121	hep
@@ -4025,7 +4025,7 @@ içini	4941	için
 kendilerine	4939	kendi
 hatası	4939	hata
 borçlu	4939	=
-istemiş	4936	istem
+istemiş	4936	istemek
 öldüğünde	4934	ölmek
 aradın	4933	aratmak
 orman	4932	=
@@ -4180,7 +4180,6 @@ malı	4706	mal
 dinleme	4706	=
 miles	4705	mil
 telefonun	4705	telefon
-neil	4703	ne
 bunlarla	4701	bunlar
 şefi	4701	şef
 mutsuz	4700	=
@@ -4364,7 +4363,7 @@ iade	4452	=
 diyordum	4451	demek
 sokağa	4449	sokak
 çıkacağız	4446	çıkacak
-yapmıştım	4442	yapım
+yapmıştım	4442	yapmak
 azıcık	4441	=
 konuşur	4441	=
 dinlen	4440	dinlenmek
@@ -4578,7 +4577,7 @@ düşünmeden	4207	düşünme
 kendisinin	4207	kendi
 alamazsın	4206	ala
 çaresiz	4206	=
-vermiştin	4205	verim
+vermiştin	4205	vermek
 oğlunuz	4202	oğul
 sersem	4201	=
 hitap	4200	=
@@ -4589,7 +4588,7 @@ konuşacağız	4198	konuş
 arkadaşlık	4198	=
 biziz	4196	biz
 aslan	4196	=
-çalışmış	4193	çalışım
+çalışmış	4193	çalış
 görebiliyor	4191	görebilmek
 kiralık	4190	=
 çalmaya	4190	çalma
@@ -4663,7 +4662,7 @@ odamda	4124	oda
 papaz	4123	=
 sorayım	4123	sormak
 gidiyordu	4122	gidi
-almıştı	4121	alım
+almıştı	4121	almak
 göndermek	4121	=
 neredeler	4120	nerede
 kasa	4120	=
@@ -4743,7 +4742,7 @@ bozuldu	4048	bozulmak
 delice	4047	=
 kulübe	4047	=
 kalkın	4046	kalkınmak
-kalmıştı	4045	kalım
+kalmıştı	4045	kal
 düşünecek	4043	düşün
 deniyorum	4042	denemek
 yapmıyorsun	4039	yapım
@@ -4914,7 +4913,7 @@ oyna	3901	oynamak
 dilini	3900	dilinmek
 getirebilir	3899	getirebilmek
 olursam	3898	olur
-getirmiş	3897	getirim
+getirmiş	3897	getirmek
 kaçık	3896	=
 buluyor	3895	bulamak
 suçlama	3894	=
@@ -4975,7 +4974,7 @@ alarak	3845	alarmak
 düşünüyorsan	3845	düşün
 koşun	3844	=
 atar	3841	=
-çekmiş	3838	çekim
+çekmiş	3838	çek
 işlerim	3836	işlemek
 imparator	3836	=
 geçerken	3835	geçer
@@ -5034,7 +5033,7 @@ olursunuz	3787	olur
 düşünen	3787	düşün
 ofisine	3787	ofis
 adası	3786	ada
-atmış	3784	atım
+atmış	3784	atmak
 gecede	3783	gece
 emirleri	3783	emir
 olanlara	3781	olmak
@@ -5051,7 +5050,7 @@ damon	3775	damak
 bilinmeyen	3775	=
 kelimeler	3774	kelime
 üzerimde	3774	üzeri
-yazılmış	3774	yazılım
+yazılmış	3774	yazılmak
 çiftlik	3773	=
 meclis	3772	=
 sorumlusu	3772	sorumlu
@@ -5067,7 +5066,7 @@ düşer	3764	düş
 olmuşsun	3763	olmuş
 dini	3762	=
 ofisinde	3760	ofis
-gelmiştir	3758	gelim
+gelmiştir	3758	gelmek
 erkeği	3758	erkek
 hattı	3758	hat
 dili	3758	dil
@@ -5243,8 +5242,8 @@ kur	3613	=
 uykuya	3612	uyku
 çıkması	3611	çıkma
 samantha	3611	sam
-anlamış	3610	anlam
-yapmıştı	3610	yapım
+anlamış	3610	anlamak
+yapmıştı	3610	yapmak
 hastanın	3610	hasta
 askerleri	3609	asker
 bugünün	3608	bugün
@@ -5505,7 +5504,7 @@ durumuna	3422	durum
 hataydı	3421	hatay
 öneririm	3420	öneri
 dosyaları	3420	dosyalamak
-kırılmış	3419	kırılım
+kırılmış	3419	kırılmak
 dedikodu	3417	=
 öğrenirse	3416	öğrenmek
 istediniz	3415	istetmek
@@ -5543,7 +5542,7 @@ seçimi	3395	seçim
 alıyorlar	3392	almak
 lüks	3392	=
 büyülü	3390	=
-istemişti	3389	istem
+istemişti	3389	istemek
 kırıldı	3389	kırılmak
 sormam	3388	sorma
 kazanıyor	3388	kazan
@@ -5555,7 +5554,7 @@ tıraş	3382	=
 söylerken	3380	söylemek
 yapmadık	3380	yapma
 geldiğince	3380	gelmek
-karışmış	3380	karışım
+karışmış	3380	karış
 kapatmak	3379	=
 favori	3379	=
 ucube	3379	=
@@ -5642,7 +5641,7 @@ gitmeyecek	3326	gitme
 sevgililer	3326	sevgili
 haricinde	3325	harici
 köşede	3325	köşe
-doğmuş	3325	doğum
+doğmuş	3325	doğmak
 fikirde	3324	fikir
 birbirini	3323	birbiri
 gitmeme	3322	gitme
@@ -5738,7 +5737,7 @@ toplamak	3260	=
 bekleyebilir	3260	beklemek
 uyarıyorum	3260	uyarı
 kocamı	3260	koca
-kullanmış	3259	kullanım
+kullanmış	3259	kullanmak
 üniversitede	3259	üniversite
 geçtik	3259	geçit
 yeme	3259	=
@@ -5784,7 +5783,7 @@ dairesi	3235	daire
 tanrılar	3234	tanrı
 tavan	3234	=
 içim	3234	=
-yaşamış	3233	yaşam
+yaşamış	3233	yaşa
 hazırlık	3232	=
 ofisime	3231	ofis
 davranma	3230	=
@@ -5897,7 +5896,7 @@ gözünde	3162	=
 kurtaracak	3161	kurtarmak
 portakal	3161	=
 tekerlekli	3161	=
-yapmışsın	3160	yapım
+yapmışsın	3160	yapmak
 dibine	3160	dip
 yetersiz	3159	=
 evsiz	3159	=
@@ -5945,7 +5944,7 @@ macera	3129	=
 avcısı	3128	avcı
 yapacağımız	3128	yapmak
 anlaşmaya	3127	anlaşma
-öğrenmiş	3127	öğrenim
+öğrenmiş	3127	öğrenmek
 söylemeni	3126	söyleme
 öğretmeni	3126	öğretmen
 anneniz	3124	anne
@@ -5968,7 +5967,7 @@ vermeni	3112	verme
 miranda	3112	mira
 nevi	3110	nev
 aylar	3110	ayla
-bitmiştir	3109	bitim
+bitmiştir	3109	bit
 kitaplar	3109	kitap
 gücüne	3109	gücün
 yeraltı	3109	=
@@ -6102,7 +6101,7 @@ isteyecek	3037	istemek
 gelirler	3037	gelir
 arabasına	3036	araba
 çamur	3036	=
-göndermiş	3035	gönderim
+göndermiş	3035	gönder
 damla	3034	=
 başladığı	3033	başlatmak
 gelenler	3033	gelen
@@ -6128,7 +6127,7 @@ dilim	3019	=
 vererek	3018	vere
 alamadım	3018	ala
 şarabı	3018	şarap
-almışsın	3017	alım
+almışsın	3017	almak
 sebeple	3017	sebep
 dönüşü	3017	dönüş
 yapay	3017	=
@@ -6294,7 +6293,7 @@ onurlu	2921	=
 davranmak	2921	=
 listede	2920	liste
 sahtekar	2920	=
-düşünmüş	2919	düşünüm
+düşünmüş	2919	düşün
 sıkışmış	2918	sıkışmak
 kayıtlarına	2918	kayıtlamak
 sürebilir	2918	sürebilmek
@@ -6316,7 +6315,7 @@ diri	2912	=
 verebilirsin	2911	verebilmek
 alırken	2911	almak
 mantıksız	2910	=
-çalmış	2908	çalım
+çalmış	2908	çal
 anlamadın	2908	anlama
 artıyor	2907	artı
 dee	2906	demek
@@ -6339,7 +6338,7 @@ yolculuğu	2896	yolculuk
 meraklı	2896	=
 anahtarlar	2895	anahtar
 köpekleri	2895	köpeklemek
-çıkmıştı	2894	çıkım
+çıkmıştı	2894	çıkmak
 anlattın	2894	anlatmak
 arkadaşıma	2892	arkadaş
 süresi	2892	süre
@@ -6427,7 +6426,7 @@ bebeğe	2845	bebek
 yalnızım	2845	yalnız
 tutma	2845	=
 binin	2844	bini
-giymiş	2843	giyim
+giymiş	2843	giymek
 mini	2843	=
 saklıyor	2843	saklamak
 görülüyor	2842	görülmek
@@ -6435,7 +6434,7 @@ adamdır	2842	adam
 babamdan	2840	baba
 atacak	2839	ata
 düşüneyim	2839	düşün
-anlamıştım	2839	anlam
+anlamıştım	2839	anlamak
 ekonomik	2836	=
 yiyeceğiz	2835	yiyecek
 koruyun	2835	koru
@@ -6956,7 +6955,7 @@ vurun	2577	vurunmak
 doğan	2576	=
 yerimi	2576	yer
 seçkin	2575	=
-yapmışlar	2575	yapım
+yapmışlar	2575	yapmak
 terapi	2575	=
 banyoya	2575	banyo
 çiçeği	2575	çiçek
@@ -6966,13 +6965,13 @@ evlerine	2574	ev
 oynayacak	2574	oynamak
 çıkışı	2573	çıkış
 konuşmanın	2573	konuşma
-değiştirmiş	2572	değiştirim
+değiştirmiş	2572	değiştirmek
 ölürüm	2571	ölü
 soyunma	2571	=
 çıkmayacak	2571	çıkma
 çekildi	2571	çekilmek
 parçasını	2571	parça
-açmış	2571	açım
+açmış	2571	açmak
 büyüdü	2570	büyütmek
 gerçekleşti	2570	gerçekleşmek
 yüzündeki	2570	yüz
@@ -6990,7 +6989,7 @@ kapatıyorum	2567	kapatmak
 oranı	2567	oran
 yaşanan	2566	yaşanmak
 yerken	2565	yer
-kazanmış	2564	kazanım
+kazanmış	2564	kazan
 şüphem	2564	şüphe
 yaşayamam	2564	yaşa
 açmaya	2563	açma
@@ -7006,11 +7005,11 @@ sanırdım	2560	sanı
 yaşından	2560	yaşında
 konuşuyordum	2560	konuşu
 korkusu	2559	korku
-almışlar	2558	alım
+almışlar	2558	almak
 yedik	2557	yedi
-gelmişken	2557	gelim
+gelmişken	2557	gelmek
 sabahları	2556	=
-sıradışı	2556	sırat
+sıradışı	2556	sıra
 arap	2556	=
 vururum	2556	vuru
 döneceğini	2556	döneç
@@ -7050,7 +7049,7 @@ bırakabilir	2544	bırakabilmek
 polislere	2544	polis
 etmelisiniz	2543	etme
 diken	2543	=
-değişmiş	2543	değişim
+değişmiş	2543	değiş
 hoşlanmıyor	2543	hoşlanmak
 sahilde	2543	sahil
 tanrısı	2543	tanrı
@@ -7074,7 +7073,7 @@ tutarım	2536	tutar
 soracaktım	2534	sormak
 kalbinde	2533	kalbi
 bazılarını	2533	bazı
-çıkarmış	2532	çıkarım
+çıkarmış	2532	çıkar
 dönerken	2532	döner
 bakarken	2532	bakmak
 birlikteyiz	2530	birlikte
@@ -7125,7 +7124,7 @@ inanma	2509	=
 kasabayı	2509	kasaba
 dersleri	2509	ders
 koyma	2508	=
-istemiştin	2508	istem
+istemiştin	2508	istemek
 başlangıcı	2508	başlangıç
 bulacağını	2508	bula
 konuk	2507	=
@@ -7253,14 +7252,14 @@ hoşlandım	2462	hoşlanmak
 biliyordur	2462	bilemek
 deyişle	2462	deyiş
 sıkışıp	2461	sıkışmak
-gelmişsin	2461	gelim
+gelmişsin	2461	gelmek
 yapılacağını	2460	yapılmak
 aldığımı	2460	alt
 değildik	2460	değil
 saçımı	2460	saçı
 yalanlar	2459	yalanlamak
 parmağı	2458	parmak
-durmuş	2457	durum
+durmuş	2457	durmak
 elbiseyi	2456	elbise
 gönderiyor	2456	gönderi
 alacaksınız	2456	alacak
@@ -7359,7 +7358,7 @@ sonrasını	2416	sonra
 kaçtın	2415	kaç
 elimize	2415	elim
 yapmamızı	2415	yapma
-bıraktılar	2413	bırakıt
+bıraktılar	2413	bırakmak
 buluşmaya	2413	buluşma
 ödüyor	2413	ödemek
 atom	2413	=
@@ -7378,7 +7377,7 @@ söylesin	2409	söylemek
 başlangıçta	2408	=
 kase	2407	=
 söyleyelim	2406	söylemek
-tutmuş	2406	tutum
+tutmuş	2406	tut
 perde	2406	=
 ruhsal	2406	=
 inanıyorsun	2405	inan
@@ -7693,7 +7692,7 @@ kağıtları	2281	kağıtlamak
 kıl	2280	=
 hoşlanmadım	2280	hoşlanma
 duymuyor	2280	duyum
-kalmıştım	2280	kalım
+kalmıştım	2280	kal
 duvarın	2280	duvar
 politika	2280	=
 bulduğun	2280	bul
@@ -7788,7 +7787,7 @@ aksini	2244	aksi
 defolup	2243	defolu
 ayrılıyorum	2243	ayrılı
 şeymiş	2243	şey
-istemişimdir	2243	istem
+istemişimdir	2243	istemek
 istek	2243	=
 iris	2242	=
 gürültülü	2242	=
@@ -7818,7 +7817,7 @@ geliriz	2236	gelir
 bildiklerini	2236	bildik
 kansas	2236	kan
 davrandın	2236	davranmak
-yapmıştık	2236	yapım
+yapmıştık	2236	yapmak
 kişileri	2235	kişi
 sunmak	2235	=
 yapıyorduk	2235	yapı
@@ -7925,7 +7924,7 @@ kabalık	2201	=
 battaniye	2201	=
 bakışı	2200	bakış
 yaklaşan	2199	yaklaşmak
-kalmıştık	2199	kalım
+kalmıştık	2199	kal
 numaramı	2199	numara
 göbek	2198	=
 sattı	2198	satmak
@@ -8107,7 +8106,7 @@ açıklayayım	2140	açıklamak
 pahalıya	2140	pahalı
 sürmeyecek	2139	sürme
 kopyası	2139	kopya
-yapmıştır	2139	yapım
+yapmıştır	2139	yapmak
 üzereydi	2138	üzere
 disiplin	2138	=
 yaralar	2138	yaralamak
@@ -8391,7 +8390,7 @@ kestim	2056	kesit
 yaparsanız	2055	yapmak
 plak	2055	=
 kuzu	2055	=
-açılmış	2054	açılım
+açılmış	2054	açılmak
 değişmedi	2054	değişme
 partisinde	2054	parti
 yazdığını	2054	yaz
@@ -8467,7 +8466,7 @@ bastı	2038	=
 sorarım	2038	sormak
 ilet	2038	iletmek
 zorladı	2038	zorla
-pişmiş	2038	pişim
+pişmiş	2038	pişmek
 bulayım	2038	bula
 verdikleri	2038	verdi
 adamlarından	2038	adam
@@ -8476,12 +8475,12 @@ karısıyla	2037	kar
 süpermen	2037	süper
 hastam	2037	hasta
 etmekte	2037	etmek
-demiştiniz	2037	dem
+demiştiniz	2037	demek
 vermekten	2037	vermek
 trende	2036	trend
 tarihin	2036	tarihi
 ikisine	2036	iki
-birleşmiş	2035	birleşim
+birleşmiş	2035	birleşmek
 cihaz	2035	=
 gözlerime	2035	gözlemek
 yetkililer	2035	yetkili
@@ -8499,7 +8498,7 @@ etkiliyor	2031	etkilemek
 çekelim	2031	çekel
 oral	2031	=
 kalamaz	2031	kala
-takmış	2031	takım
+takmış	2031	tak
 kararları	2030	kararlamak
 hazırlamak	2029	=
 edemezsiniz	2029	edememek
@@ -8750,7 +8749,7 @@ verene	1966	vere
 çalıştılar	1966	çalış
 yarıya	1966	yar
 adaleti	1966	adalet
-atılmış	1965	atılım
+atılmış	1965	atıl
 çekmeyi	1965	çekme
 neredesiniz	1965	nerede
 bilemeyiz	1965	bileme
@@ -8870,7 +8869,7 @@ zorundaydı	1930	zorun
 üzerini	1930	üzeri
 yazma	1929	=
 gelerek	1929	gele
-çarpmış	1929	çarpım
+çarpmış	1929	çarpmak
 listeye	1929	liste
 isteyeceğini	1929	istemek
 barın	1929	barınmak
@@ -8901,7 +8900,7 @@ paranoyak	1922	=
 uyandığında	1922	uyanmak
 suçsuz	1922	=
 karanlığın	1922	karanlık
-yatmış	1921	yatım
+yatmış	1921	yat
 görmedik	1921	görme
 ödüyorum	1921	ödemek
 bağımlısı	1920	bağım
@@ -9068,7 +9067,7 @@ kibarca	1880	=
 kupa	1880	=
 arkamızda	1879	arka
 planlarını	1878	planlamak
-çıkmıştım	1878	çıkım
+çıkmıştım	1878	çıkmak
 içeriyor	1878	içeri
 karaciğer	1878	=
 inanan	1877	inan
@@ -9323,7 +9322,7 @@ izci	1818	=
 bırakmamı	1817	bırakma
 evrakları	1817	evrak
 geçirdiği	1817	geçirtmek
-sevmiştim	1817	sevim
+sevmiştim	1817	sevmek
 önlem	1816	=
 uygulama	1816	=
 önemliydi	1815	önemli
@@ -9406,7 +9405,6 @@ sesinizi	1798	ses
 serseriler	1798	serseri
 kahvaltıda	1797	kahvaltı
 içlerinde	1797	içmek
-neill	1796	ne
 heykel	1796	=
 gösterme	1796	=
 timsah	1794	=
@@ -9566,7 +9564,7 @@ morfin	1757	=
 katliam	1757	=
 başlarım	1757	başlamak
 haftadan	1756	hafta
-bitmişti	1756	bitim
+bitmişti	1756	bit
 suçla	1756	suçlamak
 konunun	1756	konu
 artar	1756	art
@@ -9847,7 +9845,7 @@ yönünü	1698	yön
 eksi	1698	=
 kanla	1698	kanlamak
 oturalım	1697	oturmak
-almıştır	1697	alım
+almıştır	1697	almak
 bırakmaz	1697	bırakma
 sovyetler	1697	sovyet
 kit	1697	=
@@ -9900,7 +9898,7 @@ kartım	1687	kart
 şeytanı	1687	şeytan
 cevabın	1687	cevap
 getirmemi	1685	getirme
-demişken	1685	dem
+demişken	1685	demek
 ayarlandı	1685	ayarlanmak
 onaylandı	1685	onaylanmak
 sesim	1685	ses
@@ -9925,7 +9923,7 @@ kılıcını	1680	kılıç
 bit	1680	=
 bulabilecek	1680	bulabilmek
 reddediyor	1680	reddetmek
-gelmişler	1679	gelim
+gelmişler	1679	gelmek
 duvarları	1679	duvar
 şeyiniz	1679	şey
 yaratıyor	1678	yaratı
@@ -9992,10 +9990,10 @@ edemeyeceğim	1665	edememek
 amacımız	1665	amaç
 odasındaki	1665	oda
 rastladım	1664	rastlatmak
-uyarmıştım	1664	uyarım
+uyarmıştım	1664	uyar
 elinin	1664	elmek
 geçince	1664	geçinmek
-açılmışken	1664	açılım
+açılmışken	1664	açılmak
 öğrenmen	1664	öğrenme
 çocukça	1663	=
 yazacak	1663	yaz
@@ -10049,7 +10047,7 @@ ekrana	1649	ekran
 harikayım	1649	harika
 buradaydım	1649	burada
 satışı	1648	satış
-götürmüş	1648	götürüm
+götürmüş	1648	götürmek
 ağırlığı	1648	ağırlık
 çalışmanın	1648	çalışma
 boşanmak	1648	=
@@ -10138,7 +10136,7 @@ bileceksin	1634	bile
 evlenmiş	1634	evlenmek
 dönmeni	1634	dönme
 çeviriyor	1634	çeviri
-bağlanmış	1634	bağlanım
+bağlanmış	1634	bağlanmak
 anlaşmıştık	1633	anlaşmak
 hislerim	1633	his
 tapınak	1633	=
@@ -10193,8 +10191,8 @@ insandı	1623	insan
 kızıyla	1623	kız
 yapsan	1623	yapmak
 gerektiriyor	1623	gerektirmek
-oluşmuş	1623	oluşum
-dağılmış	1623	dağılım
+oluşmuş	1623	oluş
+dağılmış	1623	dağılmak
 topluluk	1623	=
 içerisi	1623	içeri
 liderleri	1622	lider
@@ -10238,7 +10236,7 @@ yiyeceksin	1616	yiyecek
 bulamadın	1616	bulama
 gitmekten	1615	gitmek
 derneği	1615	dernek
-kesmiş	1615	kesim
+kesmiş	1615	kes
 tercüme	1615	=
 ararsın	1615	ara
 kuantum	1614	=
@@ -10465,7 +10463,7 @@ bırakmanı	1574	bırakma
 yaşaması	1574	yaşama
 fren	1574	=
 açıkladı	1574	açıklatmak
-vermişler	1574	verim
+vermişler	1574	vermek
 olmasam	1573	olma
 gölgeler	1573	gölgelemek
 sayısını	1573	sayı
@@ -10630,7 +10628,7 @@ sürgün	1544	=
 narkotik	1544	=
 durmaya	1544	durma
 yaşamanın	1544	yaşama
-kurmuş	1544	kurum
+kurmuş	1544	kur
 dostça	1543	=
 ölürsem	1543	ölü
 tapınağı	1542	tapınak
@@ -10702,7 +10700,7 @@ ameliyattan	1533	ameliyat
 insanlarız	1532	insan
 söylerse	1532	söylemek
 randevuya	1532	randevu
-bırakmıştım	1532	bırakım
+bırakmıştım	1532	bırakmak
 öğrenmelisin	1532	öğrenme
 alıyordum	1532	almak
 ihtimaline	1532	ihtimali
@@ -10758,7 +10756,7 @@ agresif	1525	=
 reşit	1525	=
 öğreniyorum	1525	öğrenmek
 planlıyorum	1525	planlamak
-yapmışım	1525	yapım
+yapmışım	1525	yapmak
 şanslısınız	1524	şanslı
 sonraya	1524	sonra
 polisten	1524	polis
@@ -10782,7 +10780,7 @@ kalmalısın	1520	kalmalı
 hedefin	1519	hedef
 öğrencilerin	1519	öğrenci
 suratlı	1519	=
-göstermiş	1519	gösterim
+göstermiş	1519	göstermek
 uyuyacağım	1519	uyumak
 izleyeceğim	1519	izlemek
 gidi	1519	=
@@ -11450,7 +11448,7 @@ kariyerim	1406	kariyer
 boğulmuş	1406	boğulmak
 venüs	1405	=
 kartımı	1405	kart
-anlatmış	1405	anlatım
+anlatmış	1405	anlatmak
 başlatmak	1405	=
 başlamalıyız	1405	başlama
 babaları	1405	babalar
@@ -11539,7 +11537,7 @@ oturdum	1393	oturtmak
 paralel	1393	=
 yiyebilir	1392	yiyebilmek
 öğrenmesi	1392	öğrenme
-geçtiler	1392	geçit
+geçtiler	1392	geç
 açılın	1392	açılmak
 bilirdi	1391	bilir
 çekinme	1391	=
@@ -11933,7 +11931,7 @@ inancın	1335	inancı
 hiçbiriniz	1334	hiçbiri
 gençlerin	1334	genç
 fikrimiz	1334	fikri
-çalışmıştım	1334	çalışım
+çalışmıştım	1334	çalış
 dayız	1334	damak
 sokaktan	1334	sokak
 ine	1334	inmek
@@ -12084,11 +12082,11 @@ kardeşleri	1316	kardeş
 yüzüğünü	1316	yüzük
 kremi	1316	krem
 tik	1316	=
-başarmış	1316	başarım
+başarmış	1316	başarmak
 liseli	1316	=
 zenciler	1315	zenci
 açıklarım	1315	açıklamak
-kurtarmış	1315	kurtarım
+kurtarmış	1315	kurtarmak
 tatsız	1315	=
 ekibe	1314	ekip
 kaçırıyorsun	1314	kaçırmak
@@ -12326,7 +12324,7 @@ sordunuz	1284	sormak
 tedbirli	1284	=
 peşindeyim	1283	peşin
 amcamın	1283	amca
-susamış	1282	susam
+susamış	1282	susamak
 ahşap	1282	=
 olmandan	1282	olma
 kazandığı	1282	kazan
@@ -12423,7 +12421,7 @@ tanımadığım	1270	tanıma
 kalmama	1270	kalma
 yaya	1270	=
 öldürmez	1270	öldürme
-dönmüşsün	1270	dönüm
+dönmüşsün	1270	dönmek
 aramalıyım	1270	arama
 terkedilmiş	1270	terk
 kremalı	1270	=
@@ -12456,14 +12454,14 @@ istemezdi	1265	isteme
 mallar	1265	malul
 koymayı	1265	koyma
 sokup	1265	soku
-kırmış	1265	kırım
+kırmış	1265	kır
 bileceğiz	1265	bile
 yürüdüğünü	1264	yürütmek
 cinsiyet	1264	=
 daireye	1264	daire
 isminde	1264	isim
 boynunda	1264	boyun
-bırakmıştı	1264	bırakım
+bırakmıştı	1264	bırakmak
 iner	1263	inmek
 kitabımı	1263	kitap
 huzura	1263	huzur
@@ -12482,7 +12480,7 @@ zarf	1262	=
 tarzda	1262	tar
 etse	1262	etmek
 ölümlü	1262	=
-yayılmış	1262	yayılım
+yayılmış	1262	yayılmak
 revire	1261	revir
 olamazlar	1261	olamaz
 şirketine	1261	şirket
@@ -12516,7 +12514,7 @@ katılabilir	1259	katılabilmek
 uzaklarda	1259	uzak
 emek	1259	=
 ekibine	1259	ekip
-içmiş	1258	içim
+içmiş	1258	içmek
 boyut	1258	=
 boynuzlu	1258	=
 bağırıyorsun	1258	bağır
@@ -12548,7 +12546,7 @@ yaklaşım	1255	=
 memnuniyet	1255	=
 tutuyoruz	1254	tutamak
 etkin	1254	=
-vermişsin	1254	verim
+vermişsin	1254	vermek
 yaşını	1254	yaş
 hissetti	1254	hisset
 tanıdığımı	1254	tanıdık
@@ -12606,7 +12604,7 @@ yakına	1249	yakın
 bağlantısını	1249	bağlantı
 motive	1248	=
 sarılmak	1248	=
-ulaşmış	1248	ulaşım
+ulaşmış	1248	ulaş
 mağlup	1248	=
 kıskanıyor	1248	kıskanmak
 telsizi	1248	telsiz
@@ -12902,7 +12900,7 @@ polissin	1210	polis
 hidrojen	1209	=
 cinayetini	1209	cinayet
 baharatlı	1209	=
-çökmüş	1209	çöküm
+çökmüş	1209	çökmek
 gününüz	1209	günü
 sizle	1209	siz
 ayrılalım	1209	ayrılmak
@@ -12942,9 +12940,8 @@ devamı	1204	devam
 güvence	1204	=
 yeriniz	1203	yerinmek
 yürüyüşü	1203	yürüyüş
-dönmüştü	1203	dönüm
+dönmüştü	1203	dönmek
 duvarların	1203	duvar
-pırıl	1203	pır
 personeli	1203	personel
 kahramanım	1203	kahraman
 bacaklı	1202	=
@@ -12989,7 +12986,7 @@ bedenim	1198	bedeni
 inancı	1197	=
 kazandırır	1197	kazandırmak
 partileri	1197	parti
-girmişti	1197	girim
+girmişti	1197	girmek
 fon	1197	=
 mahvolmuş	1197	mahvolmak
 buluşacak	1196	buluş
@@ -13153,7 +13150,7 @@ izleyecek	1181	izlemek
 yapsınlar	1180	yapmak
 adaları	1180	adalar
 sarhoştum	1180	sarhoş
-yazmıştım	1180	yazım
+yazmıştım	1180	yaz
 saman	1180	=
 kaçırdınız	1180	kaçırtmak
 göndereceğiz	1180	gönder
@@ -13221,14 +13218,14 @@ aşktan	1173	aşmak
 katlı	1173	=
 bahseder	1173	bahsetmek
 besbelli	1173	=
-vermiştir	1173	verim
+vermiştir	1173	vermek
 çıkmalısın	1173	çıkmalı
 tohum	1172	=
 yönlü	1172	=
 düşünmesi	1172	düşünme
 dinleniyor	1172	dinlenmek
 savaştı	1172	savaş
-vermiştik	1172	verim
+vermiştik	1172	vermek
 aklımın	1172	akıl
 filmden	1172	film
 alıştım	1172	alış
@@ -13241,7 +13238,7 @@ rastlantı	1171	=
 cenazeye	1171	cenaze
 gitmemizi	1171	gitme
 göremiyorsun	1171	göre
-kalmıştır	1171	kalım
+kalmıştır	1171	kal
 yolluyorum	1171	yollamak
 halüsinasyon	1171	=
 fişi	1171	fiş
@@ -13275,7 +13272,7 @@ nankör	1168	=
 zamanlarında	1167	zamanla
 yapmadığım	1167	yapma
 döndür	1167	döndürmek
-yazmıştı	1167	yazım
+yazmıştı	1167	yaz
 çenemi	1167	çene
 dayanamaz	1167	dayanmak
 basmak	1167	=
@@ -13298,7 +13295,7 @@ yerlerinde	1164	yer
 çalışmaz	1164	çalışma
 olmanıza	1164	olma
 ayaklar	1164	ayaklamak
-seçmiş	1164	seçim
+seçmiş	1164	seçmek
 değilsindir	1164	değil
 sarhoştu	1164	sarhoş
 süpürge	1164	=
@@ -13325,11 +13322,11 @@ kurtaracağız	1162	kurtarmak
 oynat	1162	oynatmak
 diyorlardı	1162	demek
 gökkuşağı	1162	=
-almışım	1162	alım
+almışım	1162	almak
 mesajınız	1162	mesaj
 delikten	1162	delik
 yıkmak	1162	=
-gelmiştik	1161	gelim
+gelmiştik	1161	gelmek
 yangında	1161	yangın
 akademik	1161	=
 atm	1161	atmak
@@ -13344,7 +13341,7 @@ engeller	1160	engellemek
 gerçekle	1160	gerçeklemek
 buluşmayı	1160	buluşma
 satıp	1159	satı
-söylemişsin	1159	söylem
+söylemişsin	1159	söylemek
 dolarım	1159	dolar
 koreli	1159	=
 teşhisi	1159	teşhis
@@ -13360,7 +13357,7 @@ duyguyu	1158	duygu
 kaderim	1157	kader
 terapiye	1157	terapi
 eşittir	1157	eşit
-getirmişti	1157	getirim
+getirmişti	1157	getirmek
 türünün	1157	tür
 sanıyorsan	1156	sanı
 pişmanım	1156	pişman
@@ -13387,7 +13384,7 @@ başınızı	1153	baş
 isteğini	1153	istek
 yulaf	1153	=
 hisler	1153	his
-söylemiştir	1153	söylem
+söylemiştir	1153	söylemek
 korktuğun	1153	korkut
 biriydim	1153	biri
 buraları	1153	bura
@@ -13424,7 +13421,7 @@ sürerken	1149	süre
 tutuyordu	1149	tutamak
 gözüyle	1149	göz
 operasyonun	1149	operasyon
-özlemişim	1149	özlem
+özlemişim	1149	özlemek
 tutmuyor	1148	tutum
 öğreniyor	1148	öğrenmek
 başlarsa	1148	başlamak
@@ -13449,7 +13446,7 @@ sevip	1147	sevi
 yargıcı	1147	=
 istediğimden	1147	istetmek
 takılıyorum	1147	takılı
-taşınmış	1147	taşınım
+taşınmış	1147	taşınmak
 aran	1147	aranmak
 pencereye	1147	pencere
 itin	1147	iti
@@ -13508,7 +13505,7 @@ gizemi	1141	gizem
 kılıyor	1141	kıl
 misafirler	1141	misafir
 yaptırdın	1141	yaptırtmak
-getirmiştim	1141	getirim
+getirmiştim	1141	getirmek
 kürk	1140	=
 kazanacaksın	1140	kazan
 makineleri	1140	makine
@@ -13629,7 +13626,7 @@ döneyim	1129	dönmek
 maçını	1129	maç
 tabancası	1129	tabanca
 aşar	1129	=
-işlemiş	1129	işlem
+işlemiş	1129	işlemek
 işimde	1129	iş
 yiyorlar	1128	yemek
 uğra	1128	=
@@ -13651,7 +13648,7 @@ ikisinde	1127	iki
 sevecen	1126	=
 kameranın	1126	kamera
 anlattığım	1126	anlatmak
-yapmıştın	1126	yapım
+yapmıştın	1126	yapmak
 bulduğumuzda	1126	bul
 girişim	1126	=
 haham	1126	=
@@ -13786,7 +13783,7 @@ hiçbirine	1113	hiçbiri
 uykum	1113	uyku
 meşe	1113	=
 çocuktur	1112	çocuk
-duymuşsundur	1112	duyum
+duymuşsundur	1112	duy
 bulunuyorum	1112	bulunmak
 duyduğumuz	1112	duy
 teyzen	1112	teyze
@@ -13837,7 +13834,7 @@ merkezinin	1107	merkezi
 soldaki	1107	sol
 dostların	1107	dost
 bitmesi	1107	bitme
-katılmış	1107	katılım
+katılmış	1107	katılmak
 naziler	1106	nazil
 birak	1106	bira
 beklememiz	1106	bekleme
@@ -13878,7 +13875,7 @@ sinemada	1103	sinema
 bitmesine	1103	bitme
 başardınız	1103	başartmak
 rafa	1103	raf
-istemiştiniz	1103	istem
+istemiştiniz	1103	istemek
 çevirdin	1103	çevirtmek
 lobide	1103	lobi
 tanıyordu	1103	tanı
@@ -13906,7 +13903,7 @@ kalksın	1100	kal
 vaiz	1100	=
 sürme	1100	=
 kolej	1100	=
-kurumuş	1100	kurum
+kurumuş	1100	kuru
 babanım	1100	baba
 saçlarımı	1100	saç
 kutusunda	1100	kutu
@@ -13939,7 +13936,7 @@ elmaslar	1097	elmas
 boyutta	1097	boyut
 patlayan	1097	patlamak
 geliştirme	1097	=
-almıştık	1096	alım
+almıştık	1096	almak
 rehberi	1096	rehber
 yakınlık	1096	=
 duyduğunda	1096	duy
@@ -14103,7 +14100,7 @@ konuşursan	1078	konuşur
 görmemiz	1078	görme
 hatırlasana	1078	hatırlamak
 kliniğe	1078	klinik
-görmüşler	1078	görüm
+görmüşler	1078	görmek
 ateşini	1078	ateşin
 şahidim	1078	şahit
 bitirmiş	1078	=
@@ -14143,7 +14140,7 @@ evlisin	1074	evli
 sirke	1073	=
 rahatına	1073	rahat
 üçünü	1073	üç
-düşünmüştük	1073	düşünüm
+düşünmüştük	1073	düşün
 makinası	1073	makina
 hoşlandın	1073	hoşlanmak
 açıktır	1073	açık
@@ -14207,7 +14204,7 @@ utanma	1067	=
 uyuma	1067	=
 bakmadım	1067	bakma
 gökyüzünü	1067	gökyüzü
-görmüştü	1067	görüm
+görmüştü	1067	görmek
 kuşun	1067	kuş
 dünyalar	1067	dünya
 altıda	1067	altı
@@ -14304,7 +14301,7 @@ kontratı	1059	kontrat
 girersin	1059	girmek
 dinliyorsun	1059	dinlemek
 bavul	1059	=
-sevmiş	1059	sevim
+sevmiş	1059	sevmek
 şeklin	1059	şekli
 robotlar	1059	robot
 bunak	1059	=
@@ -14338,7 +14335,7 @@ düşündüler	1056	düşün
 bayanla	1056	bayan
 sütlü	1056	=
 birlikteydim	1056	birlikte
-çalışmıştı	1056	çalışım
+çalışmıştı	1056	çalış
 dokunuyor	1056	dokunmak
 marley	1056	=
 kısma	1056	=
@@ -14404,7 +14401,7 @@ etkinlik	1050	=
 ergenlik	1049	=
 geçemez	1049	geçe
 oldugu	1049	olmak
-çıkmıştır	1049	çıkım
+çıkmıştır	1049	çıkmak
 hayattayım	1049	hayat
 yatıştırıcı	1049	=
 epeydir	1049	epey
@@ -14484,7 +14481,7 @@ konuşmayalım	1042	konuşma
 vazgeçti	1042	vazgeçmek
 çığlıklar	1042	çığlık
 rıza	1042	=
-erimiş	1042	erim
+erimiş	1042	erimek
 alacağı	1042	alacak
 yaklaşmayın	1042	yaklaşma
 malın	1042	mal
@@ -14517,7 +14514,7 @@ nehirin	1040	nehir
 alarma	1040	=
 kaçırmışsın	1040	kaçırmak
 etsinler	1040	etmek
-sürmüş	1040	sürüm
+sürmüş	1040	sürmek
 titan	1039	=
 çaresi	1039	çare
 anka	1039	=
@@ -14759,7 +14756,7 @@ devir	1019	=
 başlaması	1019	başlama
 çıkarıldı	1019	çıkarılmak
 yalandan	1019	=
-demiştik	1019	dem
+demiştik	1019	demek
 mai	1019	=
 avlamak	1019	=
 gevezelik	1019	=
@@ -14789,7 +14786,7 @@ kaburga	1017	=
 ayini	1016	ayin
 öldüreyim	1016	öldürmek
 takıldım	1016	takılmak
-bakmıştım	1016	bakım
+bakmıştım	1016	bakmak
 feragat	1016	=
 bildiğine	1016	bildik
 ernest	1016	erin
@@ -14902,7 +14899,7 @@ binalar	1008	bina
 olduğunuzda	1007	olmak
 formları	1007	formül
 yetkilileri	1007	yetkili
-sormuştum	1007	sorum
+sormuştum	1007	sormak
 kaygan	1007	=
 mirası	1007	miras
 kanıtımız	1007	kanıt
@@ -15045,7 +15042,7 @@ dayanın	995	dayanmak
 saklayın	995	saklamak
 grupla	995	grup
 yunus	995	=
-kestiler	995	kesit
+kestiler	995	kes
 diyorsam	995	demek
 askerlik	995	=
 vejetaryen	994	=
@@ -15127,7 +15124,7 @@ küp	987	=
 rahmetli	987	=
 işlenen	987	işlenmek
 delikleri	987	delik
-yaratmış	987	yaratım
+yaratmış	987	yaratmak
 girmenin	987	girme
 biletini	987	bilet
 maymunu	987	maymun
@@ -15137,10 +15134,10 @@ dönsem	986	dönmek
 cumhuriyetçi	986	=
 rakibi	986	rakip
 edemedi	986	edememek
-bakmış	986	bakım
+bakmış	986	bakmak
 dakikam	986	dakika
 kazanırsam	986	kazan
-getirmişsin	986	getirim
+getirmişsin	986	getirmek
 krallığın	986	krallık
 bilmelisiniz	986	bilme
 çiş	986	=
@@ -15446,7 +15443,7 @@ doğmamış	962	doğma
 koymuşlar	962	koy
 kafes	962	=
 romalılar	962	romalı
-almıştın	962	alım
+almıştın	962	almak
 düğününde	962	düğün
 yargıcın	962	yargıcı
 örgüt	962	=
@@ -15655,7 +15652,7 @@ izliyordu	947	izlemek
 amiri	947	amir
 bireysel	947	=
 gitsene	947	gitmek
-davranmış	947	davranım
+davranmış	947	davranmak
 korkum	947	korku
 girmeyeceğim	947	girme
 milyonu	946	milyon
@@ -15760,7 +15757,7 @@ kaldırmaya	940	kaldırma
 kaldırıyorum	940	kaldırmak
 delip	940	deli
 payımı	940	pay
-istemiştir	940	istem
+istemiştir	940	istemek
 pislikleri	940	pislik
 marks	940	mamak
 olmalarına	940	olma
@@ -15815,7 +15812,7 @@ yersiz	936	=
 anlamayın	936	anlama
 kiraladım	936	kiralatmak
 teslimatı	936	teslimat
-bırakmışlar	935	bırakım
+bırakmışlar	935	bırakmak
 bilebilirdi	935	bilebilmek
 sınıftaki	935	sınıf
 düşmeye	935	düşme
@@ -15889,7 +15886,7 @@ böylesini	930	böylesi
 yanını	930	yan
 katıldın	930	katıltmak
 ritmi	930	ritim
-sormuştun	930	sorum
+sormuştun	930	sormak
 kulaklarım	930	kulak
 karnına	930	karın
 yazıları	930	yazıla
@@ -15938,7 +15935,7 @@ mekanın	927	mekan
 iblisler	927	iblis
 soyu	926	soy
 tanıyamadım	926	tanı
-satmış	926	satım
+satmış	926	satmak
 söze	926	söz
 sürüyorsun	926	sürü
 tanınan	926	tanınmak
@@ -15975,7 +15972,7 @@ konferansı	924	konferans
 tarihteki	924	tarih
 milyondan	924	milyon
 mühür	924	=
-izlemiş	924	izlem
+izlemiş	924	izlemek
 kimleri	924	kim
 bittin	924	bit
 elbisem	923	elbise
@@ -16076,7 +16073,7 @@ fırçası	916	fırça
 kayıtlarında	915	kayıtlamak
 yabancılarla	915	yabancılamak
 birinizin	915	biri
-düşürmüş	915	düşürüm
+düşürmüş	915	düşürmek
 hanımın	915	hanım
 elmasları	915	elmas
 şerefli	915	=
@@ -16218,14 +16215,14 @@ köpekle	905	köpeklemek
 yazarsın	905	yazar
 ödendi	905	ödenmek
 yolladın	905	yollatmak
-yakmış	905	yakım
+yakmış	905	yak
 açıklamam	905	açıklama
 daldı	905	dal
 baktınız	905	bakmak
 yapılmalı	904	yapılma
 değiştin	904	değiş
 restoranın	904	restoran
-görmüştür	904	görüm
+görmüştür	904	görmek
 tipin	904	tipi
 bebeğinin	904	bebek
 rakun	904	=
@@ -16314,7 +16311,7 @@ bağladım	898	bağlatmak
 sek	898	=
 sanan	897	sana
 taşıdı	897	taşıt
-bırakmışsın	897	bırakım
+bırakmışsın	897	bırakmak
 millete	897	millet
 aldattı	897	aldatmak
 kapısının	897	kap
@@ -16363,7 +16360,7 @@ sermaye	895	=
 kadife	895	=
 perez	895	per
 eskort	895	=
-basmış	895	basım
+basmış	895	bas
 adları	895	adıl
 beklemen	895	bekleme
 şeylerini	895	şey
@@ -16372,7 +16369,7 @@ kızacak	895	kız
 önemsiyor	895	önemsemek
 dönebiliriz	894	dönebilmek
 yüzyıllardır	894	yüzyıl
-doğmuşum	894	doğum
+doğmuşum	894	doğmak
 bıraksana	894	bırakmak
 döngü	894	=
 kapanır	894	kapan
@@ -16832,7 +16829,7 @@ eğitime	863	eğitim
 kasetleri	862	kaset
 düşmanca	862	=
 saygıyla	862	saygı
-sormuş	862	sorum
+sormuş	862	sormak
 doğumu	862	doğum
 eylemi	862	eylem
 mezarına	862	mezar
@@ -16899,7 +16896,7 @@ hacker	858	=
 zen	858	=
 döndüğün	858	dönmek
 bıraktıktan	858	bırakıt
-bakmışsın	858	bakım
+bakmışsın	858	bakmak
 kokteyli	858	kokteyl
 kapıdaki	858	kapıda
 domuzun	858	domuz
@@ -16912,7 +16909,7 @@ gönderebilir	857	gönder
 geçe	857	=
 bakıcılığı	857	bakıcılık
 tutulur	857	tutulu
-sokmuş	857	sokum
+sokmuş	857	sokmak
 tutarız	857	tutar
 bacakların	857	bacak
 yabancının	856	yabancı
@@ -16980,8 +16977,8 @@ notlarını	852	notlamak
 evimizin	852	ev
 namuslu	852	=
 doğurmak	852	=
-kurdular	851	kurt
-sevmişimdir	851	sevim
+kurdular	851	kur
+sevmişimdir	851	sevmek
 çöküyor	851	çökmek
 edebileceğin	851	edebilmek
 başsavcı	851	=
@@ -17144,7 +17141,7 @@ kaçamaz	842	kaça
 dünyevi	842	=
 domuzcuk	842	domuz
 dörde	842	dört
-yaptırmış	842	yaptırım
+yaptırmış	842	yaptırmak
 yakışmıyor	842	yakış
 düşürüyor	841	düşürmek
 aramaları	841	arama
@@ -17226,7 +17223,7 @@ yapmadığın	836	yapma
 üzerlerinde	836	üzmek
 parmağın	836	parmak
 karıştırmış	836	karıştırmak
-oymuş	836	oyum
+oymuş	836	oymak
 moran	836	mor
 kafi	836	=
 liberal	835	=
@@ -17262,7 +17259,7 @@ böylesin	833	böylesi
 güneyinde	833	güney
 sonrasına	833	sonra
 kutsa	833	kutsamak
-yapmışsınız	833	yapım
+yapmışsınız	833	yapmak
 türler	833	tür
 kabadayı	833	=
 oğlumuzu	832	oğul
@@ -17532,7 +17529,7 @@ terim	816	=
 güneşte	816	güneş
 problemler	816	problem
 yıllardan	816	yıllamak
-gelmiştin	816	gelim
+gelmiştin	816	gelmek
 güvenmen	816	güvenme
 patrona	816	=
 açmadan	816	açma
@@ -17589,7 +17586,7 @@ sese	812	ses
 tohumu	812	tohum
 geçitten	812	geçit
 tabancayı	812	tabanca
-dönüşmüş	811	dönüşüm
+dönüşmüş	811	dönüş
 temsilci	811	=
 ispatlamak	811	=
 kocanla	811	koca
@@ -17601,7 +17598,7 @@ sodyum	811	=
 fikirli	811	=
 resimlere	811	resimlemek
 üşüdüm	811	üşütmek
-çıkmıştık	811	çıkım
+çıkmıştık	811	çıkmak
 kaldıysa	811	kal
 fiyatını	811	fiyat
 kıracak	811	=
@@ -17652,7 +17649,7 @@ olacaktık	808	olacak
 teşkilat	808	=
 müslümanlar	808	müslüman
 aradığımızı	808	aratmak
-sağlamış	808	sağlam
+sağlamış	808	sağlamak
 olduğudur	808	olmak
 kesimi	808	kesim
 davranarak	808	davranmak
@@ -17672,7 +17669,7 @@ giymem	807	giyme
 nede	807	net
 yapamadı	807	yapmak
 imparatorun	807	imparator
-kalmışsın	806	kalım
+kalmışsın	806	kal
 klima	806	=
 söylediğime	806	söyletmek
 lafları	806	laflamak
@@ -17908,7 +17905,7 @@ getiriyoruz	792	getiri
 sabotaj	792	=
 derdik	792	dert
 portekiz	792	porte
-izlemiştim	792	izlem
+izlemiştim	792	izlemek
 kalacaktır	792	kala
 kendince	792	=
 üzdü	792	üzmek
@@ -17930,7 +17927,7 @@ ilişkili	791	=
 bulmalı	791	bulma
 getirirsen	791	getiri
 atmosfere	791	atmosfer
-çıkarmışsın	791	çıkarım
+çıkarmışsın	791	çıkar
 etkinliği	791	etkinlik
 beklemiyor	791	beklemek
 aynıyız	791	aynı
@@ -18040,7 +18037,7 @@ açıyorsun	784	açı
 temizlerim	784	temizlemek
 berbatsın	784	berbat
 çekmedi	784	çekme
-ummuştum	784	umum
+ummuştum	784	ummak
 sorumluluğun	784	sorumluluk
 bilinmez	784	=
 gine	784	=
@@ -18053,7 +18050,7 @@ tuvaletin	784	tuvalet
 konuştuktan	784	konuş
 kaldıramam	784	kaldırmak
 ölüyorlar	784	ölü
-düşünmüşsün	784	düşünüm
+düşünmüşsün	784	düşün
 ihtiyarın	784	ihtiyar
 tüccar	783	=
 tombul	783	=
@@ -18094,14 +18091,14 @@ başımızın	781	baş
 sırtı	781	sırt
 dinlenmesi	781	dinlenme
 kirasını	781	kira
-açtılar	781	açıt
+açtılar	781	açmak
 baharda	781	bahar
 melodi	781	=
 yapraklar	781	yaprak
 basar	781	=
 yeryüzüne	781	yeryüzü
 emrinde	781	emir
-anlatmıştı	781	anlatım
+anlatmıştı	781	anlatmak
 kenarındaki	781	kenar
 parmaklar	781	parmaklamak
 kiracı	781	=
@@ -18176,7 +18173,7 @@ ailelerine	777	aile
 şakayı	777	şaka
 çantan	777	çanta
 çekeriz	777	çeker
-anlamışsın	777	anlam
+anlamışsın	777	anlamak
 rahibeler	777	rahibe
 mezarlığı	777	mezarlık
 mahallenin	777	mahalle
@@ -18246,7 +18243,7 @@ hissetmen	773	hissetme
 savcının	772	savcı
 yapmıyordum	772	yapım
 bitiriyor	772	bitirmek
-öğretmişti	772	öğretim
+öğretmişti	772	öğretmek
 oluşu	772	oluş
 yazması	772	yazma
 parkında	772	park
@@ -18366,7 +18363,7 @@ kazanmasına	765	kazanma
 görünmedi	765	görünme
 yılına	765	yıl
 hesaplarını	765	hesaplamak
-demişler	765	dem
+demişler	765	demek
 müfettişi	765	müfettiş
 lüzum	765	=
 öldürürsün	765	öldürmek
@@ -18528,7 +18525,7 @@ aldatmaca	756	=
 pantolonun	755	pantolon
 kaçtık	755	kaç
 söylesenize	755	söylemek
-anlatmıştım	755	anlatım
+anlatmıştım	755	anlatmak
 iten	755	itmek
 bağlıyorum	755	bağlamak
 önlük	755	=
@@ -18776,7 +18773,7 @@ gazetecilik	742	=
 intikamımı	742	intikam
 silahlardan	741	silahlamak
 birkaçı	741	=
-bozmuş	741	bozum
+bozmuş	741	boz
 marketten	741	market
 boşlukları	741	boşluk
 bulutu	741	bulut
@@ -18913,7 +18910,7 @@ dönüşünü	735	dönüş
 emredildi	735	emredilmek
 tuvaletini	735	tuvalet
 bayılmış	735	bayılmak
-öğrenmiştim	735	öğrenim
+öğrenmiştim	735	öğrenmek
 harmon	735	har
 öfkeni	735	öfke
 içerek	735	içermek
@@ -18921,7 +18918,7 @@ cennetteki	735	cennet
 erdiğinde	735	ermek
 memuruna	735	memur
 güzelsiniz	735	güzel
-düşünmüştü	735	düşünüm
+düşünmüştü	735	düşün
 alayı	735	alay
 yazılıyor	735	yazılı
 felaketti	735	felaket
@@ -18995,7 +18992,7 @@ uğrayan	731	uğra
 kedim	731	kedi
 havasında	731	havas
 gözlere	731	gözlemek
-gelmişsiniz	731	gelim
+gelmişsiniz	731	gelmek
 gazetenin	731	gazete
 buluştuk	731	buluş
 durmamı	730	durma
@@ -19062,7 +19059,7 @@ dövüşmeyi	727	dövüşme
 çalışsın	726	çalış
 eşiyle	726	eşmek
 aldığımızı	726	alt
-girmiştim	726	girim
+girmiştim	726	girmek
 fosil	726	=
 etkilediğini	726	etkilemek
 kaçmaz	726	kaçma
@@ -19289,7 +19286,7 @@ mili	715	mil
 ellerimde	715	ellemek
 kızlarının	715	kızıl
 özlem	715	=
-yazmışsın	715	yazım
+yazmışsın	715	yaz
 baraj	715	=
 tanrıçası	715	tanrıça
 özellikler	715	özellikle
@@ -19328,7 +19325,7 @@ uygulaması	713	uygulama
 perdenin	713	perde
 şekilleri	713	şekil
 göstermedi	713	gösterme
-çıkmışsın	713	çıkım
+çıkmışsın	713	çıkmak
 resepsiyon	713	=
 midilli	713	=
 düşüren	712	düşürmek
@@ -19467,14 +19464,14 @@ kıçında	705	kıç
 aradığımda	705	aratmak
 hayatıyla	705	hayat
 kavuştu	705	kavuşmak
-düştüler	705	düşüt
+düştüler	705	düş
 etmezsem	705	etme
 bölgelerde	705	bölgelemek
 edileceğini	705	edilmek
 götürmelisin	705	götürme
 gençlere	705	genç
 zorlaşıyor	705	zorlaşmak
-çekmişti	705	çekim
+çekmişti	705	çek
 yapabilirdin	705	yapabilmek
 sildim	705	silmek
 oyuncuların	705	oyuncu
@@ -19503,14 +19500,14 @@ benimse	704	benimsemek
 dahili	704	=
 parasal	704	=
 yöneldi	704	yöneltmek
-yutmuş	704	yutum
+yutmuş	704	yutmak
 gösterisini	704	gösteri
 ajanın	703	ajan
 edemeyeceğin	703	edememek
 perdeyi	703	perde
 düşüncelere	703	düşüncel
 ahmaklar	703	ahmak
-konmuş	703	konum
+konmuş	703	konmak
 çağırsın	703	çağırmak
 dostumsun	703	dost
 kalmanız	703	kalma
@@ -19604,7 +19601,7 @@ koordinatlar	698	=
 okuması	698	okuma
 geçiriyordum	698	geçirmek
 gerekmezdi	698	gerekme
-kalmışlar	698	kalım
+kalmışlar	698	kal
 maddeleri	698	maddelemek
 yersen	698	yer
 asabi	698	=
@@ -19721,9 +19718,9 @@ anlamanız	693	anlama
 elektrikler	693	elektrik
 nem	693	=
 uğratmak	693	=
-toplamış	693	toplam
+toplamış	693	topla
 hesaplar	693	hesaplamak
-aşmış	692	aşım
+aşmış	692	aşmak
 planladım	692	planlamak
 faturalar	692	faturalamak
 paradise	692	paradi
@@ -19888,7 +19885,7 @@ yaşamına	686	yaşam
 katılmam	686	katılma
 partim	686	parti
 kafatasının	686	kafatası
-birikmiş	685	birikim
+birikmiş	685	birikmek
 serumu	685	serum
 öfkesini	685	öfke
 ayırın	685	ayırmak
@@ -19917,7 +19914,7 @@ korkun	684	korku
 üyesinin	684	üye
 muamma	684	=
 çıkarmanı	684	çıkarma
-sarmış	684	sarım
+sarmış	684	sarmak
 kurbanla	684	kurban
 şakacı	684	=
 şebeke	684	=
@@ -20026,7 +20023,6 @@ sırayı	679	sıra
 korkağın	679	korkak
 bağlantılar	679	bağlantı
 dövülmüş	679	dövülmek
-neville	679	nev
 getirmelisin	679	getirme
 kurabiyeler	679	kurabiye
 cubur	679	cup
@@ -20164,10 +20160,10 @@ titriyorsun	673	titremek
 kerede	673	kere
 radyosu	673	radyo
 operasyonlar	673	operasyon
-değişmişsin	673	değişim
+değişmişsin	673	değiş
 kurudu	673	kurut
 yolcuların	673	yolculamak
-götürmüştü	673	götürüm
+götürmüştü	673	götürmek
 fansub	672	fanus
 izlenimi	672	izlenim
 kampın	672	kamp
@@ -20238,7 +20234,7 @@ gayrimenkul	670	=
 çizgisine	670	çizgi
 cebime	670	cep
 korunmaya	669	korunma
-atmıştı	669	atım
+atmıştı	669	atmak
 arızalı	669	=
 karıştır	669	karıştırmak
 yöntemle	669	yöntem
@@ -20300,7 +20296,7 @@ manzaralı	667	=
 ring	667	=
 evlenelim	667	evlenmek
 paketleri	667	paketlemek
-yaklaşmış	667	yaklaşım
+yaklaşmış	667	yaklaşmak
 yatmam	667	yatma
 çöker	667	çökermek
 aşkta	667	aşmak
@@ -20386,9 +20382,9 @@ yakalım	662	yaka
 kodese	662	kodes
 kurumsal	662	=
 kafein	662	=
-söylemiştik	662	söylem
+söylemiştik	662	söylemek
 planlıyorlar	662	planlamak
-doğmuştu	662	doğum
+doğmuştu	662	doğmak
 sıkıyorsun	662	sıkı
 uğraşacak	662	uğraş
 almamızı	662	alma
@@ -20524,9 +20520,9 @@ bekleyerek	656	beklemek
 şarjı	656	şarj
 ortaklığı	656	ortaklık
 anlaşılması	656	anlaşılma
-demişlerdi	656	dem
+demişlerdi	656	demek
 ışıklarını	656	ışıklamak
-çevirmiş	656	çevirim
+çevirmiş	656	çevirmek
 yaslanıp	656	yaslanmak
 ciğer	656	=
 küvete	656	küvet
@@ -20568,7 +20564,7 @@ görürlerse	655	görü
 bulamayacak	655	bulama
 ilgisiz	655	=
 yüreği	654	yürek
-kalmışım	654	kalım
+kalmışım	654	kal
 müşteriye	654	müşteri
 yönlendirdi	654	yönlendirmek
 kurtulmam	654	kurtulma
@@ -20576,7 +20572,7 @@ dirsek	654	=
 parçalandı	654	parçalanmak
 şeklindeki	654	şekli
 duyman	654	duyma
-öldürmüştü	654	öldürüm
+öldürmüştü	654	öldürmek
 görmediğin	654	görme
 sine	654	=
 direktör	654	=
@@ -20716,11 +20712,11 @@ incitme	649	=
 dinamik	649	=
 kahramanları	649	kahraman
 geçmişimi	648	geçmiş
-öldürmüşler	648	öldürüm
+öldürmüşler	648	öldürmek
 ingilizlerin	648	ingiliz
 iyisisin	648	iyi
 sabrım	648	sabır
-bağlamış	648	bağlam
+bağlamış	648	bağlamak
 deniyoruz	648	denemek
 katılması	648	katılma
 ödemeden	648	ödeme
@@ -20818,7 +20814,7 @@ torunun	645	torun
 yoldalar	645	yol
 numaraydı	645	numara
 hızında	645	hız
-girmişler	645	girim
+girmişler	645	girmek
 büyüdükçe	645	büyütmek
 penceresi	645	pencere
 boşlukta	645	boşluk
@@ -20890,10 +20886,10 @@ sözüme	642	söz
 kurabiyeleri	642	kurabiye
 mobil	642	=
 izliyorsunuz	642	izlemek
-getirmişler	642	getirim
+getirmişler	642	getirmek
 tercihim	642	tercih
 isteyelim	642	istemek
-söylemişler	642	söylem
+söylemişler	642	söylemek
 ünitesi	642	ünite
 bakmadı	642	bakma
 iyiden	642	iyi
@@ -20928,7 +20924,7 @@ seninkinin	640	seninki
 tarihine	640	tarihi
 duymanı	640	duyma
 aklındaki	640	akıl
-görmüştün	640	görüm
+görmüştün	640	görmek
 ultrason	640	=
 kolundan	640	kol
 tasarlandı	640	tasarlanmak
@@ -21134,7 +21130,7 @@ giremeyiz	631	girmek
 kafalar	631	kafa
 kuzeybatı	631	=
 dinlemem	631	dinleme
-kazanmıştı	631	kazanım
+kazanmıştı	631	kazan
 yaramazsın	631	yaramaz
 deneyimin	631	deneyim
 duydukları	631	duy
@@ -21162,7 +21158,7 @@ emriniz	630	emir
 sattık	630	satmak
 müşteriyi	630	müşteri
 dolaylı	630	=
-geçirmişti	630	geçirim
+geçirmişti	630	geçirmek
 ayrılmamız	630	ayrılma
 atmasını	630	atma
 göğsü	630	göğüs
@@ -21242,7 +21238,7 @@ korunan	627	korun
 rekorunu	627	rekor
 sinirlerim	627	sinirlemek
 sağlıksız	627	=
-karışmıştı	627	karışım
+karışmıştı	627	karış
 öğrenen	627	öğrenmek
 getirdiğinde	627	getirtmek
 grimes	627	gri
@@ -21343,7 +21339,7 @@ haklılar	622	hak
 zehirlenmiş	622	zehirlenmek
 üyeler	622	üye
 toplarını	622	topla
-çözmüş	622	çözüm
+çözmüş	622	çöz
 davrandığın	622	davranmak
 yenileme	622	=
 edildik	622	edilmek
@@ -21364,7 +21360,7 @@ kurtulması	622	kurtulma
 arkadaşınızı	622	arkadaş
 gelebilirler	622	gelebilmek
 şanssızlık	622	=
-gelmişim	622	gelim
+gelmişim	622	gelmek
 veriyormuş	621	veri
 yakını	621	yakın
 kabuklu	621	=
@@ -21383,7 +21379,7 @@ ezbere	621	=
 unuturum	621	unutmak
 gelmiyordu	621	gelim
 vurulduğu	621	vurulmak
-giymişti	621	giyim
+giymişti	621	giymek
 duymadık	621	duyma
 sınıfından	621	sınıf
 itirafta	621	itiraf
@@ -21446,7 +21442,7 @@ burasını	618	burası
 tuş	618	=
 tencere	618	=
 kalmanızı	618	kalma
-görmüşsündür	618	görüm
+görmüşsündür	618	görmek
 karıştıran	618	karıştırmak
 çiçeklerle	618	çiçeklemek
 uçuracak	618	uçurmak
@@ -21701,7 +21697,7 @@ serbestçe	609	=
 gözünüz	609	göz
 ulaşma	609	=
 çözmem	609	çözme
-görmüştük	609	görüm
+görmüştük	609	görmek
 masraf	609	=
 yapıştı	609	yapış
 keşfi	609	keşif
@@ -21725,7 +21721,7 @@ ihtiyatlı	608	=
 aryan	608	arya
 etmemeye	608	etme
 kalemle	608	kalem
-çizmiş	608	çizim
+çizmiş	608	çizmek
 evlerde	608	ev
 çözme	607	=
 meyvesi	607	meyve
@@ -21806,7 +21802,7 @@ dimdik	604	=
 diyordunuz	604	demek
 sensör	604	=
 ucundaki	604	uçmak
-almışsınız	604	alım
+almışsınız	604	almak
 eğri	604	=
 cami	604	=
 şiirler	604	şiir
@@ -22050,7 +22046,7 @@ idman	595	=
 kuşum	595	kuş
 emmet	595	emmek
 baktığınızda	595	bakmak
-çağırmış	595	çağırım
+çağırmış	595	çağırmak
 borcumuz	595	borç
 yıkıyor	595	yıkamak
 ayrılamam	595	ayrılmak
@@ -22371,7 +22367,7 @@ hikayede	584	hikaye
 sanmıştın	584	san
 çiziyor	584	çizi
 başımızdan	584	baş
-anlamıştı	584	anlam
+anlamıştı	584	anlamak
 hassasiyet	584	=
 arşiv	584	=
 karla	584	karlamak
@@ -22419,7 +22415,7 @@ kuruşu	582	kuruş
 manzaraya	582	manzara
 minyatür	582	=
 profilini	582	profil
-vermiştiniz	582	verim
+vermiştiniz	582	vermek
 tüylerim	582	tüy
 gibilere	582	gibi
 halihazırda	582	=
@@ -22511,12 +22507,12 @@ tabaka	579	=
 kuzeninin	579	kuzen
 parmağına	579	parmak
 planladığı	579	planlamak
-istemişsin	579	istem
+istemişsin	579	istemek
 güvenimi	579	güven
 dilimizi	579	dilim
 ederlerdi	579	eder
 ziyaretime	579	ziyaret
-sürmüştü	579	sürüm
+sürmüştü	579	sürmek
 kısacık	579	=
 suçlardan	579	suçlamak
 erteleme	579	=
@@ -22638,7 +22634,7 @@ dönmezsem	575	dönme
 sapasağlam	575	=
 yattığın	575	yat
 ruhsuz	575	=
-sevmişti	575	sevim
+sevmişti	575	sevmek
 alınmıştı	575	alın
 sorduk	575	sormak
 sarın	575	sarınmak
@@ -22648,7 +22644,7 @@ boyanmış	574	boyanmak
 kandırıyor	574	kandırmak
 müvekkil	574	=
 uyuyabilir	574	uyuyabilmek
-yazmışlar	574	yazım
+yazmışlar	574	yaz
 aranıza	574	aranmak
 stratejisi	574	strateji
 takacak	574	taka
@@ -22714,7 +22710,7 @@ gelmesinin	572	gelme
 ekibiyle	572	ekip
 saniyeden	572	saniye
 kapsülü	572	kapsül
-tanımış	572	tanım
+tanımış	572	tanı
 saygılarımı	572	saygı
 boynun	572	boyun
 yeşim	572	=
@@ -22759,14 +22755,14 @@ rızası	571	rıza
 mecburuz	571	mecbur
 hayrete	570	hayret
 suçlarını	570	suçlamak
-göstermişti	570	gösterim
+göstermişti	570	göstermek
 istedigim	570	istetmek
 değindin	570	değin
 ülkemi	570	ülke
 omurga	570	=
 yaraladı	570	yaralamak
 ayırır	570	ayırmak
-belirlenmiş	570	belirlenim
+belirlenmiş	570	belirlenmek
 izlemem	570	izleme
 bulundular	570	bulunmak
 patent	570	=
@@ -22778,7 +22774,7 @@ filmlerinde	570	film
 yeneceğim	570	yen
 takıntısı	570	takıntı
 bağışlar	570	bağışlamak
-çıkmışlar	570	çıkım
+çıkmışlar	570	çıkmak
 erkeklik	570	=
 içkisi	570	içki
 çevresini	570	çevre
@@ -22842,7 +22838,7 @@ uzaktasın	568	uzak
 sormayacak	568	sorma
 pınar	568	=
 mis	568	=
-içmiştim	568	içim
+içmiştim	568	içmek
 düşündüğünde	568	düşün
 hizmetçiler	568	hizmetçi
 uluslar	568	ulus
@@ -22920,7 +22916,7 @@ kil	565	=
 aynısınız	565	aynısı
 sete	565	set
 yapabilirdik	565	yapabilmek
-dikmiş	565	dikim
+dikmiş	565	dik
 stüdyosu	565	stüdyo
 kavramı	565	kavram
 kesilecek	565	kesilmek
@@ -22940,7 +22936,7 @@ okşandı	565	okşanmak
 türünü	565	tür
 bulundukları	565	bulunmak
 başlarsan	565	başlamak
-takmıştı	565	takım
+takmıştı	565	tak
 cezalandırma	564	=
 oynadığımız	564	oynatmak
 gitmezdi	564	gitme
@@ -23068,7 +23064,7 @@ verseniz	561	vermek
 adamlarıyla	561	adam
 hampton	560	ham
 bozdum	560	boz
-yükselmiş	560	yükselim
+yükselmiş	560	yükselmek
 babamda	560	baba
 müzisyenler	560	müzisyen
 zümrüt	560	=
@@ -23123,11 +23119,11 @@ oyuncunun	559	oyuncu
 boruları	559	boru
 penguenler	558	=
 katılman	558	katılma
-edinmiş	558	edinim
+edinmiş	558	edinmek
 özürlerimi	558	özür
 kaykay	558	=
 çamurlu	558	=
-bırakmıştır	558	bırakım
+bırakmıştır	558	bırakmak
 yenilmezler	558	yenilme
 inandırmak	558	=
 tanrımız	558	tanrı
@@ -23176,7 +23172,7 @@ dileyeceğim	557	dilemek
 göremedik	557	göre
 çeteye	557	çete
 santimlik	557	santim
-göndermişti	557	gönderim
+göndermişti	557	gönder
 tüneller	557	tünel
 verilmez	557	verilme
 yapmamanı	557	yapma
@@ -23197,13 +23193,13 @@ kalmamızı	556	kalma
 ışıkla	556	ışıklamak
 alışığım	556	alışık
 doydum	556	doymak
-yaktılar	556	yakıt
+yaktılar	556	yak
 sürecin	556	süreç
 mahalleden	556	mahalle
-uyumuş	556	uyum
+uyumuş	556	uyumak
 gözüküyorum	556	gözükmek
 hayatlarında	555	hayat
-düşünmüştür	555	düşünüm
+düşünmüştür	555	düşün
 koltukları	555	koltuklamak
 hoşumuza	555	hoş
 daya	555	dayamak
@@ -23317,7 +23313,7 @@ ulaş	552	=
 estelle	552	esmek
 gururunu	552	gurur
 suçumuz	552	suç
-atmıştım	552	atım
+atmıştım	552	atmak
 umutlarını	552	umut
 yukarısında	552	yukarı
 yasakladı	552	yasaklatmak
@@ -23452,7 +23448,7 @@ kaldığına	549	kal
 taksiyi	548	taksi
 uçma	548	=
 neresinden	548	neresi
-vermişlerdi	548	verim
+vermişlerdi	548	vermek
 bağlarını	548	bağlar
 haplarını	548	haplamak
 dudaklarım	548	dudak
@@ -23540,7 +23536,7 @@ okumanı	546	okuma
 içeceksin	546	içecek
 takmaya	546	takma
 indirme	546	=
-asmış	546	asım
+asmış	546	asmak
 çıkarı	546	çıkar
 saklayan	546	saklamak
 içiyordum	546	içmek
@@ -23568,7 +23564,7 @@ zevkine	545	zevk
 deposuna	545	depo
 alınmadım	545	alınma
 bittik	545	bit
-göndermişler	545	gönderim
+göndermişler	545	gönder
 ediliyordu	545	edilmek
 alerjik	545	=
 yokuş	545	=
@@ -23643,7 +23639,7 @@ kocanızla	542	koca
 yıllarımı	542	yıllamak
 yıllarında	542	yıllamak
 koleji	542	kolej
-özlemiş	542	özlem
+özlemiş	542	özlemek
 çizdin	542	çizmek
 ilaca	542	ilaç
 iddialı	542	=
@@ -23781,7 +23777,7 @@ düşünmüyoruz	538	düşünüm
 kravatı	538	kravat
 çalıların	538	çalı
 girişiminde	538	girişim
-dönmüştüm	538	dönüm
+dönmüştüm	538	dönmek
 döven	538	dövmek
 batarya	538	=
 çalmasını	538	çalma
@@ -23795,7 +23791,7 @@ vadiye	538	vadi
 imzalamış	538	imzalamak
 sorduğu	538	sormak
 olaf	538	olmak
-kırılmıştı	538	kırılım
+kırılmıştı	538	kırılmak
 edenin	538	ede
 batıdan	538	batı
 başkanına	538	başkan
@@ -23922,7 +23918,7 @@ kuruluna	535	kurul
 maymunun	535	maymun
 kullanmanı	535	kullanma
 kıyısı	534	kıyı
-sormuştu	534	sorum
+sormuştu	534	sormak
 kaçacağız	534	kaça
 uçaktaki	534	uçak
 çekmenin	534	çekmen
@@ -23930,9 +23926,9 @@ tercihen	534	=
 arttırma	534	=
 ücra	534	=
 cemaat	534	=
-uzanmış	534	uzanım
+uzanmış	534	uzanmak
 şirketteki	534	şirket
-geçirmiştim	534	geçirim
+geçirmiştim	534	geçirmek
 çıkarmasını	534	çıkarma
 bakışlar	534	bakış
 mortgage	534	=
@@ -24017,7 +24013,7 @@ botlar	531	bot
 takıldık	531	takılmak
 geçmeme	531	geçme
 kanamaya	531	kanama
-istemiştik	531	istem
+istemiştik	531	istemek
 etkilemez	531	etkileme
 babasız	531	=
 çırak	531	=
@@ -24394,7 +24390,7 @@ denis	520	denmek
 dilinden	520	dilinmek
 beklersek	520	beklemek
 getirecektir	520	getirmek
-göndermiştim	520	gönderim
+göndermiştim	520	gönder
 üşüyor	520	üşümek
 izleyeceksin	520	izlemek
 kasadan	520	kasa
@@ -24560,7 +24556,7 @@ kulaklık	515	=
 olasılıklar	515	olasılık
 verde	515	vermek
 patladığında	515	patlatmak
-düşünmüştün	515	düşünüm
+düşünmüştün	515	düşün
 kopyaları	515	kopyalamak
 aşağılama	515	=
 kameraman	515	=
@@ -24839,7 +24835,7 @@ ağzınızı	506	ağız
 yakalanırsak	506	yakalanmak
 götürürsün	506	götürü
 ayırıyor	506	ayırmak
-giymişsin	506	giyim
+giymişsin	506	giymek
 dolardı	506	dolar
 sevin	506	sevinmek
 yasaklama	506	=
@@ -24922,7 +24918,7 @@ gözetlemek	504	=
 katıyor	504	katı
 kurtardığım	504	kurtarmak
 karnımı	504	karın
-korunmuş	504	korunum
+korunmuş	504	korun
 sağında	504	sağın
 sampson	504	sam
 cevaplara	504	cevaplamak
@@ -25044,7 +25040,7 @@ savunuyorsun	501	savunu
 tanışmadın	501	tanışma
 dinlediğini	501	dinletmek
 radyodan	501	radyo
-çözülmüş	501	çözülüm
+çözülmüş	501	çözülmek
 hızlıdır	501	hızlı
 saçıma	501	saçı
 uğraştık	501	uğraş
@@ -25081,7 +25077,7 @@ dairesinin	500	daire
 yor	500	yormak
 kablosu	500	kablo
 ölse	500	ölmek
-kullanmışlar	500	kullanım
+kullanmışlar	500	kullanmak
 vermemelisin	500	verme
 bayılırlar	500	bayılmak
 yarışmanın	500	yarışma
@@ -25177,7 +25173,7 @@ korkaklık	498	=
 davranıyoruz	498	davranmak
 tanklar	498	tan
 sonar	498	=
-yaşamıştım	498	yaşam
+yaşamıştım	498	yaşa
 ifadesine	497	ifade
 köpeğimiz	497	köpek
 tesisat	497	=
@@ -25319,7 +25315,7 @@ yüzerek	494	yüzer
 zincire	494	zincir
 yaşanabilir	494	yaşanabilmek
 aramakla	494	aramak
-istemişler	494	istem
+istemişler	494	istemek
 bilgilendir	494	bilgilenmek
 atmanın	494	atma
 markus	494	mark
@@ -25330,13 +25326,13 @@ sağlamaz	494	sağlama
 teneffüs	494	=
 bilgisayarla	494	bilgisayar
 zorluklarla	494	zorlukla
-artmış	494	artım
+artmış	494	art
 çekerse	494	çeker
 haklarım	494	haklamak
 sertti	494	sert
 anlayamadın	494	anlamak
 sıkıştırdı	494	sıkıştırmak
-değişmişti	494	değişim
+değişmişti	494	değiş
 getirdiğine	494	getirtmek
 yaşanmadı	494	yaşanma
 giysilerimi	493	giysi
@@ -25345,7 +25341,6 @@ gecelerde	493	gecelemek
 durmamız	493	durma
 oynamıyorsun	493	oynamak
 tutukladı	493	tutuklatmak
-romulan	493	rom
 tonunu	493	ton
 öğrenim	493	=
 çarpacak	493	çarpmak
@@ -25579,7 +25574,7 @@ aynasızlar	488	aynasız
 mükemmeldir	488	mükemmel
 patronunuz	487	patron
 side	487	sit
-çıkarmışlar	487	çıkarım
+çıkarmışlar	487	çıkar
 ortalığa	487	ortalık
 mahmut	487	mah
 daldım	487	dal
@@ -25640,7 +25635,7 @@ arkadaşıyız	486	arkadaş
 savcılığı	486	savcılık
 hamleyi	486	hamle
 gülerken	486	gül
-yerleşmiş	486	yerleşim
+yerleşmiş	486	yerleşmek
 fırla	486	fırlamak
 bezini	486	bez
 evlenmedim	486	evlenme
@@ -25727,7 +25722,7 @@ karşılaştığı	484	karşılaşmak
 sevilmek	484	=
 büyükelçisi	484	büyükelçi
 bayanları	484	bayan
-görmüşsün	484	görüm
+görmüşsün	484	görmek
 dinleyeceğiz	484	dinlemek
 çalmaktan	484	çalmak
 depodan	484	depo
@@ -26023,7 +26018,7 @@ altılı	475	=
 teknisyeni	475	teknisyen
 adından	475	atmak
 beyinde	475	beyin
-uyarmıştı	475	uyarım
+uyarmıştı	475	uyar
 eyleme	475	=
 şarkıda	475	şarkı
 yıkılacak	475	yıkılmak
@@ -26100,7 +26095,7 @@ dergiyi	473	dergi
 plajı	473	plaj
 belirle	473	belirlemek
 iyilerini	473	iyi
-gelmişlerdi	473	gelim
+gelmişlerdi	473	gelmek
 unsuru	473	unsur
 bitirmez	473	bitirme
 cezalı	473	=
@@ -26323,7 +26318,7 @@ hatamı	468	hata
 salağa	468	salak
 entrika	468	=
 hızlanıyor	468	hızlanmak
-çekmiştim	468	çekim
+çekmiştim	468	çek
 meyveler	467	meyve
 basıyorum	467	basamak
 yarışalım	467	yarış
@@ -26333,7 +26328,7 @@ gençliğin	467	gençlik
 kanalını	467	kanal
 bun	467	=
 iyiydik	467	iyi
-seçmişsin	467	seçim
+seçmişsin	467	seçmek
 kumandanı	467	kumandan
 aradıklarını	467	aratmak
 şanslıydık	467	şanslı
@@ -26352,7 +26347,7 @@ sattığın	467	satmak
 satmıyorum	467	satım
 kazanmamız	467	kazanma
 organlar	467	organ
-çalmışlar	467	çalım
+çalmışlar	467	çal
 önündeyim	467	ön
 diploması	467	diploma
 gözükür	467	gözükmek
@@ -26434,7 +26429,7 @@ saçmalamayın	465	saçmalama
 manu	465	mamak
 kaçsın	465	kaç
 tanecik	465	=
-istemişsiniz	465	istem
+istemişsiniz	465	istemek
 bayrağını	465	bayrak
 oğullarının	465	oğul
 anlaşılmıyor	465	anlaşılmak
@@ -26469,7 +26464,7 @@ gösterime	464	gösterim
 kasabasında	464	kasaba
 buluşmasını	464	buluşma
 yüzükleri	464	yüzük
-dokunmuş	464	dokunum
+dokunmuş	464	dokunmak
 mühendisliği	464	mühendislik
 dolarımı	464	dolar
 kapayıncaya	464	kapamak
@@ -26493,7 +26488,7 @@ kocasından	463	koca
 seçmem	463	seçme
 darhk	463	damak
 kapanık	463	=
-denediler	463	denet
+denediler	463	denemek
 çözülür	463	çözülmek
 sahilinde	463	sahil
 ormanlar	463	orman
@@ -26542,7 +26537,7 @@ oyumu	462	oyum
 varlıkları	462	varlık
 akvaryum	462	=
 alındığı	462	alın
-geçirmişsin	462	geçirim
+geçirmişsin	462	geçirmek
 güçlüyüz	462	güçlü
 beğenmedi	462	beğenme
 memura	462	memur
@@ -26668,7 +26663,7 @@ değişme	459	=
 kapanmadan	458	kapanma
 kaldırmayı	458	kaldırma
 verebilirler	458	verebilmek
-girmişsin	458	girim
+girmişsin	458	girmek
 tatlıymış	458	tatlı
 bura	458	=
 milis	458	=
@@ -26715,7 +26710,7 @@ vazgeçer	457	vazgeçmek
 davalının	457	davalı
 kaçmıyorum	457	kaç
 çizdiği	457	çizmek
-yokmuşum	457	yokum
+yokmuşum	457	yok
 timsahlar	457	=
 kurarak	457	kura
 suçlarından	457	suçlamak
@@ -26918,7 +26913,7 @@ borca	453	borç
 sorsan	453	sormak
 sesimizi	453	ses
 teorileri	453	teori
-kurtarmıştı	453	kurtarım
+kurtarmıştı	453	kurtarmak
 kazanana	453	kazan
 tepelerde	452	tepelemek
 enine	452	enin
@@ -26946,7 +26941,7 @@ zihninin	452	zihni
 arsa	452	=
 tutarsız	452	=
 karargahı	452	karargah
-bırakmışım	452	bırakım
+bırakmışım	452	bırakmak
 muhbiri	452	muhbir
 sevgilerimi	452	sevgi
 düşüşü	452	düşüş
@@ -27026,7 +27021,7 @@ düşünceyi	450	düşünce
 başlamışken	450	başlamak
 karşındaki	450	karşın
 girdiğinden	450	girmek
-kullanmıştı	450	kullanım
+kullanmıştı	450	kullanmak
 kapılardan	450	kapılmak
 üzerindeyiz	450	üzerinde
 göndermesini	450	gönderme
@@ -27097,7 +27092,7 @@ söylenmesi	449	söylenme
 direğe	449	direk
 sayfalık	449	=
 değişeceğini	448	değiş
-kurmuşlar	448	kurum
+kurmuşlar	448	kur
 öpeceğim	448	öpmek
 kaslar	448	kas
 dolduran	448	doldurmak
@@ -27236,7 +27231,7 @@ durmalı	445	durma
 numarasın	445	numara
 adamlarız	445	adam
 çevirmeyi	445	çevirme
-kaldırmış	445	kaldırım
+kaldırmış	445	kaldırmak
 kıyıdan	445	kıyı
 etkileşim	445	=
 bilmelerini	445	bilme
@@ -27296,7 +27291,7 @@ mevcuttur	444	mevcut
 kazanıyorlar	444	kazan
 okuyacaksın	444	okumak
 muhtar	443	=
-kullanmıştım	443	kullanım
+kullanmıştım	443	kullanmak
 istemiyordur	443	istem
 dönmeli	443	=
 mesajlarımı	443	mesaj
@@ -27496,7 +27491,7 @@ ilkokul	439	=
 kostümün	439	kostüm
 saklanarak	439	saklanmak
 kaplıyor	439	kaplamak
-yapmışsındır	439	yapım
+yapmışsındır	439	yapmak
 kaçmaktan	439	kaçmak
 başlamanın	439	başlama
 sokmam	439	sokma
@@ -27561,7 +27556,7 @@ frenler	438	frenlemek
 parçalı	438	=
 giyerek	438	giymek
 konuşmalı	438	konuşma
-demiştir	438	dem
+demiştir	438	demek
 kurumuna	438	kurum
 edenlere	438	ede
 umdum	438	ummak
@@ -27649,7 +27644,7 @@ dilersen	436	dilemek
 odaklı	436	odak
 umuyordu	436	umu
 doğuma	435	doğum
-götürmüşler	435	götürüm
+götürmüşler	435	götürmek
 çatısı	435	çatı
 kavanozu	435	kavanoz
 define	435	=
@@ -27687,7 +27682,7 @@ yalanlarla	435	yalanlamak
 şüphesi	435	şüphe
 beslenir	435	beslenmek
 elmacık	435	=
-çalışmıştık	435	çalışım
+çalışmıştık	435	çalış
 karışmaya	435	karışma
 vururlar	435	vuru
 becerileri	435	becerilmek
@@ -27800,7 +27795,7 @@ dediğinden	432	demek
 alışamadım	432	alış
 pazarlığı	432	pazarlık
 aramayacağım	432	arama
-dönmüştür	432	dönüm
+dönmüştür	432	dönmek
 yetimhane	432	=
 bizlerden	432	bizlemek
 galibi	432	galip
@@ -27893,12 +27888,12 @@ gitmemelisin	430	gitme
 mağazasına	430	mağaza
 sığmaz	430	sığma
 ricada	430	ricat
-taşımış	430	taşım
+taşımış	430	taşımak
 kasların	430	kas
 parmakla	430	parmaklamak
 etrafınıza	430	etraf
 morluk	430	=
-çalışmışlar	430	çalışım
+çalışmışlar	430	çalış
 uyguluyorum	430	uygulamak
 yükselme	430	=
 süreden	430	süre
@@ -28065,7 +28060,7 @@ suyuyla	426	sumak
 prodüksiyon	426	=
 kolejde	426	kolej
 yayınlamak	426	=
-atmışlar	426	atım
+atmışlar	426	atmak
 sistemiyle	426	sistem
 makbuz	426	=
 olandır	426	olmak
@@ -28114,7 +28109,7 @@ patlarsa	425	patlamak
 söylemezsem	425	söyleme
 boşandık	425	boşanmak
 bilecekler	425	bile
-açmıştı	425	açım
+açmıştı	425	açmak
 diyarına	425	diyar
 madden	425	madde
 ayrıntılara	425	ayrıntı
@@ -28173,7 +28168,7 @@ birarada	424	bira
 prostat	424	=
 vampiri	424	vampir
 isteğimi	424	istek
-duymuştur	424	duyum
+duymuştur	424	duy
 yaşamdan	424	yaşam
 gösterimiz	424	gösterim
 dokunayım	424	dokunmak
@@ -28253,7 +28248,7 @@ kollarınızı	422	kollamak
 uyguluyor	422	uygulamak
 gelenekleri	422	gelenek
 içmeyeceğim	422	içme
-girmiştir	422	girim
+girmiştir	422	girmek
 meyveleri	422	meyve
 cömertsin	422	cömert
 tamircisi	422	tamirci
@@ -28271,13 +28266,13 @@ bulunmayan	422	bulunma
 çalayım	422	çal
 fakirlere	422	fakir
 tehlikeleri	422	tehlike
-bildirmiş	422	bildirim
+bildirmiş	422	bildirmek
 düştüğüm	422	düşüt
 vicdanı	422	vicdan
 gözdesi	422	gözde
 katledildi	422	katletmek
 problemini	422	problem
-geçirmişler	422	geçirim
+geçirmişler	422	geçirmek
 ajanını	422	ajan
 içindekiler	422	=
 düğünümüz	422	düğün
@@ -28344,7 +28339,7 @@ ayırırım	420	ayırmak
 saka	420	=
 ömürlü	420	=
 sorduğunuz	420	sormak
-çalmıştı	420	çalım
+çalmıştı	420	çal
 yarattığım	420	yaratmak
 dinlemede	420	dinleme
 bilimci	420	=
@@ -28372,7 +28367,7 @@ dinlemiş	420	dinlemek
 getiriyordu	420	getiri
 görüşmemizde	420	görüşme
 yeğen	420	=
-tutmuştu	420	tutum
+tutmuştu	420	tut
 makyajı	420	makyaj
 girişin	420	giriş
 esprisi	419	espri
@@ -28461,7 +28456,7 @@ sahilden	418	sahil
 göstermemiz	418	gösterme
 belirleme	418	=
 varan	418	=
-çalışmışsın	418	çalışım
+çalışmışsın	418	çalış
 hastalarını	418	hasta
 biberli	418	=
 götürürken	418	götürü
@@ -28597,7 +28592,7 @@ ruslara	415	rus
 üyesiydi	415	üye
 maddeden	415	madde
 dolduracağım	415	doldurmak
-kazanmıştım	415	kazanım
+kazanmıştım	415	kazan
 karışmayın	415	karışma
 radyasyona	415	radyasyon
 hamlesi	415	hamle
@@ -28709,7 +28704,7 @@ ihtimalimiz	413	ihtimali
 kurtarıldı	413	kurtarılmak
 menüyü	413	menü
 uçurmaya	412	uçurma
-öldürmüştür	412	öldürüm
+öldürmüştür	412	öldürmek
 aku	412	akmak
 yakasını	412	yaka
 konulardan	412	konulmak
@@ -28753,7 +28748,7 @@ atasözü	411	=
 öğrenciyim	411	öğrenci
 isteksiz	411	=
 yükseklere	411	yüksek
-kesmişler	411	kesim
+kesmişler	411	kes
 noktalara	411	noktalamak
 yükselmek	411	=
 çukurunda	411	çukur
@@ -28906,7 +28901,7 @@ bildiren	409	bildirmek
 inanarak	409	inan
 kulaklar	409	kulak
 fidyeyi	409	fidye
-yapmışlardı	409	yapım
+yapmışlardı	409	yapmak
 seviştin	408	seviş
 kızlarına	408	kızıl
 serttir	408	sert
@@ -28946,7 +28941,7 @@ duyacaktır	408	duy
 atamayız	408	atama
 garantili	408	=
 celp	408	=
-çıkarmıştı	408	çıkarım
+çıkarmıştı	408	çıkar
 tanrıyla	408	tanrı
 haklıysan	408	hak
 yaralısın	408	yara
@@ -28993,7 +28988,7 @@ rahatsızım	407	rahatsız
 ceylan	407	=
 temsilcileri	407	temsilci
 evre	407	=
-anlamışım	407	anlam
+anlamışım	407	anlamak
 evlenince	407	evlenmek
 kebap	407	=
 bahsettiniz	407	bahsetmek
@@ -29040,7 +29035,7 @@ geçtiğim	406	geçit
 sorduğumu	406	sormak
 düğünüm	406	düğün
 kapsamında	406	kapsam
-öğrenmişti	406	öğrenim
+öğrenmişti	406	öğrenmek
 yağan	406	yağ
 masumları	406	masum
 köylüleri	406	köylü
@@ -29114,7 +29109,7 @@ oynuyormuş	404	oynamak
 batırma	404	=
 kurmalıyız	404	kurma
 yarıp	404	yar
-almışsındır	404	alım
+almışsındır	404	almak
 boyutları	404	boyutlamak
 geçebilecek	404	geçebilmek
 atmıyorum	404	atım
@@ -29150,7 +29145,7 @@ kasabı	404	kasap
 teröristlere	404	terörist
 alışılmışın	404	alışılmış
 çığ	404	=
-yazılmıştı	404	yazılım
+yazılmıştı	404	yazılmak
 yakınlarına	404	yakınlamak
 yeteneğinin	404	yetenek
 gitmemiştim	404	gitme
@@ -29418,7 +29413,7 @@ akabinde	399	=
 boyutunda	399	boyut
 kıyma	399	=
 rayına	399	ray
-çekmiştir	399	çekim
+çekmiştir	399	çek
 düşünmüyordu	399	düşünüm
 torununu	399	torun
 edebilirsem	399	edebilmek
@@ -29511,7 +29506,7 @@ yaşamamı	397	yaşama
 sendeydi	397	sent
 çekecekler	397	çekecek
 takımıyla	397	takım
-gelmişiz	397	gelim
+gelmişiz	397	gelmek
 ihtiyarı	397	ihtiyar
 fırlattım	397	fırlatmak
 yapmaktı	397	yapmak
@@ -29605,7 +29600,7 @@ durgunluk	395	=
 kaçının	395	kaçınmak
 aramayacak	395	arama
 kesesi	395	kese
-duymuşsun	395	duyum
+duymuşsun	395	duy
 tereyağlı	395	=
 avare	395	=
 iğreniyorum	395	iğrenmek
@@ -29672,7 +29667,7 @@ cevizli	394	=
 etkisinin	394	etki
 neticesinde	394	netice
 değerim	394	değer
-azmış	394	azim
+azmış	394	azmak
 aptaldım	394	aptal
 aktarmak	394	=
 karalama	394	=
@@ -29686,7 +29681,7 @@ edilmekten	393	edilmek
 araştırırken	393	araştırı
 takdiri	393	takdir
 patatesleri	393	patates
-çekmişsin	393	çekim
+çekmişsin	393	çek
 bankaları	393	banka
 görücü	393	=
 iskambil	393	=
@@ -29709,7 +29704,6 @@ sons	393	somak
 çalmıyor	393	çalım
 toplayacağız	393	topla
 etken	393	=
-arabulucu	393	arap
 çatının	393	çatınmak
 sırlarımı	393	sırlamak
 koparacağım	393	koparmak
@@ -29723,7 +29717,7 @@ bilmedi	393	bilme
 döktün	393	dökmek
 dönmezse	393	dönme
 beline	392	bel
-salmış	392	salim
+salmış	392	sal
 yazarları	392	yazar
 umm	392	ummak
 satarsın	392	satmak
@@ -30137,7 +30131,7 @@ ağaçlardan	385	ağaçlamak
 asfalt	385	=
 vizyon	385	=
 şatafatlı	385	=
-duymuşlar	385	duyum
+duymuşlar	385	duy
 yürütmeye	385	yürütme
 dolunayda	385	dolunay
 yakabilir	385	yakabilmek
@@ -30158,10 +30152,10 @@ ziyaretçisi	384	ziyaretçi
 tahttan	384	taht
 kategori	384	=
 bankasına	384	banka
-korktular	384	korkut
+korktular	384	korkmak
 panel	384	=
 kötürüm	384	=
-yaklaşmıştım	384	yaklaşım
+yaklaşmıştım	384	yaklaşmak
 hastalıkla	384	hastalık
 yollayacağız	384	yollamak
 duygulara	384	duygu
@@ -30366,7 +30360,7 @@ yabancıyı	380	yabancı
 gitmezsek	380	gitme
 sunun	380	sunu
 şamata	380	=
-uzamış	380	uzam
+uzamış	380	uzamak
 doğudaki	380	doğu
 hokeyi	380	hokey
 klimayı	380	klima
@@ -30402,7 +30396,7 @@ cezam	380	ceza
 vereceğimizi	380	verecek
 kovac	380	kov
 imajını	380	imaj
-öğretmiş	380	öğretim
+öğretmiş	380	öğretmek
 buluştuğu	380	buluş
 kısmın	380	kısım
 vıcık	379	=
@@ -30732,7 +30726,7 @@ bağnaz	374	=
 arasak	374	ara
 sevinmedin	374	sevinme
 anahtara	374	anahtar
-boşalmış	374	boşalım
+boşalmış	374	boşalmak
 diyemedim	374	diye
 dileklerimle	373	dilek
 görüntünün	373	görüntü
@@ -30793,7 +30787,7 @@ yuvasını	373	yuva
 görebilen	373	görebilmek
 kilometreden	373	kilometre
 inanmadın	373	inanma
-almışlardı	373	alım
+almışlardı	373	almak
 düşünenler	373	düşün
 yanlarını	373	yanlamak
 istediyse	373	istetmek
@@ -30922,7 +30916,7 @@ geleneklere	371	gelenek
 topuna	371	topu
 ağlarım	371	ağlamak
 ineyim	371	inmek
-çekmişler	371	çekim
+çekmişler	371	çek
 sıkıcısın	371	sıkıcı
 oynamaz	371	oynama
 sıkıştırma	371	=
@@ -31091,7 +31085,7 @@ kaydediyoruz	368	kaydetmek
 dalgalarını	368	dalga
 kararımızı	368	karar
 tarifine	368	tarif
-savaşmış	368	savaşım
+savaşmış	368	savaş
 uzaklaştım	368	uzaklaşmak
 anlatacağını	368	anlatmak
 düşünmemizi	368	düşünme
@@ -31244,7 +31238,7 @@ kaçarsan	365	kaçar
 sarma	365	=
 parktan	365	park
 tavsiyeye	365	tavsiye
-başarmışsın	365	başarım
+başarmışsın	365	başarmak
 loca	365	=
 silahından	365	silah
 yükün	365	=
@@ -31267,7 +31261,6 @@ kastetti	365	kastetmek
 toparlayıp	365	toparlamak
 alıyordun	365	almak
 sevmen	365	sevme
-devil	365	dev
 verilmeyecek	365	verilme
 yaylı	365	=
 abartmış	365	abartmak
@@ -31305,7 +31298,7 @@ boğdu	364	boğmak
 bıçağıyla	364	bıçak
 memelerin	364	meme
 maskot	364	=
-bırakmıştın	364	bırakım
+bırakmıştın	364	bırakmak
 içersinde	364	içermek
 rüzgarla	364	rüzgarlamak
 umuz	364	umu
@@ -31371,7 +31364,7 @@ kırıntısı	363	kırıntı
 eşe	363	eşmek
 yaşamadığını	363	yaşama
 atandım	363	atanmak
-öğrenmişsin	363	öğrenim
+öğrenmişsin	363	öğrenmek
 bandını	363	bant
 kahvesini	363	kahve
 aydınlatma	363	=
@@ -31435,7 +31428,7 @@ içli	362	=
 çıksana	362	çıkmak
 kurtarsın	362	kurtarmak
 hatırlanacak	362	hatırlanmak
-vermişsiniz	362	verim
+vermişsiniz	362	vermek
 seviyesinin	362	seviye
 imzayı	362	imza
 şaşıracaksın	362	şaşırmak
@@ -31618,7 +31611,7 @@ unutmalısın	359	unutma
 kalacağın	359	kala
 dokunduğunda	359	dokunmak
 yaratıyorsun	359	yaratı
-gelmiştiniz	359	gelim
+gelmiştiniz	359	gelmek
 ayet	359	=
 kolayı	359	kolay
 öğrenmeyecek	359	öğrenme
@@ -31626,7 +31619,7 @@ tadın	359	tat
 ettiysem	359	etüt
 çamaşırlar	359	çamaşır
 atsam	359	atmak
-indirmiş	359	indirim
+indirmiş	359	indirmek
 kısıtlama	359	=
 planlarımızı	359	planlamak
 kişiydiler	359	kişi
@@ -31758,7 +31751,7 @@ yapboz	357	=
 ağları	357	ağlamak
 sürahi	357	=
 tanınır	357	tanınmak
-vermişim	357	verim
+vermişim	357	vermek
 açmama	357	açma
 kalkacağım	357	kalık
 başarısını	357	başarı
@@ -31948,13 +31941,13 @@ dururdum	354	duru
 önemsediğin	354	önemsetmek
 çözmesi	354	çözme
 yıkıl	354	yıkılmak
-getirmiştir	354	getirim
+getirmiştir	354	getirmek
 aşkıyla	354	aşık
 konsolosluğu	353	konsolosluk
 gidiyordunuz	353	gidi
 öğretme	353	=
 müthişsin	353	müthiş
-takmışsın	353	takım
+takmışsın	353	tak
 veriyorlardı	353	veri
 salmak	353	=
 kindar	353	=
@@ -32001,7 +31994,7 @@ savaşlarda	353	savaş
 havalarda	353	hava
 kurbanlarına	352	kurban
 tutuklarım	352	tutuklamak
-dökmüş	352	döküm
+dökmüş	352	dökmek
 bağırdın	352	bağırtmak
 yeniği	352	yenik
 planlarının	352	planlamak
@@ -32118,7 +32111,7 @@ aykırıdır	351	aykırı
 yaratmaz	351	yaratma
 unutmuyor	351	unutmak
 giriyordu	351	girmek
-çıkarmıştım	351	çıkarım
+çıkarmıştım	351	çıkar
 dalın	351	dal
 görüşünüz	351	görüş
 öldürmeleri	351	öldürme
@@ -32183,7 +32176,7 @@ düşünmedik	350	düşünme
 getirilmesi	350	getirilme
 kapatman	350	kapatma
 patlıcan	350	=
-götürmüştüm	350	götürüm
+götürmüştüm	350	götürmek
 burama	350	bura
 kaçırmaktan	350	kaçırmak
 alanıma	350	alan
@@ -32275,7 +32268,7 @@ sorgulamayı	348	sorgulama
 tabancasını	348	tabanca
 çark	348	=
 çocuğundan	348	çocuk
-düşünmüşler	348	düşünüm
+düşünmüşler	348	düşün
 dokunulmamış	348	dokunulma
 anladığımdan	348	anlatmak
 işçilik	348	=
@@ -32299,7 +32292,7 @@ seçmeli	348	=
 yaşarsa	348	yaşarmak
 hastamı	348	hasta
 zayıftır	348	zayıf
-anlamıştır	348	anlam
+anlamıştır	348	anlamak
 çöküşü	348	çöküş
 sebzeleri	348	sebze
 seçeneklerin	348	seçenek
@@ -32531,7 +32524,7 @@ eğitimden	345	eğitim
 kaldırdık	345	kaldırtmak
 saldırganlık	345	=
 barmenlik	345	=
-dağıtmış	345	dağıtım
+dağıtmış	345	dağıtmak
 çatışmalar	345	çatışma
 çenem	345	çene
 çamurun	345	çamur
@@ -32978,7 +32971,7 @@ tesisine	338	tesis
 takmıyorsun	338	takım
 hoşlanırdı	338	hoşlanmak
 karşılaşınca	338	karşılaşmak
-harıl	338	har
+harıl	338	hamak
 giyebilir	338	giyebilmek
 denesem	338	denemek
 galapagos	338	gala
@@ -32988,7 +32981,7 @@ kasetin	338	kaset
 sabahında	338	sabah
 içmenin	338	içme
 yayınla	338	yayınlamak
-geçirmiştik	338	geçirim
+geçirmiştik	338	geçirmek
 harabeye	338	harabe
 iddiasına	338	iddia
 kızıydı	338	kız
@@ -33058,7 +33051,7 @@ kalacaktım	337	kala
 öğrenemez	337	öğrenmek
 tebessüm	337	=
 sihrin	337	sihir
-özlemiştim	337	özlem
+özlemiştim	337	özlemek
 sonuçlanan	337	sonuçlanmak
 albümün	337	albüm
 olmuyorlar	337	olmak
@@ -33289,7 +33282,7 @@ temsilciler	334	temsilci
 yerindeyse	334	yerinde
 mücadelede	334	mücadele
 razor	334	ramak
-geliştirmiş	334	geliştirim
+geliştirmiş	334	geliştirmek
 noelde	334	noel
 barışmak	334	=
 emrimle	334	emir
@@ -33408,7 +33401,7 @@ yaratıklara	332	yaratık
 dalışı	332	dalış
 ürünlerin	332	ürün
 geziyorum	332	gezi
-demişsin	332	dem
+demişsin	332	demek
 flamingo	332	=
 nere	332	=
 kokunun	332	koku
@@ -33417,7 +33410,7 @@ devirdi	332	devirtmek
 kanalına	332	kanal
 özleyeceksin	332	özlemek
 saksı	332	=
-kalmışken	332	kalım
+kalmışken	332	kal
 yakındım	332	yakın
 askerlerim	332	asker
 dolabından	332	dolap
@@ -33446,7 +33439,7 @@ ezme	332	=
 hazin	332	=
 turistik	332	=
 olunacak	332	olunmak
-sönmüş	332	sönüm
+sönmüş	332	sönmek
 paylaşımı	332	paylaşım
 kümesi	332	kümes
 magnezyum	332	=
@@ -33529,7 +33522,7 @@ yağcı	331	=
 babalarımız	331	babalar
 rusları	331	rus
 köşesini	331	köşe
-duymuştuk	331	duyum
+duymuştuk	331	duy
 nitrat	331	=
 delillerin	331	delil
 sürelim	331	süreli
@@ -33707,7 +33700,7 @@ maru	328	mamak
 jel	328	=
 kısaydı	328	kısa
 rahmet	328	=
-uyuşmuş	328	uyuşum
+uyuşmuş	328	uyuşmak
 kaldırırım	328	kaldırmak
 küfürlü	328	küfür
 filmle	328	film
@@ -33744,7 +33737,7 @@ yazana	328	yaz
 kiralayıp	328	kiralamak
 yürüyüşüne	328	yürüyüş
 atama	328	=
-soymuş	328	soyum
+soymuş	328	soy
 oradaydınız	328	orada
 fonda	328	=
 iltica	328	=
@@ -33927,7 +33920,7 @@ demesine	325	deme
 koğuş	325	=
 havalimanına	325	havalimanı
 dayın	325	damak
-yapmışız	325	yapım
+yapmışız	325	yapmak
 şehrimiz	325	şehir
 bağlılığı	325	bağlılık
 kurulacak	325	kurulamak
@@ -34097,7 +34090,7 @@ yağış	323	=
 çağırmayı	323	çağırma
 evlatlarım	323	evlat
 karbonhidrat	323	=
-açılmıştı	323	açılım
+açılmıştı	323	açılmak
 değerlendir	323	değerlenmek
 sanmıyorsun	323	san
 komşulardan	323	komşu
@@ -34126,7 +34119,7 @@ girmeli	323	girme
 sanattan	323	sanat
 sigaraları	323	sigara
 allahu	322	allah
-taktılar	322	takt
+taktılar	322	tak
 göklerde	322	gök
 cebir	322	=
 hikayesidir	322	hikaye
@@ -34284,7 +34277,7 @@ iyileştirici	320	iyileştirmek
 haltı	320	halt
 pastaya	320	pasta
 sırıtıyorsun	320	sırıtmak
-katılmıştım	320	katılım
+katılmıştım	320	katılmak
 ilgilendin	320	ilgilenmek
 elektriğe	320	elektrik
 sandalyesine	320	sandalye
@@ -34329,7 +34322,7 @@ dayayıp	320	dayamak
 anlaşıyor	320	anlaşmak
 zarları	320	zar
 birayla	320	bira
-çıkmıştın	320	çıkım
+çıkmıştın	320	çıkmak
 muhteşemdir	320	muhteşem
 düşünülmüş	320	düşünülmek
 öleceğine	320	ölmek
@@ -34427,7 +34420,7 @@ kaldırıyoruz	318	kaldırmak
 umduğun	318	ummak
 sokka	318	sokmak
 bırakılacak	318	bırakılmak
-doğmuşsun	318	doğum
+doğmuşsun	318	doğmak
 konumuza	318	konum
 tepti	318	tepmek
 kalmayalım	318	kalma
@@ -34448,7 +34441,7 @@ tartışmıştık	318	tartış
 saklaman	318	saklama
 biçimini	318	biçim
 kalabilecek	318	kalabilmek
-öldürmüştüm	318	öldürüm
+öldürmüştüm	318	öldürmek
 galaksiyi	318	galaksi
 yemeliyim	318	yeme
 çıkarırdı	318	çıkar
@@ -34524,7 +34517,7 @@ içlerindeki	317	içmek
 çapa	317	=
 tutuklanan	317	tutuklanmak
 kaptanım	317	kaptan
-atmışsın	317	atım
+atmışsın	317	atmak
 roketler	317	roket
 yokmu	317	yokum
 geçemezsiniz	317	geçe
@@ -34592,7 +34585,7 @@ kütüphanenin	316	kütüphane
 onurumu	316	onur
 gideceğinden	316	gitmek
 başak	316	=
-içmişsin	316	içim
+içmişsin	316	içmek
 cerrahım	316	cerrah
 sungod	316	sumak
 taşına	316	taşınmak
@@ -34612,7 +34605,7 @@ israilli	316	=
 ürünüdür	316	ürün
 ajana	316	ajan
 şapkaları	316	şapka
-çalmıştım	316	çalım
+çalmıştım	316	çal
 içeriyordu	316	içeri
 basmıyor	316	basım
 oluşturma	316	=
@@ -34756,7 +34749,7 @@ saçmalıyorum	314	saçmalamak
 dertler	314	dert
 sözleriyle	314	sözlemek
 öldürecektim	314	öldürmek
-öğrenmişler	314	öğrenim
+öğrenmişler	314	öğrenmek
 indiririm	314	indirmek
 anlamaları	314	anlama
 konuşurdum	314	konuşur
@@ -35012,7 +35005,7 @@ geçirirsen	311	geçirmek
 geneleve	310	genelev
 inançlarını	310	inanç
 sitesini	310	site
-dayanmış	310	dayanım
+dayanmış	310	dayanmak
 terapistin	310	terapist
 gelmeliyiz	310	gelme
 biberi	310	biber
@@ -35122,7 +35115,7 @@ numaradaki	309	numara
 ayakkabıya	309	ayakkabı
 durduralım	309	durdurmak
 çatısında	309	çatı
-dağılmıştı	309	dağılım
+dağılmıştı	309	dağılmak
 şansımın	309	şans
 içmeyin	309	içme
 uyguladığı	309	uygulatmak
@@ -35189,7 +35182,6 @@ beklemiyoruz	308	beklemek
 kapmaya	308	kapma
 ölseydi	308	ölmek
 sözden	308	sözde
-düzüşmek	308	düz
 boğayı	308	boğa
 çomağı	308	çomak
 kuleden	308	kule
@@ -35403,7 +35395,6 @@ alırdık	305	almak
 yönündeki	305	yön
 denizanası	305	=
 çalarlar	305	çalar
-yalnış	305	yalın
 dikte	305	=
 ekersen	305	eke
 kölelerin	305	köle
@@ -35418,7 +35409,7 @@ haziranda	305	haziran
 zayıflamış	305	zayıflamak
 zorda	305	zor
 çalamaz	305	çal
-yaşamışlar	305	yaşam
+yaşamışlar	305	yaşa
 mutludur	305	mutlu
 delirdiğini	305	delirtmek
 ekibime	305	ekip
@@ -35432,7 +35423,6 @@ baksınlar	305	baks
 sersemin	305	sersem
 yapraklı	305	=
 solucanı	305	solucan
-arabuluculuk	305	arap
 doluyken	305	dolmak
 alışmam	305	alışma
 hisseler	305	hisse
@@ -35520,9 +35510,9 @@ jellicle	304	jel
 ilgilenmedi	304	ilgilenme
 yenilebilir	304	yenilmek
 mankenler	304	manken
-yazmıştın	304	yazım
+yazmıştın	304	yaz
 anıydı	304	anı
-gerilmiş	304	gerilim
+gerilmiş	304	gerilmek
 birleşince	304	birleşmek
 yaktık	303	yakıt
 çırp	303	çırpmak
@@ -35670,7 +35660,7 @@ gerzekler	302	gerzek
 köpüğü	302	köpük
 doğurganlık	302	=
 inanmıyoruz	302	inan
-içmişti	302	içim
+içmişti	302	içmek
 müteşekkiriz	302	müteşekkir
 bizsiz	302	=
 götürdünüz	302	götürtmek
@@ -35687,7 +35677,7 @@ olacaklara	302	olacak
 atarsanız	302	atar
 götürüyordum	302	götürü
 elmaları	302	elma
-atlılar	302	atıl
+atlılar	302	atmak
 bıktı	301	bıkmak
 hedefle	301	hedeflemek
 binalara	301	bina
@@ -35714,7 +35704,7 @@ filmlerine	301	film
 seyircinin	301	seyirci
 oduncu	301	=
 savaşırım	301	savaş
-kırmıştı	301	kırım
+kırmıştı	301	kır
 molekül	301	=
 pişiriyorum	301	pişirmek
 geçmiyorsun	301	geçim
@@ -35839,7 +35829,7 @@ denediğin	300	denet
 lupus	300	lup
 şekerini	300	şeker
 sonucudur	300	sonuç
-yapmışlardır	300	yapım
+yapmışlardır	300	yapmak
 dinlediğiniz	300	dinletmek
 oğlunum	300	oğul
 masallar	300	masal
@@ -35899,7 +35889,7 @@ topladığım	299	toplatmak
 marine	299	=
 takılıyorduk	299	takılı
 halindeyken	299	hali
-çıkmışım	299	çıkım
+çıkmışım	299	çıkmak
 koğuşu	299	koğuş
 apar	299	aparmak
 kesmeliyiz	299	kesme
@@ -35948,7 +35938,6 @@ münzevi	298	=
 derimi	298	deri
 sıkıyorsa	298	sıkı
 salıncak	298	=
-evil	298	ev
 neşesi	298	neşe
 takıldığım	298	takılmak
 boğulacak	298	boğulmak
@@ -36042,13 +36031,13 @@ sanatının	297	sanat
 balinaları	297	balinalar
 yaptırmam	297	yaptırma
 elemanla	297	eleman
-yaptırmıştım	297	yaptırım
+yaptırmıştım	297	yaptırmak
 duygulu	297	=
 tutuklamayı	297	tutuklama
 okunur	297	okunmak
 yakıyorlar	297	yakı
 sözleşmeli	297	=
-seçmişti	297	seçim
+seçmişti	297	seçmek
 zorlanmış	297	zorlanmak
 öldürmekte	297	öldürmek
 durmayacağız	297	durma
@@ -36200,7 +36189,7 @@ güldüler	295	gül
 konsept	295	=
 kasılmalar	295	kasılma
 şaşırtacak	295	şaşırtmak
-giymiştim	295	giyim
+giymiştim	295	giymek
 başlattık	295	başlatmak
 gibilerden	295	=
 dışındayız	295	dışında
@@ -36229,7 +36218,7 @@ ileti	294	=
 şahidimdir	294	şahit
 yanındadır	294	yanında
 hayda	294	=
-başarmıştı	294	başarım
+başarmıştı	294	başarmak
 panikledi	294	panikletmek
 kurallarının	294	kural
 milyarlar	294	milyar
@@ -36257,7 +36246,7 @@ utanmış	294	utanmak
 korse	294	=
 tutmuyorsun	294	tutum
 sekteye	294	sekte
-çiğnemiş	294	çiğnem
+çiğnemiş	294	çiğnemek
 hırpalanmış	294	hırpalanmak
 başarırsa	294	başarı
 org	294	=
@@ -36364,7 +36353,7 @@ parasızım	293	parasız
 hiçbirinden	293	hiçbiri
 tazeler	293	tazelemek
 baskan	293	basık
-göstermiştir	293	gösterim
+göstermiştir	293	göstermek
 kesildiğini	293	kesilmek
 yorgunuz	293	yorgun
 bunalımda	293	bunalım
@@ -36390,7 +36379,7 @@ teknikler	292	teknik
 güzellikte	292	güzellik
 lacivert	292	=
 masan	292	masa
-yapmışsa	292	yapım
+yapmışsa	292	yapmak
 girmelerine	292	girme
 deyimiyle	292	deyim
 barındırır	292	barındırmak
@@ -36412,7 +36401,7 @@ değilmişiz	292	değil
 incitiyorsun	292	incitmek
 bıçağımı	292	bıçak
 neyine	292	ney
-kalmıştın	292	kalım
+kalmıştın	292	kal
 ela	292	=
 olamadığı	292	olmak
 yaklaşırsa	292	yaklaşmak
@@ -36513,7 +36502,7 @@ edilmelidir	291	edilme
 parçalayan	291	parçalamak
 gitmezsin	291	gitme
 gevşemiş	291	gevşemek
-yaşamıştı	291	yaşam
+yaşamıştı	291	yaşa
 müzikte	291	müzik
 bağıra	291	bağır
 tepelerin	291	tepelemek
@@ -36521,7 +36510,7 @@ duymadığı	291	duyma
 açmaktan	291	açmak
 soktuk	291	sokmak
 çıkmalarını	291	çıkma
-durmuştu	291	durum
+durmuştu	291	durmak
 şeylerinden	291	şey
 dövüşme	291	=
 yaralanmalar	291	yaralanma
@@ -36535,7 +36524,7 @@ gecemizi	291	gece
 barodan	291	baro
 hevesini	291	heves
 seçerdin	291	seçmek
-girmiştik	291	girim
+girmiştik	291	girmek
 nitekim	291	=
 temizdir	291	temiz
 patladığı	291	patlatmak
@@ -36615,10 +36604,10 @@ sevmiyordu	290	sevim
 kovma	290	=
 oynayacağını	290	oynamak
 sokarsın	290	sokmak
-atılmıştı	290	atılım
+atılmıştı	290	atıl
 nöbette	290	nöbet
 yolluyoruz	290	yollamak
-öldürmüşsün	290	öldürüm
+öldürmüşsün	290	öldürmek
 kovarım	290	kova
 kelepir	290	=
 çocukluğu	290	çocukluk
@@ -36728,7 +36717,7 @@ besledim	289	besletmek
 gizlenmek	289	=
 şapkadan	289	şapka
 denizlere	288	deniz
-sıkmış	288	sıkım
+sıkmış	288	sık
 maviyi	288	mavi
 seçebilir	288	seçebilmek
 faaliyete	288	faaliyet
@@ -36817,7 +36806,7 @@ döndürür	288	döndürmek
 cennetine	287	cennet
 dönüyormuş	287	dönmek
 dolaşmasına	287	dolaşma
-anlatmıştın	287	anlatım
+anlatmıştın	287	anlatmak
 valiye	287	vali
 geçmişimizi	287	geçmiş
 suikastçılar	287	suikastçı
@@ -36989,7 +36978,7 @@ ilerliyordu	285	ilerlemek
 kafada	285	kafa
 bitkisi	285	bitki
 davalarını	285	dava
-dekiler	285	dek
+dekiler	285	demek
 katılmadım	285	katılma
 tokası	285	toka
 geldiyseniz	285	gelmek
@@ -37032,7 +37021,7 @@ patlattım	285	patlatmak
 yaşamayacak	285	yaşama
 alı	285	almak
 evvela	285	=
-bağlılar	285	bağıl
+bağlılar	285	bağ
 tiplerle	285	tiplemek
 açıkmış	285	açık
 korkmuştur	285	korkmak
@@ -37054,7 +37043,7 @@ cazibesine	284	cazibe
 türe	284	=
 derdine	284	dert
 öğretildi	284	öğretilmek
-dönüşmüştü	284	dönüşüm
+dönüşmüştü	284	dönüş
 rahipleri	284	rahip
 sikke	284	=
 durabilirim	284	durabilmek
@@ -37171,7 +37160,7 @@ karşıla	283	karşılamak
 şefini	283	şef
 heceleme	283	=
 alındınız	283	alındı
-öğrenmiştir	283	öğrenim
+öğrenmiştir	283	öğrenmek
 burunlarını	283	burunlamak
 götüremeyiz	283	götürmek
 koparan	283	=
@@ -37198,10 +37187,10 @@ ayarlamıştım	283	ayarlamak
 güneyine	283	güney
 sorunda	283	sorun
 şaşarsın	283	şaşmak
-kurmuştu	283	kurum
+kurmuştu	283	kur
 perdede	283	perde
 kullanıyorsa	283	kullanmak
-tutmuştum	283	tutum
+tutmuştum	283	tut
 ulaşmasına	283	ulaşma
 geçekten	283	geçek
 kolumbo	283	kol
@@ -37247,7 +37236,7 @@ dışıdır	282	dış
 biriken	282	birikmek
 zorlaşır	282	zorlaşmak
 ortaklarım	282	ortak
-takmıştım	282	takım
+takmıştım	282	tak
 ordum	282	ordu
 inançla	282	inanç
 otların	282	otlamak
@@ -37485,7 +37474,7 @@ ateşiniz	279	ateşin
 çekiniyorum	279	çekinmek
 fazlasıdır	279	fazla
 sunabilirim	279	sunabilmek
-yetiştirmiş	279	yetiştirim
+yetiştirmiş	279	yetiştirmek
 çubuklar	279	çubuklamak
 geçmesin	279	geçme
 cesette	279	ceset
@@ -37708,7 +37697,7 @@ izlediğiniz	277	izletmek
 makalesi	277	makale
 yıkıyorsun	277	yıkamak
 doğumunda	277	doğum
-yaşamışsın	277	yaşam
+yaşamışsın	277	yaşa
 geçmişiyle	277	geçmiş
 konuşmuyordu	277	konuş
 sansür	277	=
@@ -37944,7 +37933,7 @@ kalkman	275	kalkma
 gerçekleşmez	275	gerçekleşme
 bilmesen	275	bilme
 yayıldığını	275	yayılmak
-kurmuştum	275	kurum
+kurmuştum	275	kur
 reddederse	275	reddetmek
 uzattım	275	uzatmak
 hediyenin	275	hediye
@@ -38003,7 +37992,7 @@ hergeleler	274	hergele
 söylemiyordu	274	söylem
 farkındalık	274	=
 almasın	274	alma
-atmıştır	274	atım
+atmıştır	274	atmak
 ararsam	274	ara
 üyeliği	274	üyelik
 hikayenizi	274	hikaye
@@ -38040,7 +38029,7 @@ döküyorum	274	dökmek
 asansörler	274	asansör
 çöktüğünde	274	çökmek
 birleştiği	274	birleşmek
-katılmıştı	274	katılım
+katılmıştı	274	katılmak
 yaymaya	274	yayma
 ağaçlarının	274	ağaçlamak
 tarzıyla	274	tariz
@@ -38234,7 +38223,7 @@ oluşmaya	272	oluşma
 pong	272	pomak
 yüzeceğim	272	yüz
 yaşamakta	272	yaşamak
-dolanmış	272	dolanım
+dolanmış	272	dolanmak
 rütbesi	272	rütbe
 tıpta	272	tıp
 yeminimi	272	yemin
@@ -38252,11 +38241,11 @@ makinasını	271	makina
 jigolo	271	=
 sevmeyiz	271	sevme
 sinirlenip	271	sinirlenmek
-açmışlar	271	açım
+açmışlar	271	açmak
 sağlaman	271	sağlama
 vatanı	271	vatan
 defada	271	defa
-kullanmışsın	271	kullanım
+kullanmışsın	271	kullanmak
 doğranmış	271	doğranmak
 abimle	271	abi
 ennis	271	enin
@@ -38265,7 +38254,7 @@ organizmalar	271	organizma
 vurulacak	271	vurulmak
 hayattır	271	hayat
 şalgam	271	=
-sağlamıştı	271	sağlam
+sağlamıştı	271	sağlamak
 korkarsın	271	korkmak
 maçım	271	maç
 doldurmayı	271	doldurma
@@ -38298,7 +38287,7 @@ akıllara	271	akıl
 öldürmüyor	271	öldürüm
 çıktıysa	271	çıktı
 taşındıktan	271	taşınmak
-yapmışımdır	271	yapım
+yapmışımdır	271	yapmak
 kutlamaları	271	kutlama
 kuralın	271	kuralı
 ilçesi	271	ilçe
@@ -38347,7 +38336,7 @@ olgu	271	=
 yayılması	271	yayılma
 uyumanı	271	uyuma
 dayanamazsın	271	dayanmak
-boşaltmış	271	boşaltım
+boşaltmış	271	boşaltmak
 küçükleri	271	küçük
 sürükleniyor	271	sürüklenmek
 uyumaktan	271	uyumak
@@ -38456,7 +38445,7 @@ krizini	269	kriz
 dediğime	269	demek
 aklımızdan	269	akıl
 kubbenin	269	kubbe
-kesmişti	269	kesim
+kesmişti	269	kes
 gençliğimi	269	gençlik
 uçmaz	269	uçma
 tepemde	269	tepe
@@ -38751,7 +38740,7 @@ terleme	266	=
 kasadaki	266	kasa
 bağlayayım	266	bağlamak
 bacadan	266	baca
-deymiş	266	deyim
+deymiş	266	demek
 öneriniz	266	öneri
 ortaokulda	266	ortaokul
 aranızı	266	aranmak
@@ -38787,7 +38776,7 @@ nemlendirici	266	=
 binicilik	266	=
 kalkmama	266	kalkma
 kabustu	266	kabus
-yatırmış	266	yatırım
+yatırmış	266	yatır
 çalışırdık	266	çalış
 filosunun	266	filo
 anlattığında	266	anlatmak
@@ -38826,7 +38815,7 @@ görünmesine	265	görünme
 korkuyormuş	265	korku
 göğsün	265	göğüs
 ağlamam	265	ağlama
-çalmışsın	265	çalım
+çalmışsın	265	çal
 suçlarının	265	suçlamak
 karasısın	265	kara
 ilerleyecek	265	ilerlemek
@@ -39078,7 +39067,7 @@ gevezeliği	263	gevezelik
 paraziti	263	parazit
 istediysen	263	istetmek
 ciğerini	263	ciğer
-eklemiş	263	eklem
+eklemiş	263	eklemek
 olmayıp	263	olma
 oranına	263	oran
 hazırlanayım	263	hazırlanmak
@@ -39095,7 +39084,7 @@ hesaplamak	263	=
 yapıştırdım	263	yapıştırtmak
 cipi	263	cip
 savaştır	263	savaştırmak
-geçirmiştir	263	geçirim
+geçirmiştir	263	geçirmek
 sandığa	263	sandık
 araştırırım	263	araştırı
 ozon	263	=
@@ -39241,7 +39230,7 @@ evrenden	261	evren
 sustu	261	susmak
 elçilikte	261	elçilik
 gıdı	261	=
-tutmuşlar	261	tutum
+tutmuşlar	261	tut
 kaçtınız	261	kaç
 kolumdan	261	kol
 simgeler	261	simgelemek
@@ -39390,7 +39379,7 @@ sanmıyor	260	san
 kurtarıyoruz	260	kurtarmak
 hileci	260	=
 deneyimsiz	260	=
-yaşamıştık	260	yaşam
+yaşamıştık	260	yaşa
 beğenmene	260	beğenme
 firmada	260	firma
 hastasınız	260	hasta
@@ -39471,7 +39460,7 @@ silik	259	=
 veremediğin	259	verem
 uçağında	259	uçak
 asiller	259	asil
-çarpmıştı	259	çarpım
+çarpmıştı	259	çarpmak
 bıraksınlar	259	bırakmak
 takipçileri	259	takipçi
 servisleri	259	servis
@@ -39507,7 +39496,7 @@ kabusun	259	kabus
 başlangıcını	259	başlangıç
 kaçardı	259	kaçar
 yıkılan	259	yıkılmak
-yaklaşmıştı	259	yaklaşım
+yaklaşmıştı	259	yaklaşmak
 etmeliydik	259	etme
 soph	259	somak
 alsaydın	259	almak
@@ -39559,7 +39548,7 @@ buzdağının	258	buz
 kaptanla	258	kaptan
 ciğerlerini	258	ciğer
 düşünmemek	258	düşünme
-koşmuş	258	koşum
+koşmuş	258	koşmak
 hallettikten	258	halletmek
 balayımız	258	balayı
 affettin	258	affetmek
@@ -39584,7 +39573,7 @@ ayrılmalısın	258	ayrılma
 cadıya	258	cadı
 akıllıydı	258	akıllı
 ninen	258	nine
-uçurmuş	258	uçurum
+uçurmuş	258	uçurmak
 rakibine	258	rakip
 sandalyedeki	258	sandalye
 türlüsü	258	türlü
@@ -39707,14 +39696,14 @@ bakireler	257	bakire
 tehlikedeyiz	257	tehlike
 zahmetten	257	zahmet
 sarışını	257	sarışın
-çalışmıştır	257	çalışım
+çalışmıştır	257	çalış
 meleklere	257	melek
 yalvaran	257	yalvarmak
 şak	257	=
 diğerlerinde	257	diğer
 tutukladınız	257	tutuklatmak
 şehrim	257	şehir
-çalışmıştın	257	çalışım
+çalışmıştın	257	çalış
 kararının	257	karar
 selamını	257	selam
 ingilizleri	257	ingiliz
@@ -39740,7 +39729,7 @@ acınızı	257	acınmak
 katılmasına	257	katılma
 sokağına	257	sokak
 anlaşmalı	257	=
-kullanmıştır	257	kullanım
+kullanmıştır	257	kullanmak
 beklesen	257	beklemek
 hanedanı	257	hanedan
 teyzeciğim	257	teyze
@@ -40091,7 +40080,7 @@ hatadır	253	hata
 yenileri	253	yenilemek
 kurtuldunuz	253	kurtulmak
 sağlıklıyım	253	sağlıklı
-uyumuşum	253	uyum
+uyumuşum	253	uyumak
 geberin	253	gebermek
 çekersem	253	çeker
 uyduğunu	253	uymak
@@ -40211,7 +40200,6 @@ başhekim	252	=
 kızlarımız	252	kızıl
 sayıma	252	sayım
 bileşimi	252	bileşim
-tıpış	252	tıp
 yığınının	252	yığın
 tırmanan	252	tırmanmak
 bulmalıydım	252	bulma
@@ -40257,7 +40245,7 @@ geleneğimiz	252	gelenek
 müzesinde	252	müze
 rüyalarımı	252	rüya
 matkabı	252	matkap
-oluşmuştur	252	oluşum
+oluşmuştur	252	oluş
 resmiyete	252	resmiyet
 anayasaya	252	anayasa
 vadesi	252	vade
@@ -40377,7 +40365,7 @@ reçelli	250	reçel
 kışkırtmak	250	=
 çamuru	250	çamur
 hayırı	250	hayır
-yazmıştır	250	yazım
+yazmıştır	250	yaz
 edilmezse	250	edilme
 kötüydüm	250	kötü
 servetin	250	servet
@@ -40402,7 +40390,7 @@ bahtsız	250	=
 şatonun	250	şato
 kaçıklar	250	kaçık
 karşılamıyor	250	karşılamak
-görmüşümdür	250	görüm
+görmüşümdür	250	görmek
 süzme	250	=
 stüdyosunda	250	stüdyo
 tutacağına	250	tutacak
@@ -40519,7 +40507,7 @@ baypas	249	=
 çıkarmakla	249	çıkarmak
 kuzenimle	249	kuzen
 yokluğumda	249	yokluk
-söylemişim	249	söylem
+söylemişim	249	söylemek
 güveniyordum	249	güven
 dedikoduyu	249	dedikodu
 seslerden	249	seslemek
