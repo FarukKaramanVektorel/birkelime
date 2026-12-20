@@ -46,7 +46,7 @@ Ana sayfa web ile aynıdır:
 
 ```
 src/App.js        Socket bağlantısı, ana sayfa, hızlı oyun, oda/tur/oyun sonu ekranları
-src/Daily.js      Günün bulmacası (kart + ekranlar)
+src/Daily.js      Günün bulmacası ve meydan okuma (kartlar + ekranlar)
 src/WordBoard.js  Harf kutucukları, ★ joker seçici, kelime alanı (iki modda ortak)
 src/storage.js    İstatistik, seri, cihaz kimliği (web istemcisindeki stats.js ile aynı biçim)
 src/api.js        Günlük bulmaca HTTP çağrıları

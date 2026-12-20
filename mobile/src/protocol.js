@@ -46,6 +46,8 @@ const ERROR_TEXTS = {
   RATE_LIMIT: "Çok hızlı istek gönderildi, biraz bekle",
   BAD_DEVICE: "Cihaz kimliği geçersiz",
   ALREADY_QUEUED: "Zaten rakip aranıyor",
+  CHALLENGE_NOT_FOUND: "Meydan okuma bulunamadı ya da süresi doldu",
+  CHALLENGE_FULL: "Bu meydan okuma doldu",
   NOT_QUEUED: "Rakip aramıyorsun",
   YANIT_YOK: "Sunucudan yanıt gelmedi",
   BAĞLANTI_YOK: "Sunucuya bağlı değilsin",

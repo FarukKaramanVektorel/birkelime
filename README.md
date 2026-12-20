@@ -1,8 +1,9 @@
 # Lafzen — Türkçe Kelime Oyunu
 
-8 harf (2 sesli + 6 sessiz) + 1 joker, sayılı saniye. Üç yol:
+8 harf (2 sesli + 6 sessiz) + 1 joker, sayılı saniye. Dört yol:
 
 - **Günün Bulmacası:** herkese aynı harfler, günde tek hak, 90 sn. Sonunda puan, sıralama, kaçırılan kelimeler ve paylaşılabilir sonuç (emoji kareler). Seri (🔥) tutulur.
+- **⚔️ Meydan okuma:** yeni harflerle 90 sn oyna, linki (`/m/KOD`) ya da 6 haneli kodu arkadaşlarına gönder; aynı harflerle seni geçmeye çalışırlar. Her meydan okumanın kendi sıralaması var, 14 gün saklanır.
 - **⚡ Hızlı Oyun:** rakip aranır; 8 sn içinde kimse gelmezse masa botlarla tamamlanır, 3 sn geri sayımla başlar.
 - **Özel oda:** 2–4 kişi oda koduyla; sahip tek başınaysa 3 botla oynayabilir.
 
@@ -48,9 +49,20 @@ Tarayıcıda `http://localhost:3000` adresini açın.
 
 Test için kısa tur: `ROUND_SECONDS=5 node server/src/index.mjs` (Windows PowerShell: `$env:ROUND_SECONDS='5'; node server/src/index.mjs`). `ROUND_SECONDS` verilirse istemcinin 20–40 sn seçimini ezer ve tüm odalarda bu süre kullanılır.
 
-Diğer ortam değişkenleri: `PORT` (varsayılan 3000), `CORS_ORIGIN` (virgülle ayrılmış izinli web adresleri; varsayılan hepsi), `DAILY_SALT` (günlük bulmaca tohumu; yayında gizli bir değer verin, yoksa harfler önceden hesaplanabilir), `DAILY_STORE` (günlük sonuçların dosyası; varsayılan `var/daily.json`).
+Diğer ortam değişkenleri: `PORT` (varsayılan 3000), `CORS_ORIGIN` (virgülle ayrılmış izinli web adresleri; varsayılan hepsi), `DAILY_SALT` (günlük bulmaca tohumu; yayında gizli bir değer verin, yoksa harfler önceden hesaplanabilir), `DAILY_STORE` (günlük sonuçların dosyası; varsayılan `var/daily.json`), `CHALLENGE_STORE` (meydan okumaların dosyası; varsayılan `var/challenges.json`). `NODE_ENV=production` iken `DAILY_SALT` verilmezse sunucu uyarı yazar.
 
 Küfür/argo kelimeler `data/blacklist.txt` dosyasına eklenir; sunucu açılışta bu listeyi sözlükten çıkarır (`words_tr.txt` yeniden üretilmeden de geçerli).
+
+## Yayına alma (Docker)
+
+```bash
+docker build -t lafzen .
+docker run -d -p 3000:3000 -e DAILY_SALT=<uzun-rastgele-gizli-değer> -v lafzen-data:/app/var lafzen
+```
+
+İmaj yalnızca sunucuyu, web istemcisini ve temiz sözlük dosyalarını içerir. Günlük sonuçlar ve meydan okumalar `/app/var` içine yazılır; yeniden kurulumda kaybolmaması için volume bağlayın. Sunucu tek süreçtir ve odaları bellekte tutar: birden fazla kopya (replica) çalıştırmayın. Önüne HTTPS veren bir ters vekil (Cloudflare, Caddy, nginx…) koyun; WebSocket geçişine izin verilmeli.
+
+Gizlilik sayfası `/gizlilik.html` adresindedir (mağazalar bir gizlilik politikası adresi ister). **Yayından önce** içindeki iletişim adresini doldurun ve metni kendi durumunuza göre gözden geçirin.
 
 ## Arkadaşlarla internetten oynamak (Cloudflare)
 
@@ -97,6 +109,8 @@ Sunucu farklı bir adreste ise: `EXPO_PUBLIC_SERVER_URL=http://192.168.1.10:3000
 
 Günün bulmacası HTTP ile: `GET /api/daily?device=`, `POST /api/daily/check`, `POST /api/daily/submit`, `GET /api/daily/leaderboard`. Puan sunucuda yeniden hesaplanır; cihaz başına ilk gönderim sayılır.
 
+Meydan okuma HTTP ile: `POST /api/challenge` (yeni harfler; cihaz başına saatte 10), `GET /api/challenge/:id?device=`, `POST /api/challenge/:id/check`, `POST /api/challenge/:id/submit`. Kod büyük/küçük harf duyarsızdır.
+
 Kaynak: [`shared/protocol.mjs`](shared/protocol.mjs). Web ve mobil aynı payload’ları kullanır.
 
 ## Sözlük kaynağı
@@ -107,7 +121,8 @@ Ekli haller ve yaygınlık: `hermitdave/FrequencyWords` (OpenSubtitles 2018, CC-
 
 ## Doğrulama durumu
 
-- Birim testler: 72/72 geçti (havuz, sözlük/ekli haller, oda yönetimi, yeniden bağlanma, hızlı oyun kuyruğu, günün bulmacası, web/mobil protokol tutarlılığı).
+- Birim testler: 77/77 geçti (havuz, sözlük/ekli haller, oda yönetimi, yeniden bağlanma, hızlı oyun kuyruğu, günün bulmacası, meydan okuma, web/mobil protokol tutarlılığı).
+- Meydan okuma tarayıcıda: web’de oluştur → oyna → sonuç ve sıralama; başka cihaz kimliğiyle linkten katılım (“… sana meydan okudu!”, hedef puan); mobil (Expo web) koddan katılım → oyna → rakiple karşılaştırma ve ortak sıralama.
 - Web arayüzü tarayıcıda: günün bulmacası (oyna → sonuç, seri, kaçırılan kelimeler, sıralama), hızlı oyun (arama → botlarla masa → geri sayım → tur → podyum → “Yeni Hızlı Oyun”), PWA (manifest, ikonlar, service worker).
 - Sunucu smoke/entegrasyon: oda oluşturma, katılım, hazır, tur başlatma, gerçek sözlükten kelime gönderimi (+puan), mükerrer reddi, tur sonu skorları doğrulandı.
 - Bot entegrasyonu (`scripts/smoke-bots.mjs`): 2 insan varken bot başlatma engeli, tek başına 3 botla 3 tur, botların geçerli kelimelerle puan alması, otomatik hazır olması, podyum ve oda temizliği doğrulandı.

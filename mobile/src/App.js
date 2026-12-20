@@ -9,10 +9,12 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  Linking,
+  Vibration,
   View,
 } from "react-native";
 import { io } from "socket.io-client";
-import { DailyCard, DailyScreen } from "./Daily";
+import { ChallengeCard, DailyCard, SoloScreen } from "./Daily";
 import { EVENTS, SERVER_URL, errorText, reasonText } from "./protocol";
 import { loadStats, recordMultiGame, saveName, savedName } from "./storage";
 import { Badge, Button, Card, COLORS, MeaningWord, StatRow, ui, upperTr } from "./theme";
@@ -32,7 +34,8 @@ export default function App() {
   const [roundEnd, setRoundEnd] = useState(null);
   const [gameOver, setGameOver] = useState(null);
   const [myWords, setMyWords] = useState([]);
-  const [view, setView] = useState("home"); // home | daily | searching | waiting | playing | roundEnd | gameOver
+  const [view, setView] = useState("home"); // home | solo | searching | waiting | playing | roundEnd | gameOver
+  const [soloTarget, setSoloTarget] = useState(null); // { kind: "daily" } | { kind: "challenge", id } | { kind: "newChallenge" }
   const [connected, setConnected] = useState(false);
   const [name, setName] = useState("");
   const [code, setCode] = useState("");
@@ -87,7 +90,7 @@ export default function App() {
 
     s.on(EVENTS.ROOM_STATE, (r) => {
       setRoom(r);
-      if (r.status === "LOBBY") setView((v) => (v === "home" || v === "daily" || v === "searching" ? v : "waiting"));
+      if (r.status === "LOBBY") setView((v) => (v === "home" || v === "solo" || v === "searching" ? v : "waiting"));
       // ROUND_END / GAME_END screens are driven by round:end / game:over (or the join ack).
     });
     s.on(EVENTS.ROUND_START, (payload) => {
@@ -205,6 +208,11 @@ export default function App() {
     setMyId(null);
   };
 
+  const openSolo = (target) => {
+    setSoloTarget(target);
+    setView("solo");
+  };
+
   const goHome = () => {
     setHomeKey((k) => k + 1);
     setView("home");
@@ -269,7 +277,10 @@ export default function App() {
     if (!round) return null;
     const res = await emitAck(EVENTS.WORD_SUBMIT, { roundId: round.roundId, word: w });
     setMyWords((prev) => [{ word: res.word || w, accepted: !!res.ok, reason: res.reason, points: res.points || 0 }, ...prev]);
-    if (res.ok) return { ok: true, message: `+${res.points} ${upperTr(res.word || w)}` };
+    if (res.ok) {
+      Vibration.vibrate(15);
+      return { ok: true, message: `+${res.points} ${upperTr(res.word || w)}` };
+    }
     return { ok: false, message: res.reason ? reasonText(res.reason) : errorText(res.error) };
   };
 
@@ -313,7 +324,12 @@ export default function App() {
 
         {view === "home" && (
           <>
-            <DailyCard refreshKey={homeKey} onOpen={() => setView("daily")} />
+            <DailyCard refreshKey={homeKey} onOpen={() => openSolo({ kind: "daily" })} />
+            <ChallengeCard
+              refreshKey={homeKey}
+              onNew={() => openSolo({ kind: "newChallenge" })}
+              onOpen={(id) => openSolo({ kind: "challenge", id })}
+            />
             <Card>
               <Text style={ui.h2}>Online oyna</Text>
               <Text style={ui.label}>Adın</Text>
@@ -361,10 +377,17 @@ export default function App() {
                 <Text key={t} style={{ color: COLORS.text, marginBottom: 6, lineHeight: 20 }}>•  {t}</Text>
               ))}
             </Card>
+            <Text
+              accessibilityRole="link"
+              onPress={() => Linking.openURL(`${SERVER_URL.replace(/\/$/, "")}/gizlilik.html`).catch(() => {})}
+              style={[ui.muted, { textAlign: "center", textDecorationLine: "underline", marginBottom: 12 }]}
+            >
+              Gizlilik
+            </Text>
           </>
         )}
 
-        {view === "daily" && <DailyScreen onHome={goHome} />}
+        {view === "solo" && soloTarget && <SoloScreen key={JSON.stringify(soloTarget)} target={soloTarget} onHome={goHome} />}
 
         {view === "searching" && (
           <Card style={{ alignItems: "center" }}>

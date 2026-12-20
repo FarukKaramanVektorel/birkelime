@@ -1,10 +1,12 @@
-// Daily puzzle: same letters for everyone today, one try, shareable result. Mirrors client/daily.js.
+// Solo puzzles: the daily puzzle (same letters for everyone today) and challenges (fresh letters
+// shared by code or link). Mirrors client/daily.js.
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Share, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Share, Text, TextInput, Vibration, View } from "react-native";
 import { api } from "./api";
 import { errorText, reasonText, SERVER_URL } from "./protocol";
 import {
-  clearProgress, currentStreak, deviceId, loadProgress, loadStats, recordDaily, saveName, saveProgress, savedName,
+  CHALLENGE_PROGRESS, DAILY_PROGRESS, clearProgress, currentStreak, deviceId, loadProgress, loadStats,
+  pendingChallengeId, recordDaily, saveName, saveProgress, savedName,
 } from "./storage";
 import { Button, Card, COLORS, formatDuration, MeaningWord, StatRow, ui, upperTr } from "./theme";
 import WordBoard from "./WordBoard";
@@ -20,26 +22,64 @@ function useNow(ms = 1000, active = true) {
   return now;
 }
 
+// ------------------------------------------------------------------ modes
+
+const DAILY = {
+  kind: "daily",
+  progressKey: DAILY_PROGRESS,
+  progressId: (p) => p.date,
+  eyebrow: (p) => `GÜNÜN BULMACASI #${p.number}`,
+  load: async () => api(`/api/daily?device=${encodeURIComponent(await deviceId())}`),
+  check: (word, used) => api("/api/daily/check", { word, used }),
+  submit: (body) => api("/api/daily/submit", body),
+};
+
+function challengeMode(id) {
+  const base = `/api/challenge/${encodeURIComponent(id)}`;
+  return {
+    kind: "challenge",
+    progressKey: CHALLENGE_PROGRESS,
+    progressId: (p) => p.id,
+    eyebrow: () => "MEYDAN OKUMA",
+    load: async () => api(`${base}?device=${encodeURIComponent(await deviceId())}`),
+    check: (word, used) => api(`${base}/check`, { word, used }),
+    submit: (body) => api(`${base}/submit`, body),
+  };
+}
+
+export const normalizeCode = (code) => String(code || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+// ------------------------------------------------------------------ sharing
+
 const LENGTH_SQUARES = { 3: "⬜", 4: "🟨", 5: "🟩", 6: "🟦" };
 const squareFor = (len) => LENGTH_SQUARES[len] || "🟪";
+const squaresFor = (words) => [...words].sort((a, b) => a.word.length - b.word.length).slice(0, 24).map((w) => squareFor(w.word.length)).join("");
+// Links only make sense when the server is reachable from the internet.
+const publicUrl = SERVER_URL.startsWith("https://") ? SERVER_URL.replace(/\/$/, "") : "";
 
 export function shareText(result) {
-  const squares = [...result.words]
-    .sort((a, b) => a.word.length - b.word.length)
-    .slice(0, 24)
-    .map((w) => squareFor(w.word.length))
-    .join("");
   const longest = result.words.reduce((m, w) => Math.max(m, w.word.length), 0);
   return [
     `Lafzen · Günün Bulmacası #${result.number}`,
     `🏆 ${result.score} puan · ${result.words.length} kelime${result.rank ? ` · ${result.rank}./${result.players}` : ""}`,
-    squares || "—",
+    squaresFor(result.words) || "—",
     longest ? `En uzun kelimem: ${longest} harf` : "",
-    SERVER_URL.startsWith("https://") ? SERVER_URL : "",
+    publicUrl,
   ].filter(Boolean).join("\n");
 }
 
-// ------------------------------------------------------------------ home card
+export function challengeShareText(result) {
+  return [
+    "Lafzen · Meydan okuma ⚔️",
+    `🏆 ${result.score} puan · ${result.words.length} kelime`,
+    squaresFor(result.words) || "—",
+    "Aynı harflerle beni geçebilir misin?",
+    `Kod: ${result.id}`,
+    publicUrl ? `${publicUrl}/m/${result.id}` : "",
+  ].filter(Boolean).join("\n");
+}
+
+// ------------------------------------------------------------------ home cards
 
 /** Home screen card: today's puzzle, streak and the play / result button. `refreshKey` reloads it. */
 export function DailyCard({ onOpen, refreshKey }) {
@@ -47,12 +87,11 @@ export function DailyCard({ onOpen, refreshKey }) {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const id = await deviceId();
-      const res = await api(`/api/daily?device=${encodeURIComponent(id)}`);
+      const res = await DAILY.load();
       if (!alive) return;
       if (!res.ok) return setState({ error: true });
       const stats = await loadStats();
-      const progress = await loadProgress(res.puzzle.date);
+      const progress = await loadProgress(DAILY_PROGRESS, res.puzzle.date);
       setState({
         puzzle: res.puzzle,
         result: res.result,
@@ -98,10 +137,49 @@ export function DailyCard({ onOpen, refreshKey }) {
 const dailyCardStyle = { borderColor: "rgba(167,139,250,.55)", backgroundColor: "#221f3d" };
 const streakStyle = { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12, backgroundColor: "rgba(148,163,184,.12)" };
 
+/** Home screen card: start a challenge, join one by code, or finish the one left open. */
+export function ChallengeCard({ onNew, onOpen, refreshKey }) {
+  const [code, setCode] = useState("");
+  const [pending, setPending] = useState(null);
+  useEffect(() => {
+    pendingChallengeId().then(setPending);
+  }, [refreshKey]);
+  const clean = normalizeCode(code);
+  return (
+    <Card style={{ borderColor: "rgba(56,189,248,.45)", backgroundColor: "#16283b" }}>
+      <Text style={[ui.eyebrow, { color: COLORS.accent }]}>MEYDAN OKU</Text>
+      <Text style={[ui.h2, { marginTop: 4, marginBottom: 2 }]}>Arkadaşına aynı harfleri gönder</Text>
+      <Text style={[ui.muted, { marginBottom: 12 }]}>Yeni harflerle 90 saniye oyna, kodu gönder. Kim daha çok puan yapacak?</Text>
+      <View style={ui.row}>
+        {pending && <Button title="Yarım kalanı bitir" onPress={() => onOpen(pending)} />}
+        <Button title="⚔️ Meydan okuma başlat" tone={pending ? "ghost" : "primary"} onPress={onNew} />
+      </View>
+      <Text style={[ui.label, { marginTop: 14 }]}>Arkadaşından kod mu geldi?</Text>
+      <View style={{ flexDirection: "row", gap: 8 }}>
+        <TextInput
+          style={[ui.input, { flex: 1, marginBottom: 0, letterSpacing: 3 }]}
+          value={code}
+          onChangeText={(t) => setCode(t.toUpperCase())}
+          maxLength={8}
+          placeholder="Örn. HUFJJ7"
+          placeholderTextColor={COLORS.muted}
+          autoCapitalize="characters"
+          autoCorrect={false}
+        />
+        <Button title="Oyna" tone="purple" onPress={() => onOpen(clean)} disabled={clean.length !== 6} />
+      </View>
+    </Card>
+  );
+}
+
 // ------------------------------------------------------------------ screen
 
-/** Full daily flow: intro → play → result. `onHome` returns to the home screen. */
-export function DailyScreen({ onHome }) {
+/**
+ * Full solo flow: intro → play → result.
+ * target: { kind: "daily" } | { kind: "challenge", id } | { kind: "newChallenge" }
+ */
+export function SoloScreen({ target, onHome }) {
+  const [mode, setMode] = useState(null);
   const [phase, setPhase] = useState("loading"); // loading | error | intro | play | sending | sendError | result
   const [puzzle, setPuzzle] = useState(null);
   const [progress, setProgress] = useState(null);
@@ -109,16 +187,18 @@ export function DailyScreen({ onHome }) {
   const [stats, setStats] = useState(null);
   const [error, setError] = useState("");
   const [name, setName] = useState("");
+  const [starting, setStarting] = useState(false);
 
-  const showResult = useCallback(async (res) => {
+  const showResult = useCallback(async (m, res) => {
     setStats(await loadStats());
+    setMode(m);
     setResult(res);
     setPhase("result");
   }, []);
 
-  const finish = useCallback(async (pz, pr) => {
+  const finish = useCallback(async (m, pr) => {
     setPhase("sending");
-    const res = await api("/api/daily/submit", {
+    const res = await m.submit({
       deviceId: await deviceId(),
       name: pr.name || (await savedName()),
       words: pr.words.map((w) => w.word),
@@ -128,31 +208,37 @@ export function DailyScreen({ onHome }) {
       setPhase("sendError");
       return;
     }
-    await clearProgress();
-    await recordDaily(res.date, res.score);
-    showResult(res);
+    await clearProgress(m.progressKey);
+    if (m.kind === "daily") await recordDaily(res.date, res.score);
+    showResult(m, res);
   }, [showResult]);
 
   useEffect(() => {
     (async () => {
-      const id = await deviceId();
-      const res = await api(`/api/daily?device=${encodeURIComponent(id)}`);
+      setName(await savedName());
+      if (target.kind === "newChallenge") {
+        setMode(null);
+        return setPhase("intro");
+      }
+      const m = target.kind === "daily" ? DAILY : challengeMode(target.id);
+      setMode(m);
+      const res = await m.load();
       if (!res.ok) {
+        if (m.kind === "challenge" && (await pendingChallengeId()) === target.id) await clearProgress(m.progressKey);
         setError(errorText(res.error, "Bulmaca yüklenemedi"));
         return setPhase("error");
       }
       setPuzzle(res.puzzle);
-      if (res.result) return showResult(res.result);
-      setName(await savedName());
-      const saved = await loadProgress(res.puzzle.date);
+      if (res.result) return showResult(m, res.result);
+      const saved = await loadProgress(m.progressKey, m.progressId(res.puzzle));
       if (saved) {
         setProgress(saved);
-        if (Date.now() >= saved.startedAt + res.puzzle.durationSeconds * 1000) return finish(res.puzzle, saved);
+        if (Date.now() >= saved.startedAt + res.puzzle.durationSeconds * 1000) return finish(m, saved);
         return setPhase("play");
       }
       setPhase("intro");
     })();
-  }, [finish, showResult]);
+  }, [target, finish, showResult]);
 
   if (phase === "loading" || phase === "sending") {
     return (
@@ -165,31 +251,54 @@ export function DailyScreen({ onHome }) {
   if (phase === "error" || phase === "sendError") {
     return (
       <Card>
-        <Text style={ui.h2}>{phase === "error" ? "Bulmaca yüklenemedi" : "Sonuç gönderilemedi"}</Text>
+        <Text style={ui.h2}>{phase === "error" ? "Bulmaca açılamadı" : "Sonuç gönderilemedi"}</Text>
         <Text style={[ui.muted, { marginBottom: 12 }]}>{error}</Text>
         <View style={ui.row}>
-          {phase === "sendError" && <Button title="Tekrar dene" onPress={() => finish(puzzle, progress)} />}
+          {phase === "sendError" && <Button title="Tekrar dene" onPress={() => finish(mode, progress)} />}
           <Button title="Ana sayfa" tone="ghost" onPress={onHome} />
         </View>
       </Card>
     );
   }
   if (phase === "intro") {
+    const creating = !mode;
     const start = async () => {
       const n = name.trim();
       if (n) await saveName(n);
-      const p = { date: puzzle.date, startedAt: Date.now(), words: [], name: n };
-      await saveProgress(p);
-      setProgress(p);
+      let m = mode;
+      let p = puzzle;
+      if (creating) {
+        setStarting(true);
+        const res = await api("/api/challenge", { deviceId: await deviceId(), name: n });
+        setStarting(false);
+        if (!res.ok) return setError(errorText(res.error, "Meydan okuma başlatılamadı"));
+        p = res.puzzle;
+        m = challengeMode(p.id);
+        setMode(m);
+        setPuzzle(p);
+      }
+      const pr = { id: m.progressId(p), startedAt: Date.now(), words: [], name: n };
+      await saveProgress(m.progressKey, pr);
+      setProgress(pr);
       setPhase("play");
     };
+    let heading = "Hazır mısın?";
+    let lead = null;
+    if (creating) {
+      heading = "Meydan okuma başlat";
+      lead = "Yeni harflerle önce sen oyna. Bitince kodu arkadaşlarına gönder; aynı harflerle seni geçmeye çalışsınlar.";
+    } else if (mode.kind === "challenge") {
+      heading = `${puzzle.creatorName} sana meydan okudu!`;
+      lead = puzzle.creatorScore != null ? `${puzzle.creatorScore} puan yaptı. Geçebilir misin?` : "Aynı harflerle kim daha çok puan yapacak?";
+    }
     return (
       <Card>
-        <Text style={ui.eyebrow}>GÜNÜN BULMACASI #{puzzle.number}</Text>
-        <Text style={ui.h1}>Hazır mısın?</Text>
+        <Text style={ui.eyebrow}>{creating ? "MEYDAN OKUMA" : mode.eyebrow(puzzle)}</Text>
+        <Text style={ui.h1}>{heading}</Text>
+        {!!lead && <Text style={[ui.muted, { fontSize: 15, marginBottom: 10 }]}>{lead}</Text>}
         {[
-          "Bugün herkes aynı 8 harfi görür: 2 sesli + 6 sessiz ve bir ★ joker.",
-          `${puzzle.durationSeconds} saniyen var. Uzun kelime çok puan: 3→3, 4→5, 5→8, 6→13, 7+→21.`,
+          "Herkes aynı 8 harfi görür: 2 sesli + 6 sessiz ve bir ★ joker.",
+          `${puzzle?.durationSeconds || 90} saniyen var. Uzun kelime çok puan: 3→3, 4→5, 5→8, 6→13, 7+→21.`,
           "Ekli haller de geçerli: kalemi, geldi, istiyorum.",
           "Tek hakkın var. Sonunda sıralamanı ve kaçırdığın kelimeleri görürsün.",
         ].map((t) => (
@@ -197,18 +306,19 @@ export function DailyScreen({ onHome }) {
         ))}
         <Text style={[ui.label, { marginTop: 8 }]}>Sıralamada görünecek adın</Text>
         <TextInput style={ui.input} value={name} onChangeText={setName} maxLength={24} placeholder="Adın (isteğe bağlı)" placeholderTextColor={COLORS.muted} />
+        {!!error && <Text style={{ color: COLORS.bad, marginBottom: 8 }}>{error}</Text>}
         <View style={ui.row}>
-          <Button big title="Başla" onPress={start} style={{ paddingHorizontal: 28 }} />
+          <Button big title="Başla" onPress={start} disabled={starting} style={{ paddingHorizontal: 28 }} />
           <Button title="Geri" tone="ghost" onPress={onHome} />
         </View>
       </Card>
     );
   }
-  if (phase === "play") return <DailyPlay puzzle={puzzle} progress={progress} onEnd={(p) => finish(puzzle, p)} />;
-  return <DailyResult result={result} stats={stats} onHome={onHome} />;
+  if (phase === "play") return <SoloPlay mode={mode} puzzle={puzzle} progress={progress} onEnd={(p) => finish(mode, p)} />;
+  return <SoloResult mode={mode} result={result} stats={stats} onHome={onHome} onNewChallenge={() => { setMode(null); setPuzzle(null); setError(""); setPhase("intro"); }} />;
 }
 
-function DailyPlay({ puzzle, progress, onEnd }) {
+function SoloPlay({ mode, puzzle, progress, onEnd }) {
   const endsAt = progress.startedAt + puzzle.durationSeconds * 1000;
   const [words, setWords] = useState(progress.words); // accepted: [{word, points, lemma, at}]
   const [attempts, setAttempts] = useState([]); // rejected, display only
@@ -229,14 +339,15 @@ function DailyPlay({ puzzle, progress, onEnd }) {
   }, [left, end]);
 
   const submit = async (word) => {
-    const res = await api("/api/daily/check", { word, used: wordsRef.current.map((w) => w.word) });
+    const res = await mode.check(word, wordsRef.current.map((w) => w.word));
     if (endedRef.current) return null;
     if (res.ok) {
       if (!wordsRef.current.some((w) => w.word === res.word)) {
         const next = [...wordsRef.current, { word: res.word, points: res.points, lemma: res.lemma, at: Date.now() }];
         wordsRef.current = next;
         setWords(next);
-        saveProgress({ ...progress, words: next });
+        saveProgress(mode.progressKey, { ...progress, words: next });
+        Vibration.vibrate(15);
       }
       return { ok: true, message: `+${res.points} ${upperTr(res.word)}` };
     }
@@ -247,15 +358,17 @@ function DailyPlay({ puzzle, progress, onEnd }) {
 
   const score = words.reduce((s, w) => s + w.points, 0);
   const list = [...attempts.map((a) => ({ ...a, accepted: false })), ...words.map((w) => ({ ...w, accepted: true }))].sort((a, b) => (b.at || 0) - (a.at || 0));
+  const target = mode.kind === "challenge" && puzzle.creatorScore != null ? puzzle.creatorScore : null;
 
   return (
     <>
       <Card>
         <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
           <View>
-            <Text style={ui.eyebrow}>GÜNÜN BULMACASI #{puzzle.number}</Text>
+            <Text style={ui.eyebrow}>{mode.eyebrow(puzzle)}</Text>
             <Text style={ui.muted}>
               Puan: <Text style={{ color: COLORS.accent, fontWeight: "900", fontSize: 18 }}>{score}</Text> · {words.length} kelime
+              {target != null ? ` · hedef ${target}` : ""}
             </Text>
           </View>
           <Text style={[ui.timer, left <= 10 && { color: "#ef4444" }]}>{String(left).padStart(2, "0")}</Text>
@@ -276,7 +389,7 @@ function DailyPlay({ puzzle, progress, onEnd }) {
             <Button small tone="ghost" title="Bitir" onPress={() => setConfirmFinish(true)} />
           )}
         </View>
-        {confirmFinish && <Text style={[ui.muted, { marginBottom: 8 }]}>Bitirirsen bugün tekrar oynayamazsın.</Text>}
+        {confirmFinish && <Text style={[ui.muted, { marginBottom: 8 }]}>Bitirirsen bunu tekrar oynayamazsın.</Text>}
         {list.map((w, i) => (
           <View key={`${w.word}-${i}`} style={ui.wordRow}>
             <Text style={{ color: w.accepted ? COLORS.ok : COLORS.bad }}>{w.accepted ? "✓" : "✕"} {upperTr(w.word)}{w.accepted ? "" : ` (${w.reason})`}</Text>
@@ -288,15 +401,29 @@ function DailyPlay({ puzzle, progress, onEnd }) {
   );
 }
 
-function DailyResult({ result, stats, onHome }) {
+/** One line comparing you with the person who sent the challenge. */
+function rivalLine(result) {
+  if (result.isCreator) {
+    return result.players > 1 ? `${result.players} kişi oynadı · sıran ${result.rank}.` : "Şimdi kodu gönder; arkadaşların seni geçmeye çalışsın.";
+  }
+  const creator = result.leaderboard.find((e) => e.isCreator);
+  if (!creator) return `${result.players} oyuncu içinde ${result.rank}.`;
+  const diff = result.score - creator.score;
+  if (diff > 0) return `🎉 ${creator.name} adlı rakibini ${diff} puan farkla geçtin!`;
+  if (diff === 0) return `Berabere! İkiniz de ${result.score} puan.`;
+  return `${creator.name} ${-diff} puan önde. Sen de yeni bir meydan okuma başlat!`;
+}
+
+function SoloResult({ mode, result, stats, onHome, onNewChallenge }) {
+  const isDaily = mode.kind === "daily";
   const [loadedAt] = useState(Date.now());
   const [shareFallback, setShareFallback] = useState("");
-  const now = useNow(1000);
-  const streak = currentStreak(stats, result.date);
+  const now = useNow(1000, isDaily);
+  const streak = isDaily ? currentStreak(stats, result.date) : 0;
   const words = [...result.words].sort((a, b) => b.points - a.points || b.word.length - a.word.length);
 
   const share = async () => {
-    const text = shareText(result);
+    const text = isDaily ? shareText(result) : challengeShareText(result);
     try {
       await Share.share({ message: text });
     } catch {
@@ -307,19 +434,25 @@ function DailyResult({ result, stats, onHome }) {
   return (
     <>
       <Card style={{ alignItems: "center" }}>
-        <Text style={ui.eyebrow}>GÜNÜN BULMACASI #{result.number}</Text>
+        <Text style={ui.eyebrow}>{isDaily ? `GÜNÜN BULMACASI #${result.number}` : "MEYDAN OKUMA"}</Text>
         <Text style={{ color: COLORS.accent, fontSize: 60, fontWeight: "900", lineHeight: 70 }}>
           {result.score}<Text style={{ color: COLORS.muted, fontSize: 18, fontWeight: "600" }}> puan</Text>
         </Text>
         <Text style={{ color: COLORS.text, fontSize: 15, textAlign: "center" }}>
-          {result.words.length} kelime · {result.players} oyuncu içinde <Text style={{ fontWeight: "900" }}>{result.rank}.</Text>
-          {result.players > 1 ? ` · oyuncuların %${result.percentile}'inden iyi` : ""}
+          {result.words.length} kelime · {isDaily
+            ? `${result.players} oyuncu içinde ${result.rank}.${result.players > 1 ? ` · oyuncuların %${result.percentile}'inden iyi` : ""}`
+            : rivalLine(result)}
         </Text>
-        <View style={{ alignSelf: "stretch" }}>
-          <StatRow items={[[`🔥 ${streak}`, "seri"], [stats.daily.played, "oynanan"], [stats.daily.best, "en iyi"], [stats.daily.maxStreak, "en uzun seri"]]} />
-        </View>
+        {isDaily ? (
+          <View style={{ alignSelf: "stretch" }}>
+            <StatRow items={[[`🔥 ${streak}`, "seri"], [stats.daily.played, "oynanan"], [stats.daily.best, "en iyi"], [stats.daily.maxStreak, "en uzun seri"]]} />
+          </View>
+        ) : (
+          <Text style={[ui.code, { marginTop: 10 }]} selectable>{result.id}</Text>
+        )}
         <View style={[ui.row, { marginTop: 14, justifyContent: "center" }]}>
-          <Button big title="Sonucu paylaş" onPress={share} style={{ paddingHorizontal: 22 }} />
+          <Button big title={isDaily ? "Sonucu paylaş" : "⚔️ Kodu gönder"} onPress={share} style={{ paddingHorizontal: 22 }} />
+          {!isDaily && <Button title="Yeni meydan okuma" tone="purple" onPress={onNewChallenge} />}
           <Button title="Ana sayfa" tone="ghost" onPress={onHome} />
         </View>
         {!!shareFallback && (
@@ -328,7 +461,7 @@ function DailyResult({ result, stats, onHome }) {
             <Text selectable style={[ui.input, { marginBottom: 0 }]}>{shareFallback}</Text>
           </View>
         )}
-        <Text style={[ui.muted, { marginTop: 10 }]}>Yeni bulmaca: {formatDuration(result.nextPuzzleInMs - (now - loadedAt))}</Text>
+        {isDaily && <Text style={[ui.muted, { marginTop: 10 }]}>Yeni bulmaca: {formatDuration(result.nextPuzzleInMs - (now - loadedAt))}</Text>}
       </Card>
       <Card>
         <Text style={ui.h3}>Bulduğun kelimeler</Text>
@@ -338,12 +471,12 @@ function DailyResult({ result, stats, onHome }) {
               <MeaningWord word={w.word} lemma={w.lemma} style={{ color: COLORS.text }} />
               <Text style={{ color: COLORS.ok, fontSize: 12, fontWeight: "800" }}>+{w.points}</Text>
             </View>
-          )) : <Text style={ui.muted}>Kelime bulamadın — yarın tekrar dene!</Text>}
+          )) : <Text style={ui.muted}>Kelime bulamadın — bir dahaki sefere!</Text>}
         </View>
       </Card>
       <Card>
         <Text style={ui.h3}>Kaçırdığın güzel kelimeler</Text>
-        <Text style={[ui.muted, { marginBottom: 8 }]}>Bugünkü harflerle yaygın kullanılan {result.possibleWords} kelime kurulabiliyordu.</Text>
+        <Text style={[ui.muted, { marginBottom: 8 }]}>Bu harflerle yaygın kullanılan {result.possibleWords} kelime kurulabiliyordu.</Text>
         <View style={ui.chips}>
           {result.missed.map((w) => (
             <View key={w.word} style={[ui.chip, ui.chipMissed]}>
@@ -354,12 +487,12 @@ function DailyResult({ result, stats, onHome }) {
         </View>
       </Card>
       <Card>
-        <Text style={ui.h3}>Bugünün sıralaması</Text>
+        <Text style={ui.h3}>{isDaily ? "Bugünün sıralaması" : "Bu meydan okumanın sıralaması"}</Text>
         {result.leaderboard.map((e) => (
           <View key={`${e.rank}-${e.name}`} style={[ui.wordRow, e.me && { borderWidth: 1, borderColor: COLORS.accent }]}>
             <Text style={{ color: COLORS.text, flex: 1 }}>
               <Text style={{ color: COLORS.muted }}>{e.rank}.  </Text>
-              <Text style={{ fontWeight: "700" }}>{e.name}{e.me ? " (sen)" : ""}</Text>
+              <Text style={{ fontWeight: "700" }}>{e.name}{e.me ? " (sen)" : ""}{e.isCreator ? " ⚔️" : ""}</Text>
             </Text>
             <Text style={{ color: COLORS.muted, width: 70, textAlign: "right" }}>{e.wordCount} kelime</Text>
             <Text style={{ color: COLORS.accent, fontWeight: "800", width: 50, textAlign: "right" }}>{e.score}</Text>

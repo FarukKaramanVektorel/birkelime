@@ -257,3 +257,15 @@ ul.rules { margin: 8px 0 14px; padding-left: 20px; line-height: 1.6; }
   .stat-row strong { font-size: 18px; }
   .big-score { font-size: 52px; }
 }
+
+/* ---------- Challenge ---------- */
+.challenge-card { border-color: rgba(56,189,248,.45); background: linear-gradient(135deg, rgba(56,189,248,.12), rgba(167,139,250,.06)), var(--panel); }
+.challenge-card .eyebrow { color: var(--accent); }
+
+/* ---------- Feedback ---------- */
+@keyframes pop { 0% { transform: scale(.96); background: rgba(34,197,94,.25); } 60% { transform: scale(1.02); } 100% { transform: scale(1); } }
+.word-item.new { animation: pop .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .word-item.new { animation: none; } }
+
+.footer-links { text-align: center; margin: 4px 0 24px; font-size: .85rem; }
+.footer-links a { color: var(--muted, #94a3b8); }

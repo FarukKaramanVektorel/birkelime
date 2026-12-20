@@ -12,6 +12,7 @@ import { RoomManager } from "./rooms.mjs";
 import { loadLexicon } from "./core/lexicon.mjs";
 import { makeNameFilter } from "./core/names.mjs";
 import { DailyService } from "./daily.mjs";
+import { ChallengeService } from "./challenge.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..", "..");
@@ -47,6 +48,17 @@ const daily = new DailyService({
   // Default kept from the old project name: changing it would change the puzzles players already know.
   salt: process.env.DAILY_SALT || "birkelime",
   storePath: process.env.DAILY_STORE || path.join(ROOT, "var", "daily.json"),
+});
+if (process.env.NODE_ENV === "production" && !process.env.DAILY_SALT) {
+  console.warn("[server] WARNING: DAILY_SALT is not set; anyone with the source code can compute upcoming daily puzzles.");
+}
+
+const challenges = new ChallengeService({
+  dictionary,
+  commonness: lexicon.commonness,
+  lemmaOf: lexicon.lemmaOf,
+  nameFilter,
+  storePath: process.env.CHALLENGE_STORE || path.join(ROOT, "var", "challenges.json"),
 });
 
 /** Tiny fixed-window rate limiter per client IP. */
@@ -92,6 +104,21 @@ app.post("/api/daily/submit", dailyLimiter, (req, res) => {
 });
 app.get("/api/daily/leaderboard", dailyLimiter, (req, res) => {
   res.json({ ok: true, ...daily.leaderboard(undefined, req.query.device ? String(req.query.device) : null) });
+});
+
+// ---- Challenges: a fresh puzzle shared by link (/m/ABC123) ----
+const challengeCreateLimiter = rateLimit({ windowMs: 60_000, max: 10 });
+app.post("/api/challenge", challengeCreateLimiter, (req, res) => {
+  res.json(challenges.create({ deviceId: req.body?.deviceId, name: req.body?.name }));
+});
+app.get("/api/challenge/:id", dailyLimiter, (req, res) => {
+  res.json(challenges.get(req.params.id, req.query.device ? String(req.query.device) : null));
+});
+app.post("/api/challenge/:id/check", dailyLimiter, (req, res) => {
+  res.json(challenges.check(req.params.id, req.body?.word, req.body?.used));
+});
+app.post("/api/challenge/:id/submit", dailyLimiter, (req, res) => {
+  res.json(challenges.submit(req.params.id, { deviceId: req.body?.deviceId, name: req.body?.name, words: req.body?.words }));
 });
 
 // Serve client if built/present (Faz 3 will populate this).
@@ -227,10 +254,11 @@ io.on("connection", (socket) => {
   });
 });
 
-// Persist daily results on shutdown.
+// Persist daily and challenge results on shutdown.
 for (const sig of ["SIGINT", "SIGTERM"]) {
   process.on(sig, () => {
     try { daily.flush(); } catch (err) { console.error("[daily] flush failed", err); }
+    try { challenges.flush(); } catch (err) { console.error("[challenge] flush failed", err); }
     process.exit(0);
   });
 }

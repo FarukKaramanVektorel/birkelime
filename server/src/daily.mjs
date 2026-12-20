@@ -34,7 +34,7 @@ export function msUntilNextPuzzle(now = Date.now()) {
   return nextMidnight - local;
 }
 
-function hashString(s) {
+export function hashString(s) {
   let h = 2166136261;
   for (const ch of s) {
     h ^= ch.codePointAt(0);
@@ -43,7 +43,7 @@ function hashString(s) {
   return h >>> 0;
 }
 
-function mulberry32(seed) {
+export function mulberry32(seed) {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -54,9 +54,112 @@ function mulberry32(seed) {
   };
 }
 
-function cleanName(name) {
+export function cleanName(name) {
   return String(name || "").trim().replace(/\s+/g, " ").slice(0, NAME_MAX);
 }
+
+// ---------------------------------------------------------------------------
+// Shared by the daily puzzle and challenges: `lex` is { dictionary, commonWords, commonness, lemmaOf },
+// `p` is a puzzle { letters, jokerCount }.
+
+/** A solvable 2 vowels + 6 consonants + joker pool with plenty of common words. */
+export function makePuzzlePool(lex, rng = Math.random) {
+  const pool = generateSolvablePool({
+    vowelCount: DAILY_RULES.poolVowels,
+    consonantCount: DAILY_RULES.poolConsonants,
+    jokerCount: DAILY_RULES.jokerCount,
+    dictionary: lex.commonWords.size ? lex.commonWords : lex.dictionary,
+    minWordLength: DAILY_RULES.minWordLength,
+    minSolvable: DAILY_RULES.minSolvableWords,
+    minLongWords: DAILY_RULES.minLongWords,
+    longWordLength: DAILY_RULES.longWordLength,
+    maxAttempts: 60,
+    rng,
+  });
+  return { letters: pool.letters, jokerCount: pool.jokerCount };
+}
+
+/** Validate one word (stateless; the client tracks its own list). */
+export function checkWord(lex, p, word, used = []) {
+  const usedSet = new Set((Array.isArray(used) ? used : []).slice(0, MAX_WORDS_PER_SUBMIT).map(String));
+  const r = validateSubmission({
+    word: typeof word === "string" ? word.slice(0, 32) : "",
+    dictionary: lex.dictionary,
+    poolLetters: p.letters,
+    usedWords: usedSet,
+    jokerCount: p.jokerCount,
+    rules: DAILY_RULES,
+  });
+  return { ok: r.ok, reason: r.reason, word: r.normalized, points: r.points, lemma: r.ok ? lex.lemmaOf.get(r.normalized) || r.normalized : null };
+}
+
+/** Score a list of words server-side (dedupe, validate); never trusts client points. */
+export function scoreWords(lex, p, words) {
+  const accepted = [];
+  const used = new Set();
+  for (const raw of (Array.isArray(words) ? words : []).slice(0, MAX_WORDS_PER_SUBMIT)) {
+    if (typeof raw !== "string") continue;
+    const r = validateSubmission({
+      word: raw.slice(0, 32),
+      dictionary: lex.dictionary,
+      poolLetters: p.letters,
+      usedWords: used,
+      jokerCount: p.jokerCount,
+      rules: DAILY_RULES,
+    });
+    if (!r.ok) continue;
+    used.add(r.normalized);
+    accepted.push({ word: r.normalized, points: r.points, lemma: lex.lemmaOf.get(r.normalized) || r.normalized });
+  }
+  return { accepted, score: accepted.reduce((sum, w) => sum + w.points, 0) };
+}
+
+/** Best common words for a puzzle (shown after playing, never before). */
+export function findSolutions(lex, p) {
+  const source = lex.commonWords.size ? lex.commonWords : lex.dictionary;
+  const found = [];
+  for (const w of source) {
+    if (w.length >= DAILY_RULES.minWordLength && canFormFromPool(w, p.letters, p.jokerCount)) found.push(w);
+  }
+  const byValue = (a, b) => scoreForLength(b.length) - scoreForLength(a.length) || (lex.commonness.get(b) || 0) - (lex.commonness.get(a) || 0);
+  found.sort(byValue);
+  return { total: found.length, maxScore: found.reduce((sum, w) => sum + scoreForLength(w.length), 0), top: found.slice(0, 40) };
+}
+
+/** Players sorted best first; ties go to whoever finished first. */
+export function rankEntries(results = {}) {
+  return Object.entries(results)
+    .map(([id, e]) => ({ id, ...e }))
+    .sort((a, b) => b.score - a.score || a.at - b.at);
+}
+
+/** Rank, percentile, missed words and the top of the board for one player. */
+export function resultView(lex, { ranked, solutions, deviceId, leaderboardSize = LEADERBOARD_SIZE, creatorId = null }) {
+  const idx = ranked.findIndex((e) => e.id === deviceId);
+  const me = ranked[idx];
+  const mine = new Set(me ? me.words.map((w) => w.word) : []);
+  return {
+    score: me?.score ?? 0,
+    words: me?.words ?? [],
+    rank: idx >= 0 ? idx + 1 : null,
+    players: ranked.length,
+    // share of players you beat (0–100)
+    percentile: idx >= 0 && ranked.length > 1 ? Math.round(((ranked.length - 1 - idx) / (ranked.length - 1)) * 100) : 100,
+    possibleWords: solutions.total,
+    missed: solutions.top.filter((w) => !mine.has(w)).slice(0, 12).map((w) => ({ word: w, lemma: lex.lemmaOf.get(w) || w, points: scoreForLength(w.length) })),
+    leaderboard: leaderboardTop(ranked, deviceId, leaderboardSize, creatorId),
+  };
+}
+
+/** creatorId (challenges): marks the entry of the player who sent the challenge. */
+export function leaderboardTop(ranked, deviceId, size = LEADERBOARD_SIZE, creatorId = null) {
+  return ranked.slice(0, size).map((e, i) => ({
+    rank: i + 1, name: e.name, score: e.score, wordCount: e.words.length, me: e.id === deviceId,
+    ...(creatorId ? { isCreator: e.id === creatorId } : {}),
+  }));
+}
+
+export const isDeviceId = (id) => /^[A-Za-z0-9_-]{8,64}$/.test(String(id || ""));
 
 /**
  * Daily puzzle service. State (the day's letters and everyone's results) is persisted to a
@@ -68,6 +171,7 @@ export class DailyService {
     this.commonness = commonness;
     this.lemmaOf = lemmaOf;
     this.commonWords = new Set([...commonness.keys()].filter((w) => dictionary.has(w)));
+    this.lex = { dictionary, commonness, lemmaOf, commonWords: this.commonWords };
     this.storePath = storePath;
     this.salt = salt;
     this.nameFilter = nameFilter;
@@ -116,20 +220,7 @@ export class DailyService {
   puzzle(dateKey = dateKeyFor(this.now())) {
     let p = this.state.puzzles[dateKey];
     if (!p) {
-      const rng = mulberry32(hashString(`${dateKey}:${this.salt}`));
-      const pool = generateSolvablePool({
-        vowelCount: DAILY_RULES.poolVowels,
-        consonantCount: DAILY_RULES.poolConsonants,
-        jokerCount: DAILY_RULES.jokerCount,
-        dictionary: this.commonWords.size ? this.commonWords : this.dictionary,
-        minWordLength: DAILY_RULES.minWordLength,
-        minSolvable: DAILY_RULES.minSolvableWords,
-        minLongWords: DAILY_RULES.minLongWords,
-        longWordLength: DAILY_RULES.longWordLength,
-        maxAttempts: 60,
-        rng,
-      });
-      p = { letters: pool.letters, jokerCount: pool.jokerCount };
+      p = makePuzzlePool(this.lex, mulberry32(hashString(`${dateKey}:${this.salt}`)));
       this.state.puzzles[dateKey] = p;
       this._scheduleSave();
     }
@@ -143,59 +234,19 @@ export class DailyService {
     };
   }
 
-  /** Validate one word against today's puzzle (stateless; the client tracks its own list). */
+  /** Validate one word against today's puzzle. */
   check(word, used = []) {
-    const p = this.puzzle();
-    const usedSet = new Set((Array.isArray(used) ? used : []).slice(0, MAX_WORDS_PER_SUBMIT).map(String));
-    const r = validateSubmission({
-      word: typeof word === "string" ? word.slice(0, 32) : "",
-      dictionary: this.dictionary,
-      poolLetters: p.letters,
-      usedWords: usedSet,
-      jokerCount: p.jokerCount,
-      rules: DAILY_RULES,
-    });
-    return { ok: r.ok, reason: r.reason, word: r.normalized, points: r.points, lemma: r.ok ? this.lemmaOf.get(r.normalized) || r.normalized : null };
+    return checkWord(this.lex, this.puzzle(), word, used);
   }
 
-  /** Score a list of words server-side (dedupe, validate); never trusts client points. */
   _score(words, p) {
-    const accepted = [];
-    const used = new Set();
-    for (const raw of (Array.isArray(words) ? words : []).slice(0, MAX_WORDS_PER_SUBMIT)) {
-      if (typeof raw !== "string") continue;
-      const r = validateSubmission({
-        word: raw.slice(0, 32),
-        dictionary: this.dictionary,
-        poolLetters: p.letters,
-        usedWords: used,
-        jokerCount: p.jokerCount,
-        rules: DAILY_RULES,
-      });
-      if (!r.ok) continue;
-      used.add(r.normalized);
-      accepted.push({ word: r.normalized, points: r.points, lemma: this.lemmaOf.get(r.normalized) || r.normalized });
-    }
-    const score = accepted.reduce((s, w) => s + w.points, 0);
-    return { accepted, score };
+    return scoreWords(this.lex, p, words);
   }
 
   /** Best common words for the day (shown after playing, never before). */
   solutions(dateKey = dateKeyFor(this.now())) {
     if (this.solutionCache.has(dateKey)) return this.solutionCache.get(dateKey);
-    const p = this.puzzle(dateKey);
-    const source = this.commonWords.size ? this.commonWords : this.dictionary;
-    const found = [];
-    for (const w of source) {
-      if (w.length >= DAILY_RULES.minWordLength && canFormFromPool(w, p.letters, p.jokerCount)) found.push(w);
-    }
-    const byValue = (a, b) => scoreForLength(b.length) - scoreForLength(a.length) || (this.commonness.get(b) || 0) - (this.commonness.get(a) || 0);
-    found.sort(byValue);
-    const result = {
-      total: found.length,
-      maxScore: found.reduce((s, w) => s + scoreForLength(w.length), 0),
-      top: found.slice(0, 40),
-    };
+    const result = findSolutions(this.lex, this.puzzle(dateKey));
     this.solutionCache.set(dateKey, result);
     if (this.solutionCache.size > 5) this.solutionCache.delete(this.solutionCache.keys().next().value);
     return result;
@@ -207,7 +258,7 @@ export class DailyService {
    */
   submit({ deviceId, name, words }) {
     const id = String(deviceId || "").slice(0, 64);
-    if (!/^[A-Za-z0-9_-]{8,64}$/.test(id)) return { ok: false, error: "BAD_DEVICE" };
+    if (!isDeviceId(id)) return { ok: false, error: "BAD_DEVICE" };
     const dateKey = dateKeyFor(this.now());
     const p = this.puzzle(dateKey);
     const day = (this.state.results[dateKey] ||= {});
@@ -229,31 +280,15 @@ export class DailyService {
   }
 
   _ranked(dateKey) {
-    const day = this.state.results[dateKey] || {};
-    return Object.entries(day)
-      .map(([id, e]) => ({ id, ...e }))
-      .sort((a, b) => b.score - a.score || a.at - b.at);
+    return rankEntries(this.state.results[dateKey]);
   }
 
   _resultView(dateKey, deviceId) {
-    const ranked = this._ranked(dateKey);
-    const idx = ranked.findIndex((e) => e.id === deviceId);
-    const me = ranked[idx];
-    const solutions = this.solutions(dateKey);
-    const mine = new Set(me ? me.words.map((w) => w.word) : []);
     return {
       date: dateKey,
       number: puzzleNumber(dateKey),
       letters: this.puzzle(dateKey).letters,
-      score: me?.score ?? 0,
-      words: me?.words ?? [],
-      rank: idx >= 0 ? idx + 1 : null,
-      players: ranked.length,
-      // share of players you beat (0–100)
-      percentile: idx >= 0 && ranked.length > 1 ? Math.round(((ranked.length - 1 - idx) / (ranked.length - 1)) * 100) : 100,
-      possibleWords: solutions.total,
-      missed: solutions.top.filter((w) => !mine.has(w)).slice(0, 12).map((w) => ({ word: w, lemma: this.lemmaOf.get(w) || w, points: scoreForLength(w.length) })),
-      leaderboard: this.leaderboard(dateKey, deviceId).top,
+      ...resultView(this.lex, { ranked: this._ranked(dateKey), solutions: this.solutions(dateKey), deviceId }),
       nextPuzzleInMs: msUntilNextPuzzle(this.now()),
     };
   }
@@ -268,16 +303,6 @@ export class DailyService {
 
   leaderboard(dateKey = dateKeyFor(this.now()), deviceId = null) {
     const ranked = this._ranked(dateKey);
-    return {
-      date: dateKey,
-      players: ranked.length,
-      top: ranked.slice(0, LEADERBOARD_SIZE).map((e, i) => ({
-        rank: i + 1,
-        name: e.name,
-        score: e.score,
-        wordCount: e.words.length,
-        me: e.id === deviceId,
-      })),
-    };
+    return { date: dateKey, players: ranked.length, top: leaderboardTop(ranked, deviceId) };
   }
 }

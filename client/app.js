@@ -1,9 +1,9 @@
 // Single source of truth for event names, served by the game server at /shared.
 import { EVENTS } from "/shared/protocol.mjs";
-import { h, esc, toast, errorText, reasonText, meaningLink } from "./ui.js";
+import { h, esc, toast, buzz, errorText, reasonText, meaningLink } from "./ui.js";
 import { wordBoardHtml, mountWordBoard } from "./board.js";
 import { loadStats, recordMultiGame, savedName, saveName } from "./stats.js";
-import { mountDailyCard, openDaily } from "./daily.js";
+import { mountDailyCard, openDaily, challengeCardHtml, bindChallengeCard, openChallenge } from "./daily.js";
 
 const { io } = window; // global from /socket.io/socket.io.js
 
@@ -211,6 +211,7 @@ function renderLogin() {
       <p class="subtitle">8 harf, 1 joker, sayılı saniye. Kaç Türkçe kelime bulabilirsin?</p>
     </header>
     <div id="daily-slot"></div>
+    ${challengeCardHtml()}
     <div class="card">
       <h2>Online oyna</h2>
       <label for="name">Adın</label>
@@ -252,9 +253,11 @@ function renderLogin() {
         <li>Uzun kelime çok puan: 3→3, 4→5, 5→8, 6→13, 7+→21.</li>
       </ul>
     </div>
+    <p class="footer-links"><a href="/gizlilik.html">Gizlilik</a></p>
   `));
 
   mountDailyCard(document.getElementById("daily-slot"), { onOpen: () => openDaily({ goHome: renderLogin }) });
+  bindChallengeCard({ goHome: renderLogin });
 
   const nameEl = document.getElementById("name");
   const codeEl = document.getElementById("code");
@@ -491,6 +494,7 @@ function renderPlaying() {
       renderMyWordList();
       const scoreEl = document.getElementById("my-score");
       if (scoreEl && typeof res.totalScore === "number") scoreEl.textContent = res.totalScore;
+      if (accepted) buzz();
       if (!accepted && res.reason) toast(reasonText(res.reason), "error");
     },
   });
@@ -656,6 +660,9 @@ function renderGameOver() {
   };
 }
 
-// boot: a reloaded tab reconnects to its room (the connect handler calls rejoin()).
-renderLogin();
+// boot: a /m/ABC123 link opens that challenge; a reloaded tab reconnects to its room
+// (the connect handler calls rejoin()).
+const challengeLink = location.pathname.match(/^\/m\/([A-Za-z0-9]{6})\/?$/);
+if (challengeLink && !state.session?.token) openChallenge(challengeLink[1].toUpperCase(), { goHome: renderLogin });
+else renderLogin();
 if (state.session?.token) connectSocket();

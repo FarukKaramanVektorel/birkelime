@@ -107,12 +107,20 @@ export async function saveName(name) {
   try { await AsyncStorage.setItem(NAME_KEY, name); } catch { /* ignore */ }
 }
 
-/** Daily puzzle in progress: survives the app being closed mid-puzzle. */
-export async function loadProgress(date) {
-  const p = await getJson(PROGRESS_KEY);
-  return p && p.date === date ? p : null;
+/** Solo puzzle in progress (daily or challenge): survives the app being closed mid-puzzle. */
+export const DAILY_PROGRESS = PROGRESS_KEY;
+export const CHALLENGE_PROGRESS = "birkelime.challenge.progress";
+
+export async function loadProgress(key, id) {
+  const p = await getJson(key);
+  // older daily progress stored the day as `date`
+  return p && (p.id ?? p.date) === id ? p : null;
 }
-export const saveProgress = (p) => setJson(PROGRESS_KEY, p);
-export async function clearProgress() {
-  try { await AsyncStorage.removeItem(PROGRESS_KEY); } catch { /* ignore */ }
+export const saveProgress = (key, p) => setJson(key, p);
+export async function clearProgress(key) {
+  try { await AsyncStorage.removeItem(key); } catch { /* ignore */ }
+}
+/** A challenge left half-played, so the home screen can offer to resume it. */
+export async function pendingChallengeId() {
+  return (await getJson(CHALLENGE_PROGRESS))?.id || null;
 }

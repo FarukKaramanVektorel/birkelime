@@ -88,6 +88,7 @@ export const ui = StyleSheet.create({
   row: { flexDirection: "row", gap: 8, flexWrap: "wrap", alignItems: "center" },
   wordRow: { flexDirection: "row", justifyContent: "space-between", backgroundColor: COLORS.field, padding: 8, borderRadius: 8, marginBottom: 5 },
   timer: { color: COLORS.accent, fontSize: 40, fontWeight: "800" },
+  code: { color: COLORS.gold, fontSize: 30, fontWeight: "800", letterSpacing: 5, marginVertical: 10 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   chip: { borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, borderWidth: 1, borderColor: "rgba(34,197,94,.4)", backgroundColor: "rgba(34,197,94,.12)", flexDirection: "row", alignItems: "center", gap: 4 },
   chipMissed: { borderColor: COLORS.line, backgroundColor: "rgba(148,163,184,.08)" },
