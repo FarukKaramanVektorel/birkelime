@@ -304,3 +304,17 @@ test("a word needing the joker is accepted and scored normally", () => {
   assert.equal(res.ok, true);
   assert.equal(res.points, 8);
 });
+
+test("bots only play common words within their level", () => {
+  const dict = new Set(["kalem", "kale", "elma", "kel", "alem", "kakule", "mel"]);
+  const commonness = new Map([["kalem", 900], ["kale", 800], ["elma", 700], ["kel", 50]]);
+  const rmc = new RoomManager({ io, dictionary: dict, commonness });
+  try {
+    const known = rmc._botVocabulary([...dict], { minWords: 2, vocab: 2, maxLen: 5 });
+    assert.deepEqual(known, ["kalem", "kale"]); // most common first, rare "kakule"/"mel" never
+    const easy = rmc._botVocabulary([...dict], { minWords: 1, vocab: 10, maxLen: 4 });
+    assert.ok(easy.every((w) => w.length <= 4 && commonness.has(w)));
+  } finally {
+    rmc.dispose();
+  }
+});

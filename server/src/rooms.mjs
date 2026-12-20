@@ -19,10 +19,12 @@ const IDLE_ROOM_TTL_MS = 60 * 60_000; // rooms with no activity are dropped afte
 // playable solo: 1 human + 3 bots = 4 players (the room maximum).
 const BOT_NAMES = ["Bot Ayşe", "Bot Mehmet", "Bot Zeynep", "Bot Can", "Bot Elif", "Bot Deniz"];
 // Per-bot word targets per round (index = bot slot). Difficulty ramps across the three bots.
+// vocab: a bot only knows the N most common words that fit the pool; maxLen caps word length.
+// Bots therefore play everyday words like people do, not obscure dictionary entries.
 const BOT_PROFILES = [
-  { minWords: 2, maxWords: 3 },
-  { minWords: 3, maxWords: 4 },
-  { minWords: 4, maxWords: 5 },
+  { minWords: 2, maxWords: 3, vocab: 25, maxLen: 5 },
+  { minWords: 3, maxWords: 5, vocab: 50, maxLen: 6 },
+  { minWords: 4, maxWords: 6, vocab: 100, maxLen: 7 },
 ];
 const BOT_MIN_SUBMIT_GAP_MS = 320; // safely above the 250ms human rate limit
 
@@ -55,10 +57,15 @@ export class RoomManager {
    * @param {number|null} [opts.forceRoundSeconds] - testing override: every room uses this
    *   round length, ignoring the client's 20–40 s choice.
    */
-  constructor({ io, dictionary, rules = DEFAULT_RULES, forceRoundSeconds = null }) {
+  constructor({ io, dictionary, commonness = new Map(), lemmaOf = new Map(), rules = DEFAULT_RULES, forceRoundSeconds = null }) {
     this.forceRoundSeconds = forceRoundSeconds;
     this.io = io;
     this.dictionary = dictionary;
+    // word -> usage count. Pools are judged by how many *common* words they allow, and bots
+    // pick from common words. Without frequency data everything falls back to the dictionary.
+    this.commonness = commonness;
+    this.lemmaOf = lemmaOf; // inflected form -> dictionary lemma (for meaning links)
+    this.commonWords = new Set([...commonness.keys()].filter((w) => dictionary.has(w)));
     this.rules = { ...DEFAULT_RULES, ...rules };
     this.rooms = new Map(); // code -> room
     this.socketIndex = new Map(); // socketId -> {code, playerId}
@@ -494,7 +501,7 @@ export class RoomManager {
       vowelCount: room.rules.poolVowels,
       consonantCount: room.rules.poolConsonants,
       jokerCount: room.rules.jokerCount,
-      dictionary: this.dictionary,
+      dictionary: this.commonWords.size ? this.commonWords : this.dictionary,
       minWordLength: room.rules.minWordLength,
       minSolvable: room.rules.minSolvableWords,
       minLongWords: room.rules.minLongWords,
@@ -553,13 +560,14 @@ export class RoomManager {
     const span = Math.max(0, windowEnd - windowStart);
 
     for (const bot of bots) {
-      const profile = bot.botProfile || { minWords: 2, maxWords: 3 };
+      const profile = bot.botProfile || BOT_PROFILES[0];
+      const known = this._botVocabulary(candidates, profile);
       const wanted = Math.min(
-        candidates.length,
+        known.length,
         profile.minWords + Math.floor(Math.random() * (profile.maxWords - profile.minWords + 1))
       );
       // Shuffle so bots don't all pick the same words; cap by what fits the timing window.
-      const shuffled = candidates.slice();
+      const shuffled = known.slice();
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
@@ -587,6 +595,15 @@ export class RoomManager {
         room.botTimers.push(timer);
       }
     }
+  }
+
+  /** The words a bot "knows" this round: the most common fitting words, up to its level. */
+  _botVocabulary(candidates, profile) {
+    if (!this.commonness.size) return candidates;
+    const fitting = candidates.filter((w) => w.length <= (profile.maxLen || 99) && this.commonness.has(w));
+    if (fitting.length < profile.minWords) return candidates;
+    fitting.sort((a, b) => this.commonness.get(b) - this.commonness.get(a));
+    return fitting.slice(0, profile.vocab || fitting.length);
   }
 
   _roundPayload(room) {
@@ -668,7 +685,7 @@ export class RoomManager {
       const prev = room.round.scoreByPlayer.get(player.id) || 0;
       room.round.scoreByPlayer.set(player.id, prev + result.points);
       const list = room.round.wordsByPlayer.get(player.id) || [];
-      list.push({ word: result.normalized, points: result.points, accepted: true, reason: null });
+      list.push({ word: result.normalized, lemma: this.lemmaOf.get(result.normalized) || result.normalized, points: result.points, accepted: true, reason: null });
       room.round.wordsByPlayer.set(player.id, list);
     } else if (!roundClosed) {
       // Record rejected attempts for the round summary, capped so spam cannot grow it.

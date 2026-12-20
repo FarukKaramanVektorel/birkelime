@@ -9,35 +9,30 @@ import { Server } from "socket.io";
 import { EVENTS } from "../../shared/protocol.mjs";
 import { DEFAULT_RULES } from "../../shared/rules.mjs";
 import { RoomManager } from "./rooms.mjs";
-import { loadDictionaryFromFile, loadBlacklistFromText, applyBlacklist } from "./core/dictionary.mjs";
+import { loadLexicon } from "./core/lexicon.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..", "..");
-const WORDS_PATH = path.join(ROOT, "data", "words_tr.txt");
-const BLACKLIST_PATH = path.join(ROOT, "data", "blacklist.txt");
 const CLIENT_DIR = path.join(ROOT, "client");
 const SHARED_DIR = path.join(ROOT, "shared"); // client-safe modules (protocol, rules)
 
 const PORT = Number(process.env.PORT || 3000);
 
-function loadDictionary() {
-  if (!fs.existsSync(WORDS_PATH)) {
-    console.error(`[server] Word list not found: ${WORDS_PATH}`);
-    console.error("[server] Run: node scripts/build-wordlist.mjs");
+function loadWords() {
+  try {
+    const lex = loadLexicon(fs, ROOT);
+    const { words, forms, common, blacklisted } = lex.stats;
+    console.log(`[server] Loaded dictionary: ${words} words (${forms} everyday forms, ${common} common, ${blacklisted} blacklisted)`);
+    return lex;
+  } catch (err) {
+    console.error(`[server] ${err.message}`);
+    console.error("[server] Run: node scripts/build-wordlist.mjs && node scripts/build-common.mjs");
     process.exit(1);
   }
-  const dict = loadDictionaryFromFile(fs, WORDS_PATH);
-  // Apply the blacklist at load time too, so editing blacklist.txt takes effect
-  // without regenerating words_tr.txt (whose raw source is not in the repo).
-  if (fs.existsSync(BLACKLIST_PATH)) {
-    const removed = applyBlacklist(dict, loadBlacklistFromText(fs.readFileSync(BLACKLIST_PATH, "utf8")));
-    if (removed) console.log(`[server] Blacklist removed ${removed} words`);
-  }
-  console.log(`[server] Loaded dictionary: ${dict.size} words`);
-  return dict;
 }
 
-const dictionary = loadDictionary();
+const lexicon = loadWords();
+const { dictionary } = lexicon;
 
 // CORS_ORIGIN: comma-separated list of allowed web origins (default: any).
 // Native mobile clients are not subject to CORS.
@@ -78,7 +73,7 @@ const io = new Server(server, {
 const forcedRoundSeconds = Number(process.env.ROUND_SECONDS);
 const forceRoundSeconds = Number.isFinite(forcedRoundSeconds) && forcedRoundSeconds > 0 ? forcedRoundSeconds : null;
 if (forceRoundSeconds) console.log(`[server] ROUND_SECONDS=${forceRoundSeconds} forced for all rooms`);
-const rooms = new RoomManager({ io, dictionary, rules: DEFAULT_RULES, forceRoundSeconds });
+const rooms = new RoomManager({ io, dictionary, commonness: lexicon.commonness, lemmaOf: lexicon.lemmaOf, rules: DEFAULT_RULES, forceRoundSeconds });
 
 function ack(cb, payload) {
   if (typeof cb === "function") cb(payload);

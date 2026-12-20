@@ -28,7 +28,8 @@ mobile/                  React Native (Expo) istemci
 
 ```bash
 npm install                 # kök: express, socket.io, socket.io-client
-npm run build:wordlist      # gerekirse sözlüğü yeniden üret
+npm run build:wordlist      # gerekirse TDK kök listesini yeniden üret
+npm run build:common        # günlük kullanım/ekli halleri yeniden üret
 npm test                    # birim testler (46 test)
 
 node server/src/index.mjs   # http://localhost:3000
@@ -70,6 +71,7 @@ Sunucu farklı bir adreste ise: `EXPO_PUBLIC_SERVER_URL=http://192.168.1.10:3000
 - 3 tur, tur başına **20–40 saniye arası seçilebilir** (varsayılan 30 sn; oda oluşturulurken belirlenir, sunucu `endsAtUtc` ile otorite).
 - 8 harf (opsiyonel joker), tüm oyuncular aynı havuzu görür. Havuzdaki harfler **benzersizdir** (aynı harften birden fazla yoktur); harf kutucuğu bir kelimede bir kez kullanılabilir, aynı kutucuğa ikinci kez tıklanmaz.
 - En az 3 harf; aynı turda aynı kelime puan getirmez; harf adedi aşılmaz.
+- Kelimenin TDK kökü (\"kalem\") ya da günlük kullanımdaki ekli hali (\"kalemi\", \"geldi\", \"istiyorum\") geçerlidir. Tur sonunda kelimelere tıklayınca anlamı aranır.
 - Puan: 3→3, 4→5, 5→8, 6→13, 7+→21.
 
 ## Bağlantı kopması ve oda ömrü

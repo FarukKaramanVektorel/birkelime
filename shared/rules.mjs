@@ -17,8 +17,9 @@ export const DEFAULT_RULES = {
   poolConsonants: 6, // ... and 6 distinct consonants per round
   jokerCount: 1, // the joker stands for any letter (vowel or consonant) once per word
   // A round pool must allow at least this many words (joker counted), so rounds stay playable.
-  minSolvableWords: 80,
-  minLongWords: 15, // words with longWordLength+ letters
+  // (Counted on common words when frequency data is loaded.)
+  minSolvableWords: 120,
+  minLongWords: 25, // words with longWordLength+ letters
   longWordLength: 5,
   minWordLength: 3,
   maxWordLength: 12,

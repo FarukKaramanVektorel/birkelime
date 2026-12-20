@@ -636,14 +636,20 @@ function renderMyWordList() {
   `).join("");
 }
 
+// Meaning lookup for a played word (inflected forms link to their dictionary lemma).
+function meaningLink(w) {
+  const q = encodeURIComponent(`${w.lemma || w.word} anlamı TDK`);
+  return `<a class="w meaning" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener" title="Anlamına bak">${esc(w.word)}</a>`;
+}
+
 function standingsTable(players, highlightId) {
   const rows = players.map((p, i) => {
-    const words = (p.words || []).filter((w) => w.accepted).map((w) => w.word);
+    const words = (p.words || []).filter((w) => w.accepted);
     return `
     <tr class="${p.playerId === highlightId ? "me" : ""}">
       <td>${i + 1}</td>
       <td class="stand-name">${esc(p.name)}</td>
-      <td class="stand-words">${words.length ? esc(words.join(" - ")) : '<span class="muted">—</span>'}</td>
+      <td class="stand-words">${words.length ? words.map(meaningLink).join(" - ") : '<span class="muted">—</span>'}</td>
       <td class="num">${p.roundScore ?? "—"}</td>
       <td class="num">${p.totalScore}</td>
     </tr>
@@ -667,7 +673,7 @@ function renderRoundEnd() {
       <div class="list">
         ${p.words.length ? p.words.map((w) => `
           <div class="word-item">
-            <span class="${w.accepted ? "ok-text" : "bad-text"}">${w.accepted ? "✓" : "✕"} <span class="w">${esc(w.word)}</span>${w.accepted ? "" : ` <span class="muted">(${esc(reasonText(w.reason))})</span>`}</span>
+            <span class="${w.accepted ? "ok-text" : "bad-text"}">${w.accepted ? "✓" : "✕"} ${w.accepted ? meaningLink(w) : `<span class="w">${esc(w.word)}</span>`}${w.accepted ? "" : ` <span class="muted">(${esc(reasonText(w.reason))})</span>`}</span>
             <span class="pts">${w.accepted ? "+" + w.points : "0"}</span>
           </div>
         `).join("") : '<p class="muted">Kelime gönderilmedi.</p>'}

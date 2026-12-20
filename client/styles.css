@@ -204,3 +204,6 @@ tr.me .stand-name { color: #fff; }
 .jp { min-width: 34px; height: 34px; padding: 0 6px; font-weight: 800; text-transform: uppercase; }
 .jp:disabled { opacity: .3; cursor: not-allowed; }
 #word.over { border-color: #ef4444; }
+
+a.meaning { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+a.meaning:hover { color: var(--accent); }
