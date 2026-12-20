@@ -34,4 +34,22 @@ Gerçek cihazda `localhost` cihazı işaret eder; bilgisayarınızın LAN IP’s
 
 ## Ekran akışı
 
-Lobi → Bekleme odası → Oyun → Tur sonu → Oyun sonu (podyum). Akış ve olaylar web ile birebir aynıdır. Oda oluştururken tur süresi 20–40 saniye arasında seçilir (varsayılan 30 sn); aynı odadaki web ve mobil oyuncular aynı süreyi oynar. Odada tek başınaysan “3 Botla Başla” ile botlara karşı oynayabilirsin.
+Ana sayfa web ile aynıdır:
+
+- **Günün Bulmacası:** tanıtım → 90 sn oyun → sonuç (puan, sıra, seri, kaçırılan kelimeler, sıralama, “Sonucu paylaş” ile telefonun paylaşım menüsü). Uygulama oyun ortasında kapanırsa kaldığı yerden devam eder, süre dolmuşsa sonucu gönderir.
+- **⚡ Hızlı Oyun:** rakip aranır; 8 sn içinde kimse gelmezse botlarla 4 kişiye tamamlanır, 3 sn geri sayımla başlar. Oyun sonunda “Yeni Hızlı Oyun”.
+- **Özel oda:** Bekleme odası → Oyun → Tur sonu → Oyun sonu (podyum). Tur süresi 20–40 sn; odada tek başınaysan “3 Botla Başla”.
+
+İstatistikler, seri, cihaz kimliği ve son kullanılan ad cihazda saklanır (`@react-native-async-storage/async-storage`, Expo Go’da hazır gelir). Tur sonunda ve sonuç ekranında kelimeye dokununca anlamı aranır.
+
+## Dosyalar
+
+```
+src/App.js        Socket bağlantısı, ana sayfa, hızlı oyun, oda/tur/oyun sonu ekranları
+src/Daily.js      Günün bulmacası (kart + ekranlar)
+src/WordBoard.js  Harf kutucukları, ★ joker seçici, kelime alanı (iki modda ortak)
+src/storage.js    İstatistik, seri, cihaz kimliği (web istemcisindeki stats.js ile aynı biçim)
+src/api.js        Günlük bulmaca HTTP çağrıları
+src/theme.js      Renkler ve ortak bileşenler
+src/protocol.js   Olay adları ve hata metinleri (shared/protocol.mjs ile tutarlılığı test edilir)
+```
