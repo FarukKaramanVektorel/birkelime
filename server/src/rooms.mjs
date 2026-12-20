@@ -24,7 +24,7 @@ const BOT_NAMES = ["Bot Ayşe", "Bot Mehmet", "Bot Zeynep", "Bot Can", "Bot Elif
 const BOT_PROFILES = [
   { minWords: 2, maxWords: 3, vocab: 25, maxLen: 5 },
   { minWords: 2, maxWords: 4, vocab: 50, maxLen: 6 },
-  { minWords: 3, maxWords: 5, vocab: 80, maxLen: 6 },
+  { minWords: 3, maxWords: 4, vocab: 60, maxLen: 5 }, // ~44 points over 3 rounds on average
 ];
 // Quick match: wait this long for other people, then fill the table with bots.
 const QUICK_WAIT_MS = 8_000;
